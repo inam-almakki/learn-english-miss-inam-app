@@ -1,56 +1,192 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>تعلّم مع المعلمة إنعام المكي — تطبيق تعليم الإنجليزية من B2 إلى C2</title>
-<meta name="description" content="تطبيق تعليم الإنجليزية من المعلمة إنعام المكي للمستويات B2 وC1 وC2: 15 قصة عالمية طويلة، تمارين، استماع، ومفردات. حمّلي التطبيق مجانًا لأندرويد.">
-<meta name="keywords" content="تعليم الإنجليزية, إنعام المكي, B2, C1, C2, قصص إنجليزية, مفردات, استماع">
-<meta name="robots" content="index,follow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>إنعام المكي | معلمة اللغة الإنجليزية وصانعة محتوى تعليمي — Inam Almakki</title>
+<meta name="description" content="تعلّم مع المعلمة إنعام المكي: دروس إنجليزية حضورية للكبار، كورس 3 كتب مع ملفات صوتية شرح عربي وإنجليزي، تطبيق تعليم الإنجليزية من B2 إلى C2، ومكتبة 15 كتابًا وعينات PDF مجانية.">
 <link rel="canonical" href="https://inam-almakki.github.io/learn-english-miss-inam-app/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="تعلّم مع المعلمة إنعام المكي — تطبيق تعليم الإنجليزية من B2 إلى C2">
-<meta property="og:description" content="15 قصة عالمية طويلة وتمارين واستماع ومفردات للمستويات B2 إلى C2. حمّلي تطبيق أندرويد مجانًا.">
+<meta property="og:title" content="تعلّم مع المعلمة إنعام المكي — Learn English with Miss Inam">
+<meta property="og:description" content="إنجليزية عملية وممتعة للكبار: دروس حضورية، تطبيق B2 إلى C2، وكتب وعينات مجانية.">
 <meta property="og:url" content="https://inam-almakki.github.io/learn-english-miss-inam-app/">
-<meta property="og:locale" content="ar_AR">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://inam-almakki.github.io/learn-english-miss-inam-app/images/hero-butterfly.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="images/app-icon.jpg">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"Person","name":"Inam Almakki","alternateName":"إنعام المكي","jobTitle":"English Teacher & Author","alumniOf":{"@type":"CollegeOrUniversity","name":"University of Basrah"},"sameAs":["https://www.instagram.com/inam_bookstore","https://www.tiktok.com/@inambookstore"]},
+{"@type":"MobileApplication","name":"Learn English with Miss Inam","operatingSystem":"Android 7+","applicationCategory":"EducationalApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"downloadUrl":"https://github.com/inam-almakki/learn-english-miss-inam-app/releases/download/v1.2.0/Learn-English-Miss-Inam.apk"},
+{"@type":"Book","name":"قاموس أهم الكلمات والجمل والحوارات التي تحتاجها في الإمارات","author":{"@type":"Person","name":"Inam Almakki"},"inLanguage":["ar","en"]}
+]}
+</script>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,'Segoe UI',Tahoma,Arial,sans-serif;background:#062e26;color:#fff8e6;line-height:1.9}
-.hero{min-height:92vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:48px 20px;background:radial-gradient(circle at 20% 15%,rgba(212,175,55,.45),transparent 32%),radial-gradient(circle at 85% 80%,rgba(16,185,129,.35),transparent 35%),linear-gradient(145deg,#041f19,#0a4a3a 55%,#062e26)}
-.card{max-width:860px}.butterfly{font-size:76px;filter:drop-shadow(0 8px 18px rgba(212,175,55,.55))}
-h1{font-size:clamp(32px,6vw,58px);line-height:1.35;margin:10px 0;color:#f6d365}.sub{font-size:clamp(18px,3vw,24px);color:#e7fff4}
-.btn{display:inline-block;margin:28px 0 10px;background:linear-gradient(135deg,#f6d365,#d4af37);color:#17352c;font-weight:800;font-size:22px;padding:16px 38px;border-radius:999px;text-decoration:none;box-shadow:0 12px 30px rgba(0,0,0,.35)}
-.btn:hover{transform:translateY(-2px)}.note{color:#c9e8d8;font-size:15px}
-section{max-width:960px;margin:auto;padding:56px 22px}h2{color:#f6d365;font-size:32px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}.feature{background:rgba(255,255,255,.07);border:1px solid rgba(246,211,101,.35);border-radius:20px;padding:22px}
-.feature b{color:#7ef0c1;font-size:20px}ol li{margin:10px 0;font-size:18px}a{color:#f6d365}footer{text-align:center;padding:34px 20px;border-top:1px solid rgba(246,211,101,.3);color:#c9e8d8}
+:root{--em:#06382b;--em2:#0b5c46;--gold:#c9a24b;--gold2:#e8cf8f;--cream:#fbf6ea;--ink:#21312b;--mut:#5c6f67;--card:#fff;--r:20px}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}body{font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:var(--cream);color:var(--ink);line-height:1.8}
+a{color:inherit;text-decoration:none}img{max-width:100%;display:block}
+nav{position:sticky;top:0;z-index:50;background:rgba(6,56,43,.96);color:#fff;display:flex;align-items:center;gap:18px;padding:10px 5%;flex-wrap:wrap}
+nav .brand{font-weight:800;color:var(--gold2);margin-inline-end:auto}nav a{font-size:.95rem;opacity:.92}nav a:hover{color:var(--gold2)}
+.btn{display:inline-block;background:linear-gradient(135deg,var(--gold),#a87f2e);color:#fff!important;padding:12px 26px;border-radius:999px;font-weight:800;box-shadow:0 8px 20px rgba(168,127,46,.35)}
+.btn.ghost{background:transparent;border:2px solid var(--gold2);box-shadow:none}
+.hero{background:linear-gradient(160deg,var(--em),var(--em2));color:#fff;padding:56px 5% 64px;display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center}
+.hero h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.35}.hero h1 span{color:var(--gold2)}
+.hero p{font-size:1.12rem;opacity:.94;margin:16px 0 24px}.hero img{border-radius:26px;border:3px solid rgba(232,207,143,.6);box-shadow:0 24px 50px rgba(0,0,0,.35)}
+.badge{display:inline-block;background:rgba(232,207,143,.18);border:1px solid var(--gold2);color:var(--gold2);padding:4px 16px;border-radius:999px;font-weight:700}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;padding:26px 5%;margin-top:-34px;position:relative;z-index:2}
+.stat{background:var(--card);border-radius:var(--r);padding:18px;text-align:center;box-shadow:0 12px 30px rgba(6,56,43,.12);border-top:4px solid var(--gold)}
+.stat b{font-size:1.6rem;color:var(--em2);display:block}
+section{padding:56px 5%}.kicker{color:var(--gold);font-weight:800}h2{font-size:clamp(1.6rem,3.5vw,2.3rem);color:var(--em);margin-bottom:10px}.sub{color:var(--mut);max-width:820px;margin-bottom:30px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
+.card{background:var(--card);border-radius:var(--r);overflow:hidden;box-shadow:0 12px 30px rgba(6,56,43,.10);border:1px solid #eee3c8}
+.card img{height:180px;width:100%;object-fit:cover}.card .pad{padding:20px}.card h3{color:var(--em);margin-bottom:6px}.card p{color:var(--mut);font-size:.96rem}
+.tags{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px}.tag{background:#eef6f1;color:var(--em2);padding:2px 12px;border-radius:999px;font-size:.85rem;font-weight:700}
+.about{display:grid;grid-template-columns:.9fr 1.1fr;gap:36px;align-items:center}.about img{border-radius:26px;box-shadow:0 20px 44px rgba(6,56,43,.2)}
+.en{direction:ltr;text-align:left;background:#fff;border-radius:var(--r);padding:20px;border:1px solid #eee3c8;margin-top:18px}
+.app{background:linear-gradient(160deg,var(--em),#0a4a38);color:#fff;border-radius:32px;margin:0 5%;padding:48px 5%;display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center}
+.app h2{color:var(--gold2)}.app img{border-radius:22px}.app ol{margin:16px 22px}
+.book{display:flex;flex-direction:column}.cover{height:250px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:22px;color:#fff;background:linear-gradient(150deg,var(--em2),var(--em));border-bottom:6px solid var(--gold)}
+.cover.alt{background:linear-gradient(150deg,#7a5a1e,#c9a24b)}.cover.rose{background:linear-gradient(150deg,#7c3f58,#b76e79)}.cover.sky{background:linear-gradient(150deg,#24506e,#3e7ca6)}
+.cover .bf{font-size:2rem}.cover b{font-size:1.15rem;line-height:1.6}.cover small{opacity:.9}
+.book img.real{height:250px;width:100%;object-fit:cover;object-position:top}
+.book .meta{font-size:.88rem;color:var(--gold);font-weight:800}.book .pad{display:flex;flex-direction:column;flex:1}.book .actions{margin-top:auto;padding-top:16px;display:flex;gap:10px;flex-wrap:wrap}
+.sample{background:#eef6f1;color:var(--em2);padding:8px 18px;border-radius:999px;font-weight:800}.order{border:2px solid var(--gold);color:#8a6a24;padding:6px 18px;border-radius:999px;font-weight:800}
+.quote{font-size:1.05rem}.stars{color:var(--gold);letter-spacing:3px}
+.cta{background:linear-gradient(135deg,var(--gold),#a87f2e);color:#fff;text-align:center;border-radius:32px;margin:0 5% 56px;padding:48px 6%}
+.cta h2{color:#fff}.cta .btn{background:var(--em);margin-top:18px}
+footer{background:var(--em);color:#dfeee7;padding:36px 5%;text-align:center}footer a{color:var(--gold2);font-weight:700}
+@media(max-width:820px){.hero,.about,.app{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}nav{gap:10px;font-size:.9rem}}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"MobileApplication","name":"تعلّم مع المعلمة إنعام المكي","operatingSystem":"Android 7+","applicationCategory":"EducationalApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"downloadUrl":"https://github.com/inam-almakki/learn-english-miss-inam-app/releases/download/v1.2.0/Learn-English-Miss-Inam.apk","author":{"@type":"Person","name":"إنعام المكي"}}</script>
 </head>
 <body>
-<header class="hero"><div class="card">
-<div class="butterfly" aria-hidden="true">🦋</div>
-<h1>تعلّم مع المعلمة إنعام المكي</h1>
-<p class="sub">تطبيق تعليم الإنجليزية من <b dir="ltr">B2</b> إلى <b dir="ltr">C2</b> — قصص عالمية، تمارين، استماع، ومفردات ترفع مستواك بثقة.</p>
-<a class="btn" href="https://github.com/inam-almakki/learn-english-miss-inam-app/releases/download/v1.2.0/Learn-English-Miss-Inam.apk">⬇️ تحميل التطبيق مجانًا (APK)</a>
-<p class="note">الإصدار 1.2.0 • لأجهزة أندرويد 7 فأحدث • تحميل مباشر</p>
-</div></header>
-<section><h2>ماذا ستجدين داخل التطبيق؟</h2><div class="grid">
-<div class="feature"><b>📚 15 قصة عالمية طويلة</b><p>قصص غنية ومشوّقة مصممة للمتعلمات في المستويات المتقدمة B2 وC1 وC2.</p></div>
-<div class="feature"><b>✍️ تمارين تفاعلية</b><p>تدريبات بعد القراءة تثبّت الفهم والقواعد والاستخدام الصحيح للغة.</p></div>
-<div class="feature"><b>🎧 استماع</b><p>طوّري مهارة الاستماع والنطق مع محتوى صوتي يرافق القصص والدروس.</p></div>
-<div class="feature"><b>💎 مفردات</b><p>كلمات وتعبيرات متقدمة في سياقها، لتوسيع حصيلتك اللغوية بثبات.</p></div>
-</div></section>
-<section><h2>خطوات التثبيت على أندرويد</h2><ol>
-<li>اضغطي زر «تحميل التطبيق مجانًا» وانتظري اكتمال تنزيل ملف APK.</li>
-<li>افتحي الملف من مجلد «التنزيلات» (Downloads) في هاتفك.</li>
-<li>إذا طلب الهاتف الإذن، فعّلي «السماح بالتثبيت من هذا المصدر» (Allow install from this source).</li>
-<li>اضغطي «تثبيت» (Install)، ثم افتحي التطبيق وابدئي التعلّم.</li>
-</ol><p>يتطلب التطبيق نظام أندرويد 7 أو أحدث.</p></section>
-<section><h2>تابعي المعلمة إنعام المكي</h2>
-<p>زوري موقعها: <a href="https://inamalmakki-englishteacher.netlify.app">inamalmakki-englishteacher.netlify.app</a></p>
-<p>إنستغرام: <a href="https://www.instagram.com/inam_bookstore/" dir="ltr">@inam_bookstore</a></p>
-<p>صفحة التطبيق على GitHub: <a href="https://github.com/inam-almakki/learn-english-miss-inam-app">learn-english-miss-inam-app</a></p>
+<nav>
+  <a class="brand" href="#top">🦋 تعلّم مع المعلمة إنعام المكي</a>
+  <a href="#about">من أنا</a><a href="#learn">أقسام التعلم</a><a href="#app">التطبيق</a><a href="#books">مؤلفاتي</a><a href="#blog">المدونة</a><a href="#reviews">آراء الطالبات</a>
+  <a class="btn" href="#book">احجزي درسًا تجريبيًا</a>
+</nav>
+
+<header class="hero" id="top">
+  <div>
+    <span class="badge">⭐ معلمة لغة إنجليزية وصانعة محتوى تعليمي وكاتبة</span>
+    <h1>تعلّم مع المعلمة <span>إنعام المكي</span></h1>
+    <p><b>Inam Almakki — English Teacher &amp; Author</b><br>أساعدكِ على إتقان اللغة الإنجليزية بخطوات عملية وممتعة، بدروس حضورية وكورس كامل من 3 كتب مع ملفات صوتية وشرح بالعربية والإنجليزية، ومعي كتب وعينات مجانية في الحياة الزوجية والحمل والأمومة وتفعيل طاقة الأنوثة.</p>
+    <a class="btn" href="#app">حمّلي تطبيق B2 إلى C2</a>
+    <a class="btn ghost" href="#books">تصفحي مؤلفاتي</a>
+  </div>
+  <img src="images/hero-butterfly.jpg" alt="إنعام المكي — فراشات ذهبية وزمرّدية فوق كتاب مفتوح">
+</header>
+
+<div class="stats">
+  <div class="stat"><b>4.9 ⭐</b>تقييم المتعلمات</div>
+  <div class="stat"><b>+8</b>سنوات خبرة في التدريس</div>
+  <div class="stat"><b>+500</b>طالبة وطالب</div>
+  <div class="stat"><b>15+</b>كتاب وكراسة منشورة</div>
+  <div class="stat"><b>100%</b>عينات كتب مجانية</div>
+</div>
+
+<section id="about" class="about">
+  <img src="images/about-butterfly.jpg" alt="المعلمة إنعام المكي">
+  <div>
+    <div class="kicker">✨ من أنا؟</div>
+    <h2>قصتي مع اللغة الإنجليزية</h2>
+    <p><b>إنعام المكي</b> معلمة لغة إنجليزية وصانعة محتوى تعليمي رقمي وكاتبة، حاصلة على شهادة البكالوريوس في التربية من <b>جامعة البصرة</b> — كلية التربية للعلوم الإنسانية، قسم اللغة الإنجليزية.</p>
+    <p>وبدافع من شغفها لتبسيط تعلّم اللغة الإنجليزية، تصمّم إنعام أدلة تفاعلية وكراسات عمل تعليمية شاملة. وبالاستناد إلى خبرتها الواسعة في الدروس الخصوصية والتدريس في المناهج البريطانية والمدارس الحكومية، تركّز منشوراتها على محتوى عملي وواقعي يساعد المتعلمين على بناء الثقة وتحقيق الطلاقة بسهولة. تدرّس <b>حضوريًا</b>، ولديها كورس كامل من <b>3 كتب مع ملفاتها الصوتية</b> مشروحة بالعربية والإنجليزية.</p>
+    <div class="tags"><span class="tag">🎓 بكالوريوس تربية — لغة إنجليزية</span><span class="tag">🏫 خبرة بالمناهج البريطانية والحكومية</span><span class="tag">👩‍🏫 تدريس حضوري</span><span class="tag">✍️ أدلة وكراسات تعليمية</span></div>
+    <div class="en"><b>English Bio</b><p><b>Inam Almakki</b> is an English language teacher, author, and digital educational content creator. She holds a Bachelor's degree in Education from the University of Basrah, College of Education for Human Sciences, Department of English Language. Driven by a passion for simplifying English learning, Inam designs interactive guides and comprehensive workbooks drawing on her extensive experience in private tutoring, British curricula, and public schools — helping learners build confidence and achieve fluency effortlessly.</p></div>
+  </div>
 </section>
-<footer>🦋 تعلّم مع المعلمة إنعام المكي — من B2 إلى C2</footer>
-</body></html>
+
+<section id="learn">
+  <div class="kicker">📚 English Learning</div>
+  <h2>أقسام تعلّم اللغة الإنجليزية</h2>
+  <p class="sub">اختاري القسم المناسب لمستواكِ، ثم احجزي درسكِ التجريبي عبر إنستغرام.</p>
+  <div class="grid">
+    <article class="card"><img src="images/teacher-class.jpg" alt="المستوى المبتدئ A1 - A2"><div class="pad"><h3>المستوى المبتدئ (A1 – A2)</h3><p>ابدئي رحلتكِ في تعلّم الإنجليزية من الصفر بخطوات صغيرة وممتعة، من الحروف والنطق إلى تكوين أول جملة بثقة.</p><div class="tags"><span class="tag">الأبجدية والنطق</span><span class="tag">التحية والتعارف</span><span class="tag">جمل يومية بسيطة</span></div></div></article>
+    <article class="card"><img src="images/grammar.jpg" alt="القواعد والمفردات الإنجليزية"><div class="pad"><h3>القواعد والمفردات</h3><p>تعلّمي قواعد اللغة الإنجليزية والأزمنة بدون تعقيد، مع مفردات عملية تستخدمينها في مواقفكِ اليومية.</p><div class="tags"><span class="tag">الأزمنة الـ 12</span><span class="tag">بناء الجمل</span><span class="tag">مفردات يومية عملية</span></div></div></article>
+    <article class="card"><img src="images/conversation.jpg" alt="المحادثة والاستماع باللغة الإنجليزية"><div class="pad"><h3>المحادثة والاستماع</h3><p>تدرّبي على المحادثة والاستماع لحوارات حقيقية من الحياة اليومية لتصبحي أكثر طلاقة وثقة في التحدث.</p><div class="tags"><span class="tag">مواقف يومية</span><span class="tag">النطق السليم</span><span class="tag">فهم المحادثات</span></div></div></article>
+    <article class="card"><img src="images/writing.jpg" alt="الكتابة والترجمة باللغة الإنجليزية"><div class="pad"><h3>الكتابة والترجمة</h3><p>اكتبي فقرات ورسائل رسمية باحترافية، وتعلّمي أساسيات الترجمة العملية بأسلوب سلس ومرتب.</p><div class="tags"><span class="tag">كتابة الفقرات</span><span class="tag">الرسائل الرسمية</span><span class="tag">الترجمة العملية</span></div></div></article>
+    <article class="card"><img src="images/exam.jpg" alt="التحضير لامتحانات IELTS و TOEFL"><div class="pad"><h3>التحضير للامتحانات الدولية</h3><p>استعدّي لاختباري IELTS و TOEFL بخطة دراسية واضحة، استراتيجيات مضمونة، وتمارين محاكاة عملية.</p><div class="tags"><span class="tag">IELTS</span><span class="tag">TOEFL</span><span class="tag">تمارين محاكاة</span></div></div></article>
+    <article class="card"><img src="images/kids.jpg" alt="إنجليزي الأطفال"><div class="pad"><h3>إنجليزي الأطفال</h3><p>دروس ممتعة لأطفالكِ عبر القصص والألعاب والأغاني، تبني حبّ الإنجليزية لدى الصغار من أول خطوة.</p><div class="tags"><span class="tag">قصص وأغاني</span><span class="tag">حروف وألعاب</span><span class="tag">تأسيس ممتع</span></div></div></article>
+  </div>
+</section>
+
+<section class="app" id="app">
+  <div>
+    <div class="kicker">📱 تطبيق المعلمة إنعام المكي</div>
+    <h2>من B2 إلى C2… بالقصص لا بالقواعد المملة</h2>
+    <p>15 قصة عالمية طويلة ملهمة — جاكي شان، أرنولد شوارزنيجر، شارليز ثيرون، جاك ما وغيرهم — مع استماع صوتي، عبارات ذهبية، تمارين فهم عميق، تحدّث وكتابة، وبطاقات مفردات، ومسار سلّم بالفراشات والنجوم.</p>
+    <ol><li>حمّلي ملف التطبيق APK.</li><li>افتحيه من «التنزيلات» في هاتفك.</li><li>اسمحي بالتثبيت من هذا المصدر إن طلب الهاتف.</li><li>اضغطي «تثبيت» وابدئي التعلم (أندرويد 7 فأحدث).</li></ol>
+    <a class="btn" href="https://github.com/inam-almakki/learn-english-miss-inam-app/releases/download/v1.2.0/Learn-English-Miss-Inam.apk">⬇ حمّلي التطبيق مجانًا</a>
+  </div>
+  <img src="images/app-hero.jpg" alt="تطبيق تعلّم مع المعلمة إنعام المكي">
+</section>
+
+<section id="books">
+  <div class="kicker">📖 مكتبة مؤلفاتي (15 كتابًا)</div>
+  <h2>كتبي وعيناتي المجانية</h2>
+  <p class="sub">مؤلفاتي مع عينات PDF مجانية للتحميل المباشر، وكتاب قاموس الإمارات متاح كاملًا ومجانًا. لطلب النسخة الكاملة من أي كتاب راسليني على إنستغرام.</p>
+  <div class="grid" id="bookGrid"></div>
+</section>
+
+<section id="blog">
+  <div class="kicker">✍️ مقالات ودروس مصوّرة</div>
+  <h2>مدوّنة إنعام التعليمية</h2>
+  <p class="sub">مقالات قصيرة ودروس عملية تساعدكِ على تطوير لغتكِ الإنجليزية وحياتكِ اليومية بخطوات بسيطة.</p>
+  <div class="grid">
+    <article class="card"><img src="covers/book-uae-dictionary.jpg" alt="قاموس أهم الكلمات والجمل والحوارات التي تحتاجها في الإمارات"><div class="pad"><h3>تعريف بكتاب: قاموس أهم الكلمات والجمل والحوارات التي تحتاجها في الإمارات</h3><p>📅 تشرين الثاني 2026 · ⏱️ 4 دقائق قراءة</p><p>دليلك اليومي الكامل للمقيمين والزوار في الإمارات — عربي / إنجليزي مع النطق، والكتاب كاملاً متاح مجانًا للتحميل من مكتبة مؤلفاتي.</p></div></article>
+    <article class="card"><img src="images/grammar.jpg" alt="الأزمنة الإنجليزية"><div class="pad"><h3>كيف تتقنين الأزمنة الإنجليزية بدون حفظ قواعد جافة؟</h3><p>📅 تشرين الثاني 2026 · ⏱️ 3 دقائق قراءة</p><p>السر البسيط لربط كل زمن في الإنجليزية بصورة ذهنية وموقف حقيقي من يومكِ حتى تستخدميه بتلقائية.</p></div></article>
+    <article class="card"><img src="images/online.jpg" alt="خطة المحادثة اليومية"><div class="pad"><h3>خطة 15 دقيقة يوميًا للتحدث بالإنجليزية بثقة من المنزل</h3><p>📅 تشرين الثاني 2026 · ⏱️ 4 دقائق قراءة</p><p>لا تحتاجين لساعات طويلة كل يوم؛ إليكِ روتيناً عملياً مجرّباً يكسر حاجز الخجل خلال شهر واحد.</p></div></article>
+    <article class="card"><img src="images/about-butterfly.jpg" alt="الهدوء الأنثوي والذكاء العاطفي"><div class="pad"><h3>الهدوء الأنثوي والذكاء العاطفي: مفتاح التواصل الدافئ</h3><p>📅 تشرين الثاني 2026 · ⏱️ 3 دقائق قراءة</p><p>كيف تغيّر الكلمة اللطيفة ونبرة الصوت الهادئة أجواء البيت وتجعل طلباتكِ مسموعة بمحبة وتقدير.</p></div></article>
+  </div>
+</section>
+
+<section id="reviews">
+  <div class="kicker">💬 آراء الزبائن</div>
+  <h2>ماذا يقولون عنّي؟</h2>
+  <div class="grid">
+    <article class="card"><div class="pad"><div class="stars">★★★★★</div><p class="quote">شرح أنعام رائع! صرت أفهم الأزمنة بسهولة بعد الشرح البسيط الواضح.</p><b>سارة. م</b></div></article>
+    <article class="card"><div class="pad"><div class="stars">★★★★★</div><p class="quote">استفدت كثيراً من كراسة القواعد، الشرح بسيط ومباشر ومليء بالأمثلة.</p><b>أحمد. ع</b></div></article>
+    <article class="card"><div class="pad"><div class="stars">★★★★★</div><p class="quote">كتاب الحياة الزوجية مفيد جداً وممتع، أنصح به كل متزوجة.</p><b>مريم. ح</b></div></article>
+    <article class="card"><div class="pad"><div class="stars">★★★★★</div><p class="quote">حمّلت العينة المجانية واستفدت منها كثيراً، أسلوب الشرح واضح ومرتب جداً!</p><b>نور. ك</b></div></article>
+  </div>
+</section>
+
+<div class="cta" id="book">
+  <h2>جاهزة تبدئين رحلتك مع الإنجليزية؟ 🦋</h2>
+  <p>احجزي درسكِ التجريبي أو اطلبي أي كتاب عبر رسائل إنستغرام، واكتبي كلمة «تجريبي».</p>
+  <a class="btn" href="https://www.instagram.com/inam_bookstore" target="_blank" rel="noopener">راسليني على إنستغرام @inam_bookstore</a>
+</div>
+
+<footer>
+  <p>🦋 <b>تعلّم مع المعلمة إنعام المكي</b> — Inam Almakki, English Teacher &amp; Author</p>
+  <p><a href="https://www.instagram.com/inam_bookstore" target="_blank" rel="noopener">Instagram @inam_bookstore</a> · <a href="https://www.tiktok.com/@inambookstore" target="_blank" rel="noopener">TikTok @inambookstore</a> · <a href="#app">تحميل التطبيق</a></p>
+  <p>© إنعام المكي — جميع الحقوق محفوظة</p>
+</footer>
+
+<script>
+const books=[
+["كتب اللغة الإنجليزية","Real English Conversations — المحادثات الإنجليزية الواقعية","محادثات واقعية من المتوسط إلى المتقدم: 170 صفحة، 20 وحدة، 60 حواراً وأكثر من 400 عبارة عملية للتحدث بثقة ووضوح، مع ملفات صوتية بشرح صوتي لكل فصل.","samples/sample-conversations.pdf",""],
+["كتب اللغة الإنجليزية","الإنجليزية للحياة — Practical English for Real Life","دورتكِ العملية من الفهم إلى التواصل بثقة — الإصدار الموسّع ثنائي اللغة (B1+ إلى B2، 144 صفحة) مع ملفات صوتية بشرح لكل فصل.","samples/sample-practical-english.pdf","alt"],
+["كتب اللغة الإنجليزية","الإنجليزية اليومية — English Daily Life","14 فصلاً و140 صفحة بأكثر من 560 كلمة و850 جملة وخرائط ذهنية للمنزل والمول والمطعم والسفر والصحة والمقابلات، مع شرح صوتي لكل فصل.","samples/sample-daily-life.pdf","sky"],
+["قواعد الإنجليزية · ثنائي اللغة","The 12 English Tenses — النسخة ثنائية اللغة","الأزمنة الإنجليزية الاثنا عشر بالعربية والإنجليزية (54 صفحة): دليل بصري مع 25 صورة حقيقية و180 جملة ومفردات وحوارات.","samples/sample-tenses.pdf",""],
+["قواعد الإنجليزية · English Only","The 12 English Tenses — English Edition","النسخة الإنجليزية بالكامل بدون ترجمة عربية (43 صفحة) لمحبّات التعلّم المباشر بالإنجليزية، مع 25 صورة و180 جملة وحوارات.","samples/sample-tenses.pdf","alt"],
+["قصص إنجليزية ثنائية اللغة","Stories That Inspire — قصص ملهمة ثنائية اللغة","قصص إنجليزية–عربية للمستوى المتوسط (92 صفحة): The Library by the Sea وBeyond the Doubt وThe Calm Challenge.","","sky"],
+["الصوتيات والنطق · Phonics","The Butterfly Book of English Sounds","الإصدار الشامل للصوتيات والنطق (197 صفحة): 26 حرفاً و76 قصة مصوّرة مع الرموز الصوتية IPA وتلميحات عربية و12 صفحة تدريبات.","",""],
+["كتب الأطفال وتأسيس الإنجليزية","Little Steps to English — خطوات صغيرة نحو الإنجليزية","كتاب الأطفال المصوّر (92 صفحة): الحروف والكلمات والقصص والأغاني بأسلوب مبهج يبني حبّ الإنجليزية لدى الصغار.","","rose"],
+["كتب الأطفال وتأسيس الإنجليزية","The Butterfly ABC — كتاب الحروف المائي","كتاب الأبجدية بالألوان المائية للقراء الصغار (121 صفحة): 26 حرفاً و26 صوتاً متحركاً وثلاث قصص لطيفة في كل صفحة.","","sky"],
+["بطاقات مصوّرة للأطفال","English Poster Card — بطاقات الإنجليزية المصوّرة (A–Z)","مجموعة البطاقات المصوّرة (30 صفحة): 26 حرفاً و156 كلمة مصوّرة برسومات مائية جذابة. Look. Say. Learn.","","alt"],
+["الحياة الزوجية والذكاء العاطفي","الرجل على ما تعوّدينه","دليل المرأة الذكية إلى الحبّ الهادئ والذكاء العاطفي والدهاء الأنثوي الراقي (181 صفحة من الحكمة العملية لزواج دافئ وآمن).","samples/sample-man-habits.pdf","rose"],
+["طاقة الأنوثة والدلع","تفعيل طاقة الأنوثة والدلع عند المرأة","كيف تطلبين بأنوثة... فيُستجاب لكِ (62 صفحة): عبارات وقصص ملهمة من الحياة الزوجية.","samples/sample-feminine.pdf","rose"],
+["الحمل والعناية بالأم","كيف تعتنين بنفسكِ وصحتكِ خلال الحمل","كتابكِ اللطيف لرحلة الحمل (100 صفحة) — عناية نفسية وجسدية وصحية يوماً بيوم بأسلوب ودود ومشجّع.","samples/sample-motherhood.pdf","rose"],
+["الأبوة والأمومة · بيت العائلة","الأبوة والأمومة — دليل بيت العائلة","دليل عملي للأم والأب (129 صفحة · 12 قسماً · 56 فصلاً): من التعافي بعد الولادة والرضاعة إلى الروتين والتربية وتنظيم الشاشات.","samples/sample-parenting.pdf","sky"],
+["كتب اللغة الإنجليزية · مجاني كاملاً","قاموس أهم الكلمات والجمل والحوارات التي تحتاجها في الإمارات","دليلك اليومي الكامل للمقيمين والزوار في الإمارات (عربي – إنجليزي مع النطق، 173 صفحة). الكتاب الكامل مجاني 100%.","free-books/uae-english-dictionary.pdf","uae"]
+];
+document.getElementById('bookGrid').innerHTML=books.map(([cat,title,desc,sample,style])=>{
+ const cover = style==='uae'
+  ? `<img class="real" src="covers/book-uae-dictionary.jpg" alt="غلاف ${title}">`
+  : `<div class="cover ${style}"><div class="bf">🦋</div><b>${title}</b><small>إنعام المكي</small></div>`;
+ const sampleBtn = sample ? `<a class="sample" href="${sample}" target="_blank" rel="noopener">⬇ عينة مجانية PDF</a>` : '';
+ return `<article class="card book">${cover}<div class="pad"><div class="meta">${cat}</div><h3>${title}</h3><p>${desc}</p><div class="actions">${sampleBtn}<a class="order" href="https://www.instagram.com/inam_bookstore" target="_blank" rel="noopener">اطلبي الكتاب</a></div></div></article>`;
+}).join('');
+</script>
+</body>
+</html>
