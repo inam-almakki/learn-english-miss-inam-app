@@ -25,3 +25,7 @@ Learn English with Miss Inam — English learning app B2 to C2
 4. Tap Install.
 
 Requires Android 7 or newer.
+
+## موقع التطبيق / App website
+
+🌐 [تعلّم مع المعلمة إنعام المكي — صفحة تحميل التطبيق](https://inam-almakki.github.io/learn-english-miss-inam-app/)
