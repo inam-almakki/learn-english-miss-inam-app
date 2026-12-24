@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <base href="$FLUTTER_BASE_HREF">
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=Edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="description" content="Inaam's Golden Butterfly – فراشة إنعام الذهبية لتعليم الإنجليزية من B1 إلى C2. فكرة وإشراف: المعلمة إنعام سعدي المكي.">
+  <meta name="theme-color" content="#141D2E">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="فراشة إنعام">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+  <title>Inaam's Golden Butterfly — فراشة إنعام الذهبية</title>
+  <style>
+    @font-face {
+      font-family: 'Amiri';
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+      src: url('assets/assets/fonts/Amiri-Regular.ttf') format('truetype');
+    }
+    @font-face {
+      font-family: 'Amiri';
+      font-style: normal;
+      font-weight: 700;
+      font-display: swap;
+      src: url('assets/assets/fonts/Amiri-Bold.ttf') format('truetype');
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #141D2E;
+      font-family: 'Amiri', Georgia, serif;
+      overscroll-behavior: none;
+    }
+    .loading-shell {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 50% 35%, #23324F 0%, #141D2E 68%, #0C121D 100%);
+      color: #F6E6BC;
+      text-align: center;
+    }
+    .loading-ring {
+      width: 48px;
+      height: 48px;
+      border: 3px solid rgba(212, 175, 55, 0.25);
+      border-top-color: #E2BE5B;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin-bottom: 18px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .loading-title { font-size: 22px; font-weight: 700; margin-bottom: 6px; letter-spacing: 0.2px; }
+    .loading-sub { font-size: 13px; color: #CBB98A; }
+  </style>
+</head>
+<body>
+  <div id="loader" class="loading-shell">
+    <div class="loading-ring"></div>
+    <div class="loading-title">فراشة إنعام الذهبية</div>
+    <div class="loading-sub">فكرة وإشراف: المعلمة إنعام سعدي المكي</div>
+  </div>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>
