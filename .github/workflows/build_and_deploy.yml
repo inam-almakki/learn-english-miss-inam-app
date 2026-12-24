@@ -88,7 +88,7 @@ jobs:
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" build/release-apks/*.apk --clobber
           else
-            gh release create "$TAG" build/release-apks/*.apk --title "فراشة إنعام الذهبية v1.0.0" --notes "تطبيق تعليم الإنجليزية من B1 إلى C2 — فكرة وإشراف: المعلمة إنعام سعدي المكي. للتواصل: enjoyyourlifev@gmail.com"
+            gh release create "$TAG" build/release-apks/*.apk --title "فراشة إنعام الذهبية v1.0.0" --notes "تطبيق تعليم الإنجليزية من B1 إلى C2 — فكرة وإشراف: المعلمة إنعام سعدي المكي."
           fi
       - name: Build Flutter Web (for iPhone Safari / PWA)
         run: flutter build web --release --base-href "/learn-english-miss-inam-app/app/" --tree-shake-icons

@@ -90,23 +90,6 @@ class AboutScreen extends StatelessWidget {
               }
             },
           ),
-          const SizedBox(height: 10),
-          OutlinedButton.icon(
-            icon: const Icon(Icons.mail_outline),
-            label: const Text('راسلينا: ${CurriculumData.contactEmail}'),
-            onPressed: () async {
-              final uri = Uri(
-                scheme: 'mailto',
-                path: CurriculumData.contactEmail,
-                queryParameters: const {
-                  'subject': 'تطبيق فراشة إنعام الذهبية',
-                },
-              );
-              if (await canLaunchUrl(uri)) {
-                await launchUrl(uri, mode: LaunchMode.externalApplication);
-              }
-            },
-          ),
         ],
       ),
     );

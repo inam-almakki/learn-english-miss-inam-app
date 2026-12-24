@@ -5,7 +5,6 @@ import '../theme/app_theme.dart';
 class CurriculumData {
   static const String creatorCredit = 'فكرة وإشراف: المعلمة إنعام سعدي المكي';
   static const String websiteUrl = 'https://inam-almakki.github.io/learn-english-miss-inam-app/';
-  static const String contactEmail = 'enjoyyourlifev@gmail.com';
   static const String mediaBaseUrl = 'https://inam-almakki.github.io/learn-english-miss-inam-app/app-media';
 
   static final List<ButterflyLevel> levels = [
