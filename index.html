@@ -165,7 +165,7 @@ footer{background:var(--em);color:#dfeee7;padding:36px 5%;text-align:center}foot
 </footer>
 
 <script>
-const books=[
+const bookList=[
 ["كتب اللغة الإنجليزية","Real English Conversations — المحادثات الإنجليزية الواقعية","محادثات واقعية من المتوسط إلى المتقدم: 170 صفحة، 20 وحدة، 60 حواراً وأكثر من 400 عبارة عملية للتحدث بثقة ووضوح، مع ملفات صوتية بشرح صوتي لكل فصل.","samples/sample-conversations.pdf","","covers/real-conversations.jpg"],
 ["كتب اللغة الإنجليزية","الإنجليزية للحياة — Practical English for Real Life","دورتكِ العملية من الفهم إلى التواصل بثقة — الإصدار الموسّع ثنائي اللغة (B1+ إلى B2، 144 صفحة) مع ملفات صوتية بشرح لكل فصل.","samples/sample-practical-english.pdf","alt","covers/practical-english.jpg"],
 ["كتب اللغة الإنجليزية","الإنجليزية اليومية — English Daily Life","14 فصلاً و140 صفحة بأكثر من 560 كلمة و850 جملة وخرائط ذهنية للمنزل والمول والمطعم والسفر والصحة والمقابلات، مع شرح صوتي لكل فصل.","samples/sample-daily-life.pdf","sky","covers/daily-life.jpg"],
@@ -182,7 +182,7 @@ const books=[
 ["الأبوة والأمومة · بيت العائلة","الأبوة والأمومة — دليل بيت العائلة","دليل عملي للأم والأب (129 صفحة · 12 قسماً · 56 فصلاً): من التعافي بعد الولادة والرضاعة إلى الروتين والتربية وتنظيم الشاشات.","samples/sample-parenting.pdf","sky","covers/parenting.jpg"],
 ["كتب اللغة الإنجليزية · مجاني كاملاً","قاموس أهم الكلمات والجمل والحوارات التي تحتاجها في الإمارات","دليلك اليومي الكامل للمقيمين والزوار في الإمارات (عربي – إنجليزي مع النطق، 173 صفحة). الكتاب الكامل مجاني 100%.","free-books/uae-english-dictionary.pdf","uae","covers/book-uae-dictionary.jpg"]
 ];
-document.getElementById('bookGrid').innerHTML=books.map(([cat,title,desc,sample,style,coverImg])=>{
+document.getElementById('bookGrid').innerHTML=bookList.map(([cat,title,desc,sample,style,coverImg])=>{
  const cover = coverImg
   ? `<img class="real" src="${coverImg}" alt="غلاف ${title}">`
   : `<div class="cover ${style}"><div class="bf">🦋</div><b>${title}</b><small>إنعام المكي</small></div>`;
