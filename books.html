@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مكتبة كتب المعلمة إنعام سعدي المكي | تنزيل PDF مجانًا</title>
+<meta name="description" content="مكتبة كتب المعلمة إنعام سعدي المكي (المعلمة إنعام المكي): كتب تعليم اللغة الإنجليزية وكتب الأسرة والأمومة، مع تنزيل PDF مجانًا.">
+<meta property="og:title" content="مكتبة كتب المعلمة إنعام سعدي المكي">
+<meta property="og:description" content="تصفحي كتب المعلمة إنعام سعدي المكي ونزّليها PDF مجانًا.">
+<meta property="og:type" content="website">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,'Segoe UI',Tahoma,Arial,sans-serif;background:#fdf7fb;color:#33222e;line-height:1.7}
+header{background:linear-gradient(135deg,#7b2d8b,#c2187a);color:#fff;padding:48px 20px;text-align:center}
+header h1{margin:0 0 8px;font-size:clamp(26px,5vw,42px)}header p{margin:0;opacity:.92}
+.wrap{max-width:1100px;margin:0 auto;padding:24px 16px 60px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 22px}
+.tools input{flex:1;min-width:220px;padding:12px 16px;border:2px solid #e7c9dd;border-radius:14px;font-size:16px}
+.tools button{padding:12px 18px;border:0;border-radius:14px;background:#efe3f4;color:#6d2178;font-weight:700;cursor:pointer}
+.tools button.on{background:#a4136e;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.card{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 4px 18px rgba(123,45,139,.12);display:flex;flex-direction:column}
+.cover{height:190px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:18px;color:#fff;background:linear-gradient(150deg,#8e44ad,#c2187a)}
+.cover.alt{background:linear-gradient(150deg,#1565c0,#26a69a)}.cover.sky{background:linear-gradient(150deg,#0277bd,#7e57c2)}
+.cover.rose{background:linear-gradient(150deg,#ad1457,#ef6c00)}.cover .bf{font-size:34px}
+.cover b{font-size:18px;line-height:1.5}.cover small{opacity:.9}
+img.real{width:100%;height:190px;object-fit:cover}
+.pad{padding:16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.meta{font-size:13px;color:#a4136e;font-weight:700}.pad h3{margin:0;font-size:18px}.pad p{margin:0;color:#5b4756;font-size:14.5px;flex:1}
+.dl{display:block;text-align:center;background:#a4136e;color:#fff;text-decoration:none;font-weight:800;padding:12px;border-radius:12px}
+.soon{display:block;text-align:center;background:#f3e8f2;color:#8a6d84;font-weight:700;padding:12px;border-radius:12px}
+footer{text-align:center;padding:28px 16px;color:#6d5566}footer a{color:#a4136e;font-weight:700}
+</style>
+</head>
+<body>
+<header>
+<h1>🦋 مكتبة كتب المعلمة إنعام سعدي المكي</h1>
+<p>كتبي في تعليم اللغة الإنجليزية والأسرة والأمومة — تصفحي ونزّلي PDF مجانًا</p>
+</header>
+<div class="wrap">
+<div class="tools">
+<input id="q" type="search" placeholder="ابحثي عن كتاب…">
+<button data-f="all" class="on">كل الكتب</button>
+<button data-f="free">متاح للتنزيل</button>
+<button data-f="english">الإنجليزية</button>
+<button data-f="family">الأسرة والأمومة</button>
+</div>
+<div class="grid" id="grid"></div>
+</div>
+<footer>
+<p>المعلمة إنعام سعدي المكي — Learn English with Miss Inam</p>
+<p><a href="./">الموقع الرئيسي</a> · <a href="https://www.instagram.com/inam_bookstore" target="_blank" rel="noopener">Instagram @inam_bookstore</a></p>
+</footer>
+<script>
+const books=[
+["english","كتب اللغة الإنجليزية · مجاني كاملاً","قاموس أهم الكلمات والجمل والحوارات التي تحتاجها في الإمارات","دليلك اليومي الكامل للمقيمين والزوار في الإمارات (عربي – إنجليزي مع النطق، 173 صفحة). الكتاب الكامل مجاني 100%.","free-books/uae-english-dictionary.pdf","uae","تنزيل الكتاب كاملاً PDF"],
+["english","كتب اللغة الإنجليزية","Real English Conversations — المحادثات الإنجليزية الواقعية","محادثات واقعية من المتوسط إلى المتقدم: 170 صفحة، 20 وحدة، 60 حواراً وأكثر من 400 عبارة عملية.","samples/sample-conversations.pdf","","تنزيل عينة PDF"],
+["english","كتب اللغة الإنجليزية","الإنجليزية للحياة — Practical English for Real Life","دورتكِ العملية من الفهم إلى التواصل بثقة — الإصدار الموسّع ثنائي اللغة (B1+ إلى B2، 144 صفحة).","samples/sample-practical-english.pdf","alt","تنزيل عينة PDF"],
+["english","كتب اللغة الإنجليزية","الإنجليزية اليومية — English Daily Life","14 فصلاً و140 صفحة بأكثر من 560 كلمة و850 جملة وخرائط ذهنية للحياة اليومية.","samples/sample-daily-life.pdf","sky","تنزيل عينة PDF"],
+["english","قواعد الإنجليزية","The 12 English Tenses — الأزمنة الإنجليزية الاثنا عشر","الأزمنة الإنجليزية الاثنا عشر بالعربية والإنجليزية (54 صفحة): دليل بصري مع 180 جملة ومفردات وحوارات.","samples/sample-tenses.pdf","","تنزيل عينة PDF"],
+["english","قصص إنجليزية ثنائية اللغة","Stories That Inspire — قصص ملهمة ثنائية اللغة","قصص إنجليزية–عربية للمستوى المتوسط (92 صفحة).","","sky",""],
+["english","الصوتيات والنطق · Phonics","The Butterfly Book of English Sounds","الإصدار الشامل للصوتيات والنطق (197 صفحة): 26 حرفاً و76 قصة مصوّرة مع الرموز الصوتية IPA.","","",""],
+["english","كتب الأطفال وتأسيس الإنجليزية","Little Steps to English — خطوات صغيرة نحو الإنجليزية","كتاب الأطفال المصوّر (92 صفحة): الحروف والكلمات والقصص والأغاني.","","rose",""],
+["english","كتب الأطفال وتأسيس الإنجليزية","The Butterfly ABC — كتاب الحروف المائي","كتاب الأبجدية بالألوان المائية للقراء الصغار (121 صفحة).","","sky",""],
+["family","الحياة الزوجية والذكاء العاطفي","الرجل على ما تعوّدينه","دليل المرأة الذكية إلى الحبّ الهادئ والذكاء العاطفي (181 صفحة).","samples/sample-man-habits.pdf","rose","تنزيل عينة PDF"],
+["family","طاقة الأنوثة والدلع","تفعيل طاقة الأنوثة والدلع عند المرأة","كيف تطلبين بأنوثة... فيُستجاب لكِ (62 صفحة).","samples/sample-feminine.pdf","rose","تنزيل عينة PDF"],
+["family","الحمل والعناية بالأم","كيف تعتنين بنفسكِ وصحتكِ خلال الحمل","كتابكِ اللطيف لرحلة الحمل (100 صفحة).","samples/sample-motherhood.pdf","rose","تنزيل عينة PDF"],
+["family","الأبوة والأمومة · بيت العائلة","الأبوة والأمومة — دليل بيت العائلة","دليل عملي للأم والأب (129 صفحة · 12 قسماً · 56 فصلاً).","samples/sample-parenting.pdf","sky","تنزيل عينة PDF"]
+];
+let filter='all';
+function render(){
+ const q=document.getElementById('q').value.trim();
+ document.getElementById('grid').innerHTML=books
+ .filter(([g,cat,title,desc,file])=>(filter==='all'||(filter==='free'?file:g===filter))&&(!q||(title+desc+cat).includes(q)))
+ .map(([g,cat,title,desc,file,style,label])=>{
+  const cover=style==='uae'?`<img class="real" src="covers/book-uae-dictionary.jpg" alt="غلاف ${title}">`:`<div class="cover ${style}"><div class="bf">🦋</div><b>${title}</b><small>إنعام سعدي المكي</small></div>`;
+  const btn=file?`<a class="dl" href="${file}" download>⬇ ${label}</a>`:`<span class="soon">قريبًا للتنزيل</span>`;
+  return `<article class="card">${cover}<div class="pad"><div class="meta">${cat}</div><h3>${title}</h3><p>${desc}</p>${btn}</div></article>`;
+ }).join('')||'<p>لا توجد نتائج مطابقة.</p>';
+}
+document.getElementById('q').addEventListener('input',render);
+document.querySelectorAll('.tools button').forEach(b=>b.onclick=()=>{filter=b.dataset.f;document.querySelectorAll('.tools button').forEach(x=>x.classList.toggle('on',x===b));render();});
+render();
+</script>
+</body>
+</html>
