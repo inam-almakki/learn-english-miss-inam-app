@@ -37,15 +37,21 @@ jobs:
       - name: Ensure Android scaffolding without overwriting app code
         run: |
           if [ ! -f "android/settings.gradle.kts" ] && [ ! -f "android/settings.gradle" ]; then
-            cp android/app/build.gradle.kts /tmp/our-build.gradle.kts
             cp -a android/app/src /tmp/our-android-src
             flutter create --org com.inamalmakki --project-name golden_butterfly_app --platforms=android /tmp/gb_scaffold
             cp -a /tmp/gb_scaffold/android/. android/
-            cp /tmp/our-build.gradle.kts android/app/build.gradle.kts
             cp -a /tmp/our-android-src/. android/app/src/
           fi
           python3 - <<'PY'
-          import pathlib
+          import pathlib, re
+          g = pathlib.Path('android/app/build.gradle.kts')
+          gt = g.read_text()
+          gt = re.sub(r'minSdk\s*=\s*[^\n]+', 'minSdk = 24', gt, count=1)
+          if 'isMinifyEnabled' not in gt:
+              insert = 'release {\n            isMinifyEnabled = true\n            isShrinkResources = true\n            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")'
+              gt = gt.replace('release {', insert, 1)
+          g.write_text(gt)
+          print(gt)
           p = pathlib.Path('android/app/src/main/AndroidManifest.xml')
           t = p.read_text()
           if 'android.permission.INTERNET' not in t:
