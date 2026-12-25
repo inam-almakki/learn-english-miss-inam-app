@@ -926,7 +926,7 @@ function stopSpeak() {
 }
 // Add a ▶ button to every English sentence (.en) as content renders.
 function enhanceEnglish() {
-  document.querySelectorAll('.en:not([data-tts])').forEach(el => {
+  document.querySelectorAll('.en:not([data-tts]):not(h1):not(h2):not(h3)').forEach(el => {
     el.setAttribute('data-tts', '1');
     el.setAttribute('dir', 'ltr');
     el.style.direction = 'ltr';
@@ -1767,17 +1767,7 @@ function renderAbout() {
     </div>
     <button class="btn-navy" style="width:100%; margin-bottom:12px;" onclick="saveCertificate()">⬇ حفظ / مشاركة الشهادة</button>
     ${aboutTeacherHtml()}
-    <!--teacher-card-moved-->
-    <div class="card" style="display:none;">
-      <h3 style="margin:0 0 6px; color:var(--navy);"><span class="en" style="display:block;font-size:24px;font-weight:800;line-height:1.25;">About Miss Inam Almakki</span><span style="display:block;font-size:13px;font-weight:400;color:var(--muted);margin-top:1px;">عن المعلمة إنعام سعدي المكي</span></h3>
-      <p style="margin:0; font-size:15px; line-height:1.75;">
-        معلمة لغة إنجليزية وكاتبة وصانعة محتوى تعليمي رقمي، حاصلة على بكالوريوس التربية في اللغة الإنجليزية من جامعة البصرة. بخبرة تزيد عن 8 سنوات ومكتبة تضم أكثر من 15 كتاباً وكراسة تفاعلية، صُمّم تطبيق <strong>Inam's Golden Butterfly</strong> لمساعدة الطالبات العربيات على الطيران بثقة من <strong>B1 إلى C2</strong>.
-      </p>
-    </div>
-    <a class="btn-gold" style="display:block; text-align:center; text-decoration:none;" href="https://inam-almakki.github.io/learn-english-miss-inam-app/" target="_blank" rel="noopener">زيارة موقع المعلمة إنعام سعدي المكي</a><div class="social-row"><a class="social-btn tg" href="https://t.me/inamalmakki" target="_blank" rel="noopener">✦️ قناة التليغرام</a><a class="social-btn yt" href="https://youtube.com/@inam_bookstore1" target="_blank" rel="noopener">▶️ قناة اليوتيوب</a>
-          <a class="social-btn yt" href="https://www.instagram.com/inam_bookstore" target="_blank" rel="noopener">✦ إنستغرام</a>
-          <a class="social-btn yt" href="https://www.facebook.com/share/1GTBS7Ahvp/" target="_blank" rel="noopener">✦ فيسبوك</a></div>
-  `;
+    `;
 }
 
 // Init stardust & saved name
