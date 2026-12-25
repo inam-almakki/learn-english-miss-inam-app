@@ -17,8 +17,8 @@
 <link rel="icon" href="images/app-icon.jpg">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
-{"@type":"Person","name":"Inam Almakki","alternateName":"إنعام المكي","jobTitle":"English Teacher & Author","alumniOf":{"@type":"CollegeOrUniversity","name":"University of Basrah"},"sameAs":["https://www.instagram.com/inam_bookstore","https://www.tiktok.com/@inambookstore"]},
-{"@type":"MobileApplication","name":"Learn English with Miss Inam","operatingSystem":"Android 7+","applicationCategory":"EducationalApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"downloadUrl":"https://github.com/inam-almakki/learn-english-miss-inam-app/releases/download/golden-butterfly-v1.3.0/Inaam-Golden-Butterfly.apk"},
+{"@type":"Person","name":"Inam Almakki","alternateName":"إنعام المكي","jobTitle":"English Teacher & Author","alumniOf":{"@type":"CollegeOrUniversity","name":"University of Basrah"},"sameAs":["https://www.instagram.com/inam_bookstore","https://www.tiktok.com/@inambookstore","https://t.me/an_2sta","https://youtube.com/@inam_bookstore1"]},
+{"@type":"MobileApplication","name":"Learn English with Miss Inam","operatingSystem":"Android 7+","applicationCategory":"EducationalApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"downloadUrl":"https://github.com/inam-almakki/learn-english-miss-inam-app/releases/download/golden-butterfly-v1.4.0/Inaam-Golden-Butterfly.apk"},
 {"@type":"Book","name":"قاموس أهم الكلمات والجمل والحوارات التي تحتاجها في الإمارات","author":{"@type":"Person","name":"Inam Almakki"},"inLanguage":["ar","en"]}
 ]}
 </script>
@@ -56,13 +56,27 @@ section{padding:56px 5%}.kicker{color:var(--gold);font-weight:800}h2{font-size:c
 .cta{background:linear-gradient(135deg,var(--gold),#a87f2e);color:#fff;text-align:center;border-radius:32px;margin:0 5% 56px;padding:48px 6%}
 .cta h2{color:#fff}.cta .btn{background:var(--em);margin-top:18px}
 footer{background:var(--em);color:#dfeee7;padding:36px 5%;text-align:center}footer a{color:var(--gold2);font-weight:700}
+.social-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.social-btn{display:inline-flex;align-items:center;gap:7px;color:#fff!important;font-weight:800;padding:11px 22px;border-radius:999px;box-shadow:0 8px 20px rgba(0,0,0,.22)}
+.social-btn.tg{background:linear-gradient(135deg,#2AABEE,#229ED9)}
+.social-btn.yt{background:linear-gradient(135deg,#FF4E45,#D90429)}
+.shelf{background:linear-gradient(180deg,#fdf9ef,#f3e8cf);padding:34px 18px 8px;border-bottom:14px solid #8a6a3b;border-radius:8px;box-shadow:inset 0 -18px 24px rgba(138,106,59,.25)}
+.book3d{width:170px;margin:0 auto;perspective:900px}
+.book3d .bk{position:relative;transform:rotateY(-20deg) rotateX(2deg);transform-style:preserve-3d;transition:transform .35s;box-shadow:18px 22px 30px rgba(6,56,43,.35)}
+.book:hover .book3d .bk{transform:rotateY(-6deg) translateY(-6px)}
+.book3d .bk:before{content:"";position:absolute;inset:0 auto 0 0;width:14px;background:linear-gradient(90deg,rgba(0,0,0,.45),rgba(255,255,255,.25),rgba(0,0,0,.25));z-index:2;border-radius:3px 0 0 3px}
+.book3d .bk:after{content:"";position:absolute;top:3px;bottom:3px;right:-9px;width:9px;background:repeating-linear-gradient(90deg,#fff8e7 0 2px,#e8dcc0 2px 3px);transform:rotateY(55deg);transform-origin:left}
+.book3d img.real,.book3d .cover{height:240px;width:170px;object-fit:cover;object-position:top;border-radius:4px 10px 10px 4px}
+.women{background:linear-gradient(160deg,#fdf3f5,#fbf6ea);border-radius:32px;margin:0 5%}
+.app .steps{background:rgba(255,255,255,.10);border:1px solid rgba(232,207,143,.45);border-radius:18px;padding:16px 20px;margin:16px 0}
+.app .steps b{color:var(--gold2)}
 @media(max-width:820px){.hero,.about,.app{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}nav{gap:10px;font-size:.9rem}}
 </style>
 </head>
 <body>
 <nav>
   <a class="brand" href="#top">🦋 تعلّم مع المعلمة إنعام سعدي المكي</a>
-  <a href="#about">من أنا</a><a href="#learn">أقسام التعلم</a><a href="#app">التطبيق</a><a href="#books">مؤلفاتي</a><a href="books.html">📚 مكتبة كتبي المجانية</a><a href="#blog">المدونة</a><a href="#reviews">آراء الطالبات</a>
+  <a href="#about">من أنا</a><a href="#learn">أقسام التعلم</a><a href="#app">التطبيق</a><a href="#books">📚 مكتبة مؤلفاتي</a><a href="#women">🌸 المرأة والأسرة</a><a href="books.html">📚 مكتبة كتبي المجانية</a><a href="#blog">المدونة</a><a href="#reviews">آراء الطالبات</a>
   <a class="btn" href="#book">احجزي درسًا تجريبيًا</a>
 </nav>
 
@@ -70,9 +84,10 @@ footer{background:var(--em);color:#dfeee7;padding:36px 5%;text-align:center}foot
   <div>
     <span class="badge">⭐ معلمة لغة إنجليزية وصانعة محتوى تعليمي وكاتبة</span>
     <h1>تعلّم مع المعلمة <span>إنعام سعدي المكي</span></h1>
-    <p><b>Inam Almakki — English Teacher &amp; Author</b><br>أساعدكِ على إتقان اللغة الإنجليزية بخطوات عملية وممتعة، بدروس حضورية وكورس كامل من 3 كتب مع ملفات صوتية وشرح بالعربية والإنجليزية، ومعي كتب وعينات مجانية في الحياة الزوجية والحمل والأمومة وتفعيل طاقة الأنوثة.</p>
-    <a class="btn" href="#app">حمّلي تطبيق B2 إلى C2</a>
+    <p><b>Inam Almakki — English Teacher &amp; Author</b><br>أساعدكِ على إتقان اللغة الإنجليزية بخطوات عملية وممتعة، بدروس حضورية وكورس كامل من 3 كتب مع ملفات صوتية وشرح بالعربية والإنجليزية.</p>
+    <a class="btn" href="#app">حمّلي تطبيق B1 إلى C2</a>
     <a class="btn ghost" href="books.html">📚 مكتبة كتبي المجانية</a>
+    <div class="social-row"><a class="social-btn tg" href="https://t.me/an_2sta" target="_blank" rel="noopener">✈️ قناة التليغرام</a><a class="social-btn yt" href="https://youtube.com/@inam_bookstore1?si=Sj1wM54rTN7BYlXx" target="_blank" rel="noopener">▶️ قناة اليوتيوب</a></div>
   </div>
   <img src="images/hero-butterfly.jpg" alt="إنعام المكي — فراشات ذهبية وزمرّدية فوق كتاب مفتوح">
 </header>
@@ -116,18 +131,29 @@ footer{background:var(--em);color:#dfeee7;padding:36px 5%;text-align:center}foot
     <div class="kicker">📱 تطبيق المعلمة إنعام المكي</div>
     <h2>فراشة إنعام الذهبية… من B1 إلى C2</h2>
     <p>تطبيق «فراشة إنعام الذهبية» يأخذج من B1 إلى C2 عبر ست فراشات: قصص عالمية، محادثات واقعية، عبارات ذهبية، اختبار تحديد مستوى، حديقة إنجازات، ألعاب واختبارات دولية — بلا قواعد مملة.</p>
-    <ol><li>حمّلي ملف التطبيق APK.</li><li>افتحيه من «التنزيلات» في هاتفك.</li><li>اسمحي بالتثبيت من هذا المصدر إن طلب الهاتف.</li><li>اضغطي «تثبيت» وابدئي التعلم (أندرويد 7 فأحدث).</li></ol>
-    <a class="btn" href="https://github.com/inam-almakki/learn-english-miss-inam-app/releases/download/golden-butterfly-v1.3.0/Inaam-Golden-Butterfly.apk">⬇ حمّلي تطبيق فراشة إنعام الذهبية مجانًا (أندرويد)</a>
+    <div class="steps"><b>📲 أندرويد:</b> حجم ملف التطبيق حوالي <b>15 ميغابايت</b> فقط.
+    <ol><li>حمّلي ملف التطبيق APK.</li><li>افتحيه من «التنزيلات» في هاتفك.</li><li>اسمحي بالتثبيت من هذا المصدر إن طلب الهاتف.</li><li>اضغطي «تثبيت» وابدئي التعلم (أندرويد 7 فأحدث).</li></ol></div>
+    <div class="steps"><b>🍎 آيفون — أضيفيه للشاشة الرئيسية:</b>
+    <ol><li>افتحي نسخة الآيفون من الزر بالأسفل بمتصفح سفاري.</li><li>اضغطي زر المشاركة ⬆️ أسفل الشاشة.</li><li>اختاري «إضافة إلى الشاشة الرئيسية».</li><li>اضغطي «إضافة» — وسيظهر التطبيق كأيقونة على شاشتك.</li></ol></div>
+    <a class="btn" href="https://github.com/inam-almakki/learn-english-miss-inam-app/releases/download/golden-butterfly-v1.4.0/Inaam-Golden-Butterfly.apk">⬇ حمّلي تطبيق فراشة إنعام الذهبية مجانًا (أندرويد)</a>
     <a class="btn" href="app/">🦋 افتحي التطبيق على الآيفون / المتصفح</a>
+    <div class="social-row"><a class="social-btn tg" href="https://t.me/an_2sta" target="_blank" rel="noopener">✈️ قناة التليغرام</a><a class="social-btn yt" href="https://youtube.com/@inam_bookstore1?si=Sj1wM54rTN7BYlXx" target="_blank" rel="noopener">▶️ قناة اليوتيوب</a></div>
   </div>
   <img src="images/app-hero.jpg" alt="تطبيق تعلّم مع المعلمة إنعام المكي">
 </section>
 
 <section id="books">
-  <div class="kicker">📖 مكتبة مؤلفاتي (15 كتابًا)</div>
-  <h2>كتبي وعيناتي المجانية</h2>
-  <p class="sub">مؤلفاتي مع عينات PDF مجانية للتحميل المباشر، وكتاب قاموس الإمارات متاح كاملًا ومجانًا. لطلب النسخة الكاملة من أي كتاب راسليني على إنستغرام.</p>
+  <div class="kicker">📚 تبويب المكتبة</div>
+  <h2>مكتبة مؤلفاتي لتعليم الإنجليزية</h2>
+  <p class="sub">رفوف مكتبتي التعليمية: كتب الإنجليزية والأطفال والبطاقات المصوّرة، مع عينات PDF مجانية للتحميل المباشر، وكتاب قاموس الإمارات متاح كاملًا ومجانًا. لطلب النسخة الكاملة من أي كتاب راسليني على إنستغرام أو التليغرام.</p>
   <div class="grid" id="bookGrid"></div>
+</section>
+
+<section id="women" class="women">
+  <div class="kicker">🌸 قسم مستقل</div>
+  <h2>مكتبة المرأة والأسرة</h2>
+  <p class="sub">قسم منفصل تماماً عن تعليم الإنجليزية: كتب الحياة الزوجية وطاقة الأنوثة والحمل والأمومة، مع عينات مجانية.</p>
+  <div class="grid" id="womenGrid"></div>
 </section>
 
 <section id="blog">
@@ -161,7 +187,7 @@ footer{background:var(--em);color:#dfeee7;padding:36px 5%;text-align:center}foot
 
 <footer>
   <p>🦋 <b>تعلّم مع المعلمة إنعام المكي</b> — Inam Almakki, English Teacher &amp; Author</p>
-  <p><a href="https://www.instagram.com/inam_bookstore" target="_blank" rel="noopener">Instagram @inam_bookstore</a> · <a href="https://www.tiktok.com/@inambookstore" target="_blank" rel="noopener">TikTok @inambookstore</a> · <a href="#app">تحميل التطبيق</a></p>
+  <p><a href="https://www.instagram.com/inam_bookstore" target="_blank" rel="noopener">Instagram @inam_bookstore</a> · <a href="https://www.tiktok.com/@inambookstore" target="_blank" rel="noopener">TikTok @inambookstore</a> · <a href="https://t.me/an_2sta" target="_blank" rel="noopener">✈️ Telegram @an_2sta</a> · <a href="https://youtube.com/@inam_bookstore1?si=Sj1wM54rTN7BYlXx" target="_blank" rel="noopener">▶️ YouTube</a> · <a href="#app">تحميل التطبيق</a></p>
   <p>© إنعام المكي — جميع الحقوق محفوظة</p>
 </footer>
 
@@ -176,20 +202,26 @@ const bookList=[
 ["الصوتيات والنطق · Phonics","The Butterfly Book of English Sounds","الإصدار الشامل للصوتيات والنطق (197 صفحة): 26 حرفاً و76 قصة مصوّرة مع الرموز الصوتية IPA وتلميحات عربية و12 صفحة تدريبات.","","","covers/butterfly-sounds.jpg"],
 ["كتب الأطفال وتأسيس الإنجليزية","Little Steps to English — خطوات صغيرة نحو الإنجليزية","كتاب الأطفال المصوّر (92 صفحة): الحروف والكلمات والقصص والأغاني بأسلوب مبهج يبني حبّ الإنجليزية لدى الصغار.","","rose","covers/little-steps.jpg"],
 ["كتب الأطفال وتأسيس الإنجليزية","The Butterfly ABC — كتاب الحروف المائي","كتاب الأبجدية بالألوان المائية للقراء الصغار (121 صفحة): 26 حرفاً و26 صوتاً متحركاً وثلاث قصص لطيفة في كل صفحة.","","sky","covers/butterfly-abc.jpg"],
-["بطاقات مصوّرة للأطفال","English Poster Card — بطاقات الإنجليزية المصوّرة (A–Z)","مجموعة البطاقات المصوّرة (30 صفحة): 26 حرفاً و156 كلمة مصوّرة برسومات مائية جذابة. Look. Say. Learn.","","alt",""],
+["بطاقات مصوّرة للأطفال","English Poster Card — بطاقات الإنجليزية المصوّرة (A–Z)","مجموعة البطاقات المصوّرة (30 صفحة): 26 حرفاً و156 كلمة مصوّرة برسومات مائية جذابة. Look. Say. Learn.","","alt","covers/english-poster-card.jpg"],
 ["الحياة الزوجية والذكاء العاطفي","الرجل على ما تعوّدينه","دليل المرأة الذكية إلى الحبّ الهادئ والذكاء العاطفي والدهاء الأنثوي الراقي (181 صفحة من الحكمة العملية لزواج دافئ وآمن).","samples/sample-man-habits.pdf","rose","covers/man-habits.jpg"],
 ["طاقة الأنوثة والدلع","تفعيل طاقة الأنوثة والدلع عند المرأة","كيف تطلبين بأنوثة... فيُستجاب لكِ (62 صفحة): عبارات وقصص ملهمة من الحياة الزوجية.","samples/sample-feminine.pdf","rose","covers/feminine.jpg"],
 ["الحمل والعناية بالأم","كيف تعتنين بنفسكِ وصحتكِ خلال الحمل","كتابكِ اللطيف لرحلة الحمل (100 صفحة) — عناية نفسية وجسدية وصحية يوماً بيوم بأسلوب ودود ومشجّع.","samples/sample-motherhood.pdf","rose","covers/pregnancy.jpg"],
 ["الأبوة والأمومة · بيت العائلة","الأبوة والأمومة — دليل بيت العائلة","دليل عملي للأم والأب (129 صفحة · 12 قسماً · 56 فصلاً): من التعافي بعد الولادة والرضاعة إلى الروتين والتربية وتنظيم الشاشات.","samples/sample-parenting.pdf","sky","covers/parenting.jpg"],
 ["كتب اللغة الإنجليزية · مجاني كاملاً","قاموس أهم الكلمات والجمل والحوارات التي تحتاجها في الإمارات","دليلك اليومي الكامل للمقيمين والزوار في الإمارات (عربي – إنجليزي مع النطق، 173 صفحة). الكتاب الكامل مجاني 100%.","free-books/uae-english-dictionary.pdf","uae","covers/book-uae-dictionary.jpg"]
 ];
-document.getElementById('bookGrid').innerHTML=bookList.map(([cat,title,desc,sample,style,coverImg])=>{
- const cover = coverImg
-  ? `<img class="real" src="${coverImg}" alt="غلاف ${title}">`
-  : `<div class="cover ${style}"><div class="bf">🦋</div><b>${title}</b><small>إنعام المكي</small></div>`;
- const sampleBtn = sample ? `<a class="sample" href="${sample}" target="_blank" rel="noopener">⬇ عينة مجانية PDF</a>` : '';
- return `<article class="card book">${cover}<div class="pad"><div class="meta">${cat}</div><h3>${title}</h3><p>${desc}</p><div class="actions">${sampleBtn}<a class="order" href="https://www.instagram.com/inam_bookstore" target="_blank" rel="noopener">اطلبي الكتاب</a></div></div></article>`;
-}).join('');
+const womenCats=['الحياة الزوجية','طاقة الأنوثة','الحمل','الأبوة والأمومة'];
+function renderBooks(list){
+ return list.map(([cat,title,desc,sample,style,coverImg])=>{
+  const inner = coverImg
+   ? `<img class="real" src="${coverImg}" alt="غلاف كتاب ${title}" loading="lazy">`
+   : `<div class="cover ${style}"><div class="bf">🦋</div><b>${title}</b><small>إنعام المكي</small></div>`;
+  const cover = `<div class="shelf"><div class="book3d"><div class="bk">${inner}</div></div></div>`;
+  const sampleBtn = sample ? `<a class="sample" href="${sample}" target="_blank" rel="noopener">⬇ عينة مجانية PDF</a>` : '';
+  return `<article class="card book">${cover}<div class="pad"><div class="meta">${cat}</div><h3>${title}</h3><p>${desc}</p><div class="actions">${sampleBtn}<a class="order" href="https://www.instagram.com/inam_bookstore" target="_blank" rel="noopener">اطلبي الكتاب</a></div></div></article>`;
+ }).join('');
+}
+document.getElementById('bookGrid').innerHTML=renderBooks(bookList.filter(b=>!womenCats.some(c=>b[0].includes(c))));
+document.getElementById('womenGrid').innerHTML=renderBooks(bookList.filter(b=>womenCats.some(c=>b[0].includes(c))));
 </script>
 </body>
 </html>
