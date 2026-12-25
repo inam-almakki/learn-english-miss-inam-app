@@ -1,7 +1,7 @@
 name: golden_butterfly_app
-description: "Inaam's Golden Butterfly – فراشة إنعام الذهبية | تعليم الإنجليزية من B1 إلى C2 — فكرة وإشراف: المعلمة إنعام سعدي المكي"
+description: "Inam's Golden Butterfly – فراشة إنعام الذهبية | تعليم الإنجليزية من B1 إلى C2 — فكرة وإشراف: المعلمة إنعام سعدي المكي"
 publish_to: 'none'
-version: 1.1.0+2
+version: 1.2.0+3
 
 environment:
   sdk: '>=3.3.0 <4.0.0'
@@ -9,13 +9,8 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  flutter_localizations:
-    sdk: flutter
-  provider: ^6.1.2
-  shared_preferences: ^2.3.2
-  http: ^1.2.2
-  url_launcher: ^6.3.1
   flutter_tts: ^4.2.0
+  webview_flutter: ^4.10.0
 
 dev_dependencies:
   flutter_test:
@@ -25,20 +20,4 @@ dev_dependencies:
 flutter:
   uses-material-design: true
   assets:
-    - assets/images/b1_golden.webp
-    - assets/images/b1plus_emerald.webp
-    - assets/images/b2_sapphire.webp
-    - assets/images/b2plus_violet.webp
-    - assets/images/c1_coral.webp
-    - assets/images/c2_royal.webp
-    - assets/images/rare_moon.webp
-    - assets/images/rare_rose.webp
-    - assets/images/cocoon_golden.webp
-    - assets/images/garden_bg.webp
-  fonts:
-    - family: Amiri
-      fonts:
-        - asset: assets/fonts/Amiri-Regular.ttf
-          weight: 400
-        - asset: assets/fonts/Amiri-Bold.ttf
-          weight: 700
+    - assets/app.html

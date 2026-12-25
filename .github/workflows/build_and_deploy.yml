@@ -86,20 +86,21 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          TAG="golden-butterfly-v1.1.0"
+          TAG="golden-butterfly-v1.2.0"
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" build/release-apks/*.apk --clobber
           else
-            gh release create "$TAG" build/release-apks/*.apk --title "Inam's Golden Butterfly v1.1.0" --notes "تطبيق تعليم الإنجليزية من B1 إلى C2 — فكرة وإشراف: المعلمة إنعام سعدي المكي."
+            gh release create "$TAG" build/release-apks/*.apk --title "Inam's Golden Butterfly v1.2.0" --notes "تطبيق تعليم الإنجليزية من B1 إلى C2 — فكرة وإشراف: المعلمة إنعام سعدي المكي."
           fi
-      - name: Build Flutter Web (for iPhone Safari / PWA)
-        run: flutter build web --release --base-href "/learn-english-miss-inam-app/app/" --tree-shake-icons
       - name: Deploy web build into app/ on main (GitHub Pages serves main)
         working-directory: .
         run: |
           rm -rf app
           mkdir -p app
-          cp -a golden_butterfly_app/build/web/. app/
+          cp golden_butterfly_app/assets/app.html app/index.html
+          cp -a golden_butterfly_app/web/icons app/icons
+          cp golden_butterfly_app/web/manifest.json app/manifest.json
+          cp golden_butterfly_app/web/favicon.png app/favicon.png
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add app
