@@ -4,6 +4,9 @@ import 'package:flutter/services.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 import 'package:webview_flutter_android/webview_flutter_android.dart';
 import 'services/tts_service.dart';
+import 'dart:io';
+import 'package:path_provider/path_provider.dart';
+import 'package:share_plus/share_plus.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -51,6 +54,7 @@ class _AppShellState extends State<AppShell> {
       ..setJavaScriptMode(JavaScriptMode.unrestricted)
       ..setBackgroundColor(const Color(0xFF141D2E))
       ..addJavaScriptChannel('TTSBridge', onMessageReceived: _onTtsMessage)
+      ..addJavaScriptChannel('ShareBridge', onMessageReceived: _onShareMessage)
       ..loadFlutterAsset('assets/app.html');
     // Allow the in-app voice recorder (getUserMedia) to use the microphone.
     final platform = _controller.platform;
@@ -59,6 +63,18 @@ class _AppShellState extends State<AppShell> {
         request.grant();
       });
     }
+  }
+
+  Future<void> _onShareMessage(JavaScriptMessage message) async {
+    try {
+      final data = jsonDecode(message.message) as Map<String, dynamic>;
+      final b64 = (data['png'] as String).split(',').last;
+      final dir = await getTemporaryDirectory();
+      final file = File('${dir.path}/golden-butterfly-certificate.png');
+      await file.writeAsBytes(base64Decode(b64));
+      await Share.shareXFiles([XFile(file.path)],
+          text: "Inam's Golden Butterfly - Certificate");
+    } catch (_) {}
   }
 
   void _onTtsMessage(JavaScriptMessage message) {
