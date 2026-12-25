@@ -775,7 +775,7 @@ let state = {
   plIdx: 0, plScore: 0, plAnswered: false, plLastCorrect: false,
   selectedEn: null, matchedPairs: [],
   examIdx: 0, examQIdx: 0, examScore: 0, examSecLeft: 0,
-  speedIdx: 0, speedScore: 0, speedActive: false
+  speedIdx: 0, speedScore: 0, speedActive: false, speedDone: []
 };
 
 function loadState() {
@@ -1479,8 +1479,12 @@ duolingo:[[["Choose the real English word:","flumate","generous","brintle"],1,"g
 EXAMS.forEach(ex=>{ (EXTRA_EXAM_QS[ex.id]||[]).forEach(([arr,a,exp])=>ex.qs.push({q:arr[0],o:arr.slice(1),a,exp})); });
 
 // GAMES
-const GAME_PAIRS = [['Break the ice','كسر الجمود'],['Go the extra mile','بذل جهد إضافي'],['Food for thought','فكرة تستحق التأمل'],['Piece of cake','سهل جداً'],['Hit the books','بدء المذاكرة'],['Under the weather','متوعك صحياً'],['Cost an arm and a leg','باهظ الثمن'],['Once in a blue moon','نادراً جداً'],['Spill the beans','إفشاء السر'],['Bite the bullet','تحمّل الصعب بشجاعة'],['Call it a day','إنهاء العمل لليوم'],['Cut corners','الاختصار على حساب الجودة'],['Face the music','مواجهة العواقب'],['Get out of hand','الخروج عن السيطرة'],['Hang in there','اصبر ولا تستسلم'],['In the same boat','في نفس الموقف'],['Keep an eye on','راقب بانتباه'],['Miss the boat','فوات الفرصة'],['On cloud nine','في قمة السعادة'],['Pull yourself together','تمالك نفسك']];
-let matchPage = 0;
+let GAME_PAIRS = [['Break the ice','كسر الجمود'],['Go the extra mile','بذل جهد إضافي'],['Food for thought','فكرة تستحق التأمل'],['Piece of cake','سهل جداً'],['Hit the books','بدء المذاكرة'],['Under the weather','متوعك صحياً'],['Cost an arm and a leg','باهظ الثمن'],['Once in a blue moon','نادراً جداً'],['Spill the beans','إفشاء السر'],['Bite the bullet','تحمّل الصعب بشجاعة'],['Call it a day','إنهاء العمل لليوم'],['Cut corners','الاختصار على حساب الجودة'],['Face the music','مواجهة العواقب'],['Get out of hand','الخروج عن السيطرة'],['Hang in there','اصبر ولا تستسلم'],['In the same boat','في نفس الموقف'],['Keep an eye on','راقب بانتباه'],['Miss the boat','فوات الفرصة'],['On cloud nine','في قمة السعادة'],['Pull yourself together','تمالك نفسك']];
+const GAME_POOL = GAME_PAIRS.concat([['A blessing in disguise','نعمة متنكرة في صورة محنة'],['Beat around the bush','اللف والدوران دون صراحة'],['Better late than never','أن تأتي متأخراً خير من ألا تأتي'],['Break a leg','حظاً موفقاً'],['By the book','حسب القواعد تماماً'],['Down to earth','متواضع وواقعي'],['Easy does it','على مهلك وبحذر'],['Get cold feet','التراجع خوفاً في اللحظة الأخيرة'],['Give it a shot','جرّب حظك'],['Go down in flames','الفشل فشلاً ذريعاً'],['Hang out','قضاء الوقت مع الأصدقاء'],['Hit the sack','الذهاب للنوم'],['It is a small world','الدنيا صغيرة'],['Jump on the bandwagon','ركوب الموجة'],['Keep your chin up','ابقَ متفائلاً'],['Let the cat out of the bag','إفشاء السر دون قصد'],['No pain no gain','لا مكسب دون تعب'],['Off the record','غير رسمي ولا للنشر'],['On the ball','يقظ وسريع البديهة'],['Speak of the devil','ذكرنا القط فجاء ينط']]);
+let matchPage = 0, matchEnOrder = [], matchArOrder = [];
+function shuffleArr(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]];} return a; }
+function newMatchRound(){ GAME_PAIRS = shuffleArr(GAME_POOL).slice(0,20); matchPage=0; state.selectedEn=null; state.matchedPairs=[]; matchEnOrder=shuffleArr(GAME_PAIRS); matchArOrder=shuffleArr(GAME_PAIRS); saveState(); renderGames(); }
+GAME_PAIRS = shuffleArr(GAME_POOL).slice(0,20); matchEnOrder=shuffleArr(GAME_PAIRS); matchArOrder=shuffleArr(GAME_PAIRS);
 const SPEED_QS = [
   ['resilient',['مرن وقادر على التعافي','متسرّع','غامض'],0],['luminous',['مظلم','مضيء ومشرق','ثقيل'],1],
   ['humble',['متواضع','متكبّر','غاضب'],0],['peculiar',['عادي جداً','غريب ومميز','سهل'],1],
@@ -1512,15 +1516,15 @@ function renderGames() {
       }).join('')}
     </div>
     <div class="card">
-      <h3 style="margin:0 0 6px;">لعبة مطابقة العبارات الذهبية · 20 عبارة (${matchPage+1}/5)</h3>
+      <h3 style="margin:0 0 6px;">لعبة مطابقة العبارات الذهبية · 20 عبارة (${matchPage+1}/5)</h3><button class="btn-sm" style="background:var(--champagne); margin-bottom:8px;" onclick="newMatchRound()">🔀 جولة جديدة بعبارات مختلفة</button>
       <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px;">
-        ${GAME_PAIRS.slice(matchPage*4,matchPage*4+4).map(([en]) => {
+        ${matchEnOrder.filter(([en])=>GAME_PAIRS.slice(matchPage*4,matchPage*4+4).some(([e])=>e===en)).map(([en]) => {
           const m = state.matchedPairs.includes(en), s = state.selectedEn === en;
           return `<button class="btn-sm en" style="background:${m?'#D7F1E5':s?'var(--gold)':'var(--cream)'}; opacity:${m?0.6:1};" onclick="${m?'':`state.selectedEn='${en}';renderGames();`}">${en}</button>`;
         }).join('')}
       </div>
       <div style="display:flex; flex-wrap:wrap; gap:6px;">
-        ${GAME_PAIRS.slice(matchPage*4,matchPage*4+4).map(([en,ar]) => {
+        ${matchArOrder.filter(([en])=>GAME_PAIRS.slice(matchPage*4,matchPage*4+4).some(([e])=>e===en)).map(([en,ar]) => {
           const m = state.matchedPairs.includes(en);
           return `<button class="btn-sm" style="background:${m?'#D7F1E5':'#fff'}; border:1px solid var(--border);" onclick="${m?'':`pickMatch('${en}')`}">${ar}</button>`;
         }).join('')}
@@ -1566,8 +1570,13 @@ function pickMatch(en) {
   renderGames();
 }
 function answerSpeed(ok) {
-  if (ok) { state.xp += 15; playChime('ok'); toast('إجابة سريعة صحيحة! +15 ⚡'); }
-  else { playChime('err'); toast('حاولي في الكلمة التالية!'); }
+  const word = SPEED_QS[state.speedIdx % SPEED_QS.length][0];
+  state.speedDone = state.speedDone || [];
+  if (ok && !state.speedDone.includes(word)) {
+    state.speedDone.push(word); state.xp += 15; playChime('ok'); toast('إجابة سريعة صحيحة! +15 ⚡');
+  } else if (ok) {
+    playChime('ok'); toast('صحيحة ✓ لكن نجوم هذه المفردة أُخذت من قبل');
+  } else { playChime('err'); toast('جرّب الكلمة التالية!'); }
   state.speedIdx++; saveState(); syncStats(); renderGames();
 }
 
