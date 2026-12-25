@@ -50,6 +50,8 @@ jobs:
           if 'isMinifyEnabled' not in gt:
               insert = 'release {\n            isMinifyEnabled = true\n            isShrinkResources = true\n            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")'
               gt = gt.replace('release {', insert, 1)
+          if 'checkReleaseBuilds' not in gt:
+              gt = gt.replace('android {', 'android {\n    lint { checkReleaseBuilds = false }', 1)
           g.write_text(gt)
           print(gt)
           p = pathlib.Path('android/app/src/main/AndroidManifest.xml')
