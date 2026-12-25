@@ -73,7 +73,7 @@ class WelcomeScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 20),
                 const Text(
-                  'تعليم اللغة الإنجليزية',
+                  'فراشة إنعام الذهبية',
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     fontSize: 30,
@@ -84,7 +84,7 @@ class WelcomeScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 4),
                 const Text(
-                  "Golden Butterfly · فراشة إنعام الذهبية",
+                  "Inam's Golden Butterfly",
                   style: TextStyle(
                     fontSize: 15,
                     letterSpacing: 1.2,

@@ -34,7 +34,7 @@ class GoldenButterflyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: "تعليم اللغة الإنجليزية – Golden Butterfly",
+      title: "Inam's Golden Butterfly – فراشة إنعام الذهبية",
       debugShowCheckedModeBanner: false,
       theme: AppTheme.lightTheme(),
       locale: const Locale('ar'),

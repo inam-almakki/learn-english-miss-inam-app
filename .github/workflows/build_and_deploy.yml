@@ -56,7 +56,7 @@ jobs:
           t = p.read_text()
           if 'android.permission.INTERNET' not in t:
               t = t.replace('>', '>\n    <uses-permission android:name="android.permission.INTERNET" />', 1)
-          t = t.replace('android:label="golden_butterfly_app"', 'android:label="تعليم اللغة الإنجليزية"')
+          t = t.replace('android:label="golden_butterfly_app"', 'android:label="Inam's Golden Butterfly"')
           if 'TTS_SERVICE' not in t:
               t = t.replace('</manifest>', '    <queries><intent><action android:name="android.intent.action.TTS_SERVICE" /></intent></queries>\n</manifest>')
           p.write_text(t)
@@ -90,7 +90,7 @@ jobs:
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" build/release-apks/*.apk --clobber
           else
-            gh release create "$TAG" build/release-apks/*.apk --title "تعليم اللغة الإنجليزية – Golden Butterfly v1.1.0" --notes "تطبيق تعليم الإنجليزية من B1 إلى C2 — فكرة وإشراف: المعلمة إنعام سعدي المكي."
+            gh release create "$TAG" build/release-apks/*.apk --title "Inam's Golden Butterfly v1.1.0" --notes "تطبيق تعليم الإنجليزية من B1 إلى C2 — فكرة وإشراف: المعلمة إنعام سعدي المكي."
           fi
       - name: Build Flutter Web (for iPhone Safari / PWA)
         run: flutter build web --release --base-href "/learn-english-miss-inam-app/app/" --tree-shake-icons
