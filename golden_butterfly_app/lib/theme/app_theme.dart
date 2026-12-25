@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 class AppColors {
   // Royal Ivory, Champagne & Antique Gold palette
@@ -53,7 +54,14 @@ class AppTheme {
         displayColor: AppColors.navy,
       ),
       appBarTheme: const AppBarTheme(
-        backgroundColor: Colors.transparent,
+        backgroundColor: AppColors.ivory,
+        systemOverlayStyle: SystemUiOverlayStyle(
+          statusBarColor: AppColors.navy,
+          statusBarIconBrightness: Brightness.light,
+          statusBarBrightness: Brightness.dark,
+          systemNavigationBarColor: Colors.white,
+          systemNavigationBarIconBrightness: Brightness.dark,
+        ),
         elevation: 0,
         scrolledUnderElevation: 0,
         centerTitle: true,

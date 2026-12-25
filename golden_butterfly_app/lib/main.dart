@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:provider/provider.dart';
 import 'providers/app_state.dart';
@@ -7,6 +8,15 @@ import 'theme/app_theme.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  SystemChrome.setSystemUIOverlayStyle(
+    const SystemUiOverlayStyle(
+      statusBarColor: Color(0xFF141D2E),
+      statusBarIconBrightness: Brightness.light,
+      statusBarBrightness: Brightness.dark,
+      systemNavigationBarColor: Colors.white,
+      systemNavigationBarIconBrightness: Brightness.dark,
+    ),
+  );
   final appState = AppState();
   await appState.loadFromDisk();
 
@@ -24,7 +34,7 @@ class GoldenButterflyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: "Inaam's Golden Butterfly – فراشة إنعام الذهبية",
+      title: "تعليم اللغة الإنجليزية – Golden Butterfly",
       debugShowCheckedModeBanner: false,
       theme: AppTheme.lightTheme(),
       locale: const Locale('ar'),

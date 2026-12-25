@@ -29,12 +29,12 @@ class AboutScreen extends StatelessWidget {
                 ),
                 SizedBox(height: 10),
                 Text(
-                  'فراشة إنعام الذهبية',
+                  'تعليم اللغة الإنجليزية',
                   style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800, color: Color(0xFFFDF3D6)),
                 ),
                 SizedBox(height: 4),
                 Text(
-                  "Inaam's Golden Butterfly · v1.0.0",
+                  "Golden Butterfly · فراشة إنعام الذهبية · v1.1.0",
                   style: TextStyle(color: AppColors.goldBright, fontSize: 13),
                 ),
                 SizedBox(height: 12),

@@ -5,6 +5,7 @@ import '../data/curriculum_data.dart';
 import '../models/app_models.dart';
 import '../providers/app_state.dart';
 import '../theme/app_theme.dart';
+import '../widgets/english_text.dart';
 
 class ExamsScreen extends StatelessWidget {
   const ExamsScreen({super.key});
@@ -166,17 +167,14 @@ class _TimedMockScreenState extends State<TimedMockScreen> {
                     ),
                   ),
                   const SizedBox(height: 16),
-                  Directionality(
-                    textDirection: TextDirection.ltr,
-                    child: Text(q.promptEn, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
-                  ),
+                  EnText(q.promptEn, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
                   const SizedBox(height: 12),
                   ...List.generate(q.options.length, (oi) {
                     return RadioListTile<int>(
                       value: oi,
                       groupValue: _picked,
                       onChanged: (v) => setState(() => _picked = v),
-                      title: Directionality(textDirection: TextDirection.ltr, child: Text(q.options[oi])),
+                      title: EnText(q.options[oi]),
                     );
                   }),
                   if (_picked != null)

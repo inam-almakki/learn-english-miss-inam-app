@@ -4,11 +4,11 @@ import '../data/curriculum_data.dart';
 import '../models/app_models.dart';
 
 class AppState extends ChangeNotifier {
-  int _xp = 80;
-  int _streakDays = 4;
+  int _xp = 0;
+  int _streakDays = 0;
   int _unlockedLevelIndex = 0; // 0 = B1
   bool _hasCompletedPlacement = false;
-  final Map<int, double> _levelProgress = {0: 0.35};
+  final Map<int, double> _levelProgress = {};
   final Set<int> _completedLevelTests = {};
   final Set<String> _completedChallenges = {};
 
@@ -36,11 +36,11 @@ class AppState extends ChangeNotifier {
 
   Future<void> loadFromDisk() async {
     final prefs = await SharedPreferences.getInstance();
-    _xp = prefs.getInt('xp') ?? 80;
-    _streakDays = prefs.getInt('streak') ?? 4;
-    _unlockedLevelIndex = prefs.getInt('unlocked_idx') ?? 0;
-    _hasCompletedPlacement = prefs.getBool('placement_done') ?? false;
-    final passed = prefs.getStringList('passed_levels') ?? [];
+    _xp = prefs.getInt('v2_xp') ?? 0;
+    _streakDays = prefs.getInt('v2_streak') ?? 0;
+    _unlockedLevelIndex = prefs.getInt('v2_unlocked_idx') ?? 0;
+    _hasCompletedPlacement = prefs.getBool('v2_placement_done') ?? false;
+    final passed = prefs.getStringList('v2_passed_levels') ?? [];
     _completedLevelTests
       ..clear()
       ..addAll(passed.map(int.parse));
@@ -49,12 +49,12 @@ class AppState extends ChangeNotifier {
 
   Future<void> _save() async {
     final prefs = await SharedPreferences.getInstance();
-    await prefs.setInt('xp', _xp);
-    await prefs.setInt('streak', _streakDays);
-    await prefs.setInt('unlocked_idx', _unlockedLevelIndex);
-    await prefs.setBool('placement_done', _hasCompletedPlacement);
+    await prefs.setInt('v2_xp', _xp);
+    await prefs.setInt('v2_streak', _streakDays);
+    await prefs.setInt('v2_unlocked_idx', _unlockedLevelIndex);
+    await prefs.setBool('v2_placement_done', _hasCompletedPlacement);
     await prefs.setStringList(
-      'passed_levels',
+      'v2_passed_levels',
       _completedLevelTests.map((e) => e.toString()).toList(),
     );
   }

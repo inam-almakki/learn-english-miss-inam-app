@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import '../data/curriculum_data.dart';
 import '../providers/app_state.dart';
 import '../theme/app_theme.dart';
+import '../widgets/english_text.dart';
 import '../widgets/animated_butterfly.dart';
 import 'main_shell.dart';
 
@@ -151,13 +152,7 @@ class _PlacementTestScreenState extends State<PlacementTestScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Directionality(
-                        textDirection: TextDirection.ltr,
-                        child: Text(
-                          q.promptEn,
-                          style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700, height: 1.5, color: AppColors.navy),
-                        ),
-                      ),
+                      EnText(q.promptEn, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700, height: 1.5, color: AppColors.navy)),
                       const SizedBox(height: 10),
                       Text('تلميح: ${q.hintAr}', style: const TextStyle(fontSize: 12.5, color: AppColors.goldDeep)),
                     ],
@@ -186,12 +181,7 @@ class _PlacementTestScreenState extends State<PlacementTestScreen> {
                         textDirection: TextDirection.ltr,
                         child: Row(
                           children: [
-                            Expanded(
-                              child: Text(
-                                q.options[optIdx],
-                                style: const TextStyle(fontSize: 15.5, fontWeight: FontWeight.w600),
-                              ),
-                            ),
+                            Expanded(child: EnText(q.options[optIdx], style: const TextStyle(fontSize: 15.5, fontWeight: FontWeight.w600))),
                             if (active) const Icon(Icons.check_circle, color: AppColors.goldDeep),
                           ],
                         ),

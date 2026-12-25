@@ -3,7 +3,9 @@ import 'package:provider/provider.dart';
 import '../data/curriculum_data.dart';
 import '../providers/app_state.dart';
 import '../theme/app_theme.dart';
+import '../services/tts_service.dart';
 import '../widgets/animated_butterfly.dart';
+import '../widgets/english_text.dart';
 
 class LevelDetailScreen extends StatefulWidget {
   final int levelIndex;
@@ -16,7 +18,9 @@ class LevelDetailScreen extends StatefulWidget {
 class _LevelDetailScreenState extends State<LevelDetailScreen>
     with SingleTickerProviderStateMixin {
   late final TabController _tabs;
-  bool _showArabicDialogue = true;
+  bool _showArabicDialogue = false;
+  bool _showIdiomMeaning = false;
+  bool _showStorySummary = false;
   int? _storyAnswer;
   int? _grammarAnswer;
   final TextEditingController _writingController = TextEditingController();
@@ -33,6 +37,7 @@ class _LevelDetailScreenState extends State<LevelDetailScreen>
 
   @override
   void dispose() {
+    TtsService.instance.stop();
     _tabs.dispose();
     _writingController.dispose();
     _chatController.dispose();
@@ -93,18 +98,35 @@ class _LevelDetailScreenState extends State<LevelDetailScreen>
     return Scaffold(
       appBar: AppBar(
         title: Text('${level.badge} · ${level.nameAr}'),
-        bottom: TabBar(
-          controller: _tabs,
-          isScrollable: true,
-          indicatorColor: level.accent,
-          labelColor: AppColors.navy,
-          tabs: const [
+        bottom: PreferredSize(
+          preferredSize: const Size.fromHeight(76),
+          child: Column(
+            children: [
+              TabBar(
+                controller: _tabs,
+                isScrollable: true,
+                tabAlignment: TabAlignment.start,
+                indicatorColor: level.accent,
+                indicatorWeight: 3.5,
+                labelColor: AppColors.navy,
+                unselectedLabelColor: AppColors.inkMuted,
+                tabs: const [
             Tab(text: 'حوارات'),
             Tab(text: 'عبارات'),
             Tab(text: 'قصة عالمية'),
             Tab(text: 'القواعد من السياق'),
-            Tab(text: 'ذكاء اصطناعي وكتابة'),
-          ],
+                  Tab(text: 'ذكاء اصطناعي وكتابة'),
+                ],
+              ),
+              const Padding(
+                padding: EdgeInsets.only(bottom: 6),
+                child: Text(
+                  '↔ اسحبي يميناً ويساراً للتنقل بين التبويبات',
+                  style: TextStyle(fontSize: 11.5, color: AppColors.inkMuted, fontWeight: FontWeight.w600),
+                ),
+              ),
+            ],
+          ),
         ),
       ),
       body: Column(
@@ -165,6 +187,33 @@ class _LevelDetailScreenState extends State<LevelDetailScreen>
                         ),
                       ],
                     ),
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 8,
+                      children: [
+                        ElevatedButton.icon(
+                          icon: const Text('🔊'),
+                          label: const Text('تشغيل الحوار كاملاً'),
+                          onPressed: () => TtsService.instance.speakDialogue(
+                            level.dialogue.map((l) => '${l.speaker}. ${l.en}').toList(),
+                          ),
+                        ),
+                        OutlinedButton.icon(
+                          icon: const Text('🐢'),
+                          label: const Text('تشغيل الحوار ببطء'),
+                          onPressed: () => TtsService.instance.speakDialogue(
+                            level.dialogue.map((l) => '${l.speaker}. ${l.en}').toList(),
+                            slow: true,
+                          ),
+                        ),
+                        OutlinedButton.icon(
+                          icon: const Icon(Icons.stop_circle_outlined, size: 18),
+                          label: const Text('إيقاف'),
+                          onPressed: () => TtsService.instance.stop(),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 12),
                     ...level.dialogue.map(
                       (line) => Card(
                         margin: const EdgeInsets.only(bottom: 10),
@@ -175,10 +224,7 @@ class _LevelDetailScreenState extends State<LevelDetailScreen>
                             children: [
                               Text(line.speaker, style: TextStyle(color: level.accent, fontWeight: FontWeight.w800)),
                               const SizedBox(height: 4),
-                              Directionality(
-                                textDirection: TextDirection.ltr,
-                                child: Text(line.en, style: const TextStyle(fontSize: 15, height: 1.5)),
-                              ),
+                              EnText(line.en, style: const TextStyle(fontSize: 15, height: 1.5)),
                               if (_showArabicDialogue) ...[
                                 const SizedBox(height: 6),
                                 Text(line.ar, style: const TextStyle(fontSize: 13, color: AppColors.inkMuted)),
@@ -199,6 +245,14 @@ class _LevelDetailScreenState extends State<LevelDetailScreen>
                 ListView(
                   padding: const EdgeInsets.all(16),
                   children: [
+                    Align(
+                      alignment: Alignment.centerLeft,
+                      child: TextButton.icon(
+                        icon: Icon(_showIdiomMeaning ? Icons.visibility_off : Icons.visibility, size: 16),
+                        label: Text(_showIdiomMeaning ? 'إخفاء الترجمة' : 'إظهار الترجمة'),
+                        onPressed: () => setState(() => _showIdiomMeaning = !_showIdiomMeaning),
+                      ),
+                    ),
                     ...level.idioms.map(
                       (item) => Card(
                         margin: const EdgeInsets.only(bottom: 12),
@@ -207,19 +261,18 @@ class _LevelDetailScreenState extends State<LevelDetailScreen>
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Directionality(
-                                textDirection: TextDirection.ltr,
-                                child: Text(
-                                  item.phrase,
-                                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: level.accent),
-                                ),
+                              EnText(
+                                item.phrase,
+                                style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: level.accent),
                               ),
-                              const SizedBox(height: 6),
-                              Text(item.meaningAr, style: const TextStyle(fontWeight: FontWeight.w700)),
+                              if (_showIdiomMeaning) ...[
+                                const SizedBox(height: 6),
+                                Text(item.meaningAr, style: const TextStyle(fontWeight: FontWeight.w700)),
+                              ],
                               const SizedBox(height: 8),
-                              Directionality(
-                                textDirection: TextDirection.ltr,
-                                child: Text('"${item.exampleEn}"', style: const TextStyle(color: AppColors.inkMuted, fontStyle: FontStyle.italic)),
+                              EnText(
+                                item.exampleEn,
+                                style: const TextStyle(color: AppColors.inkMuted, fontStyle: FontStyle.italic),
                               ),
                               const SizedBox(height: 6),
                               Text(item.tipAr, style: const TextStyle(fontSize: 12.5, color: AppColors.goldDeep)),
@@ -252,22 +305,31 @@ class _LevelDetailScreenState extends State<LevelDetailScreen>
                             ),
                             Text(level.story.titleAr, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800)),
                             const SizedBox(height: 4),
-                            Directionality(
-                              textDirection: TextDirection.ltr,
-                              child: Text(level.story.titleEn, style: TextStyle(color: level.accent, fontWeight: FontWeight.w600)),
-                            ),
+                            EnText(level.story.titleEn, style: TextStyle(color: level.accent, fontWeight: FontWeight.w600)),
                             const SizedBox(height: 12),
-                            Directionality(
-                              textDirection: TextDirection.ltr,
-                              child: Text(level.story.excerptEn, style: const TextStyle(fontSize: 15, height: 1.7)),
+                            EnText(level.story.excerptEn, style: const TextStyle(fontSize: 15, height: 1.7)),
+                            const SizedBox(height: 6),
+                            Wrap(
+                              spacing: 8,
+                              children: [
+                                OutlinedButton.icon(
+                                  icon: const Text('🐢'),
+                                  label: const Text('استماع بطيء للقصة'),
+                                  onPressed: () => TtsService.instance.speak(level.story.excerptEn, slow: true),
+                                ),
+                                TextButton.icon(
+                                  icon: Icon(_showStorySummary ? Icons.visibility_off : Icons.visibility, size: 16),
+                                  label: Text(_showStorySummary ? 'إخفاء الترجمة' : 'إظهار الترجمة'),
+                                  onPressed: () => setState(() => _showStorySummary = !_showStorySummary),
+                                ),
+                              ],
                             ),
-                            const SizedBox(height: 10),
-                            Text(level.story.summaryAr, style: const TextStyle(fontSize: 13, color: AppColors.inkMuted)),
+                            if (_showStorySummary) ...[
+                              const SizedBox(height: 6),
+                              Text(level.story.summaryAr, style: const TextStyle(fontSize: 13, color: AppColors.inkMuted)),
+                            ],
                             const Divider(height: 24),
-                            Directionality(
-                              textDirection: TextDirection.ltr,
-                              child: Text(level.story.question, style: const TextStyle(fontWeight: FontWeight.w700)),
-                            ),
+                            EnText(level.story.question, style: const TextStyle(fontWeight: FontWeight.w700)),
                             const SizedBox(height: 8),
                             ...List.generate(level.story.options.length, (oi) {
                               return RadioListTile<int>(
@@ -279,10 +341,7 @@ class _LevelDetailScreenState extends State<LevelDetailScreen>
                                     context.read<AppState>().addLessonProgress(widget.levelIndex, 0.25, rewardXp: 35);
                                   }
                                 },
-                                title: Directionality(
-                                  textDirection: TextDirection.ltr,
-                                  child: Text(level.story.options[oi]),
-                                ),
+                                title: EnText(level.story.options[oi]),
                               );
                             }),
                           ],
@@ -304,10 +363,7 @@ class _LevelDetailScreenState extends State<LevelDetailScreen>
                           children: [
                             const Text('افهمي القاعدة من السياق بدون حفظ جاف', style: TextStyle(fontWeight: FontWeight.w800, fontSize: 16)),
                             const SizedBox(height: 12),
-                            Directionality(
-                              textDirection: TextDirection.ltr,
-                              child: Text(level.grammar.contextEn, style: const TextStyle(fontSize: 16.5, height: 1.6, fontWeight: FontWeight.w600)),
-                            ),
+                            EnText(level.grammar.contextEn, style: const TextStyle(fontSize: 16.5, height: 1.6, fontWeight: FontWeight.w600)),
                             const SizedBox(height: 10),
                             Text(level.grammar.questionAr, style: const TextStyle(color: AppColors.inkMuted)),
                             const SizedBox(height: 10),
@@ -321,10 +377,7 @@ class _LevelDetailScreenState extends State<LevelDetailScreen>
                                     context.read<AppState>().addLessonProgress(widget.levelIndex, 0.2);
                                   }
                                 },
-                                title: Directionality(
-                                  textDirection: TextDirection.ltr,
-                                  child: Text(level.grammar.options[oi]),
-                                ),
+                                title: EnText(level.grammar.options[oi]),
                               );
                             }),
                             if (_grammarAnswer != null) ...[
@@ -366,12 +419,9 @@ class _LevelDetailScreenState extends State<LevelDetailScreen>
                                   color: m['role'] == 'ai' ? AppColors.cream : AppColors.navy,
                                   borderRadius: BorderRadius.circular(14),
                                 ),
-                                child: Directionality(
-                                  textDirection: TextDirection.ltr,
-                                  child: Text(
-                                    m['text']!,
-                                    style: TextStyle(color: m['role'] == 'ai' ? AppColors.navy : Colors.white),
-                                  ),
+                                child: EnText(
+                                  m['text']!,
+                                  style: TextStyle(color: m['role'] == 'ai' ? AppColors.navy : Colors.white),
                                 ),
                               ),
                             )),
@@ -380,6 +430,8 @@ class _LevelDetailScreenState extends State<LevelDetailScreen>
                                 Expanded(
                                   child: TextField(
                                     controller: _chatController,
+                                    textDirection: TextDirection.ltr,
+                                    textAlign: TextAlign.left,
                                     decoration: const InputDecoration(
                                       hintText: 'اكتبي ردكِ بالإنجليزية...',
                                       isDense: true,
@@ -417,13 +469,12 @@ class _LevelDetailScreenState extends State<LevelDetailScreen>
                           children: [
                             const Text('تمرين الكتابة', style: TextStyle(fontWeight: FontWeight.w800)),
                             const SizedBox(height: 6),
-                            Directionality(
-                              textDirection: TextDirection.ltr,
-                              child: Text(level.writingPromptEn, style: const TextStyle(color: AppColors.inkMuted)),
-                            ),
+                            EnText(level.writingPromptEn, style: const TextStyle(color: AppColors.inkMuted)),
                             const SizedBox(height: 8),
                             TextField(
                               controller: _writingController,
+                              textDirection: TextDirection.ltr,
+                              textAlign: TextAlign.left,
                               maxLines: 4,
                               decoration: InputDecoration(
                                 hintText: level.writingTipAr,

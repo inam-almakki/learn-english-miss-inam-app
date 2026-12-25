@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import '../data/curriculum_data.dart';
 import '../providers/app_state.dart';
 import '../theme/app_theme.dart';
+import '../widgets/english_text.dart';
 import '../widgets/animated_butterfly.dart';
 
 class GamesScreen extends StatefulWidget {
@@ -60,7 +61,13 @@ class _GamesScreenState extends State<GamesScreen> {
                       final done = _matched.contains(en);
                       final sel = _selectedEn == en;
                       return ChoiceChip(
-                        label: Directionality(textDirection: TextDirection.ltr, child: Text(en)),
+                        label: Directionality(
+                          textDirection: TextDirection.ltr,
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [Text(en), SpeakButton(en)],
+                          ),
+                        ),
                         selected: sel || done,
                         onSelected: done ? null : (_) => setState(() => _selectedEn = en),
                       );
