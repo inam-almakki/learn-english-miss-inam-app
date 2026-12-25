@@ -265,12 +265,12 @@
     background: #FFFFFF; border: 1px solid var(--border); border-radius: 20px;
     padding: 13px 14px; margin-bottom: 11px;
   }
-  .en { direction: ltr; text-align: left; unicode-bidi: isolate; font-family: 'Amiri', Georgia, serif; }
+  .en { direction: ltr !important; text-align: left !important; unicode-bidi: isolate; font-family: 'Amiri', Georgia, serif; }
   .tts-btn { direction: ltr; border: 1px solid var(--border); background: var(--champagne); border-radius: 999px; padding: 1px 8px; margin-inline-start: 6px; cursor: pointer; font-size: 13px; vertical-align: middle; }
   .social-row { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:12px; }
   .social-btn { display:inline-flex; align-items:center; gap:6px; text-decoration:none; font-weight:800; font-size:13.5px; color:#fff; padding:9px 16px; border-radius:999px; box-shadow:0 6px 16px rgba(0,0,0,.18); }
-  .social-btn.tg { background:linear-gradient(135deg,#2AABEE,#229ED9); }
-  .social-btn.yt { background:linear-gradient(135deg,#FF4E45,#D90429); }
+  .social-btn.tg { background:linear-gradient(135deg,#1B2A45,#141D2E); border:1px solid #C9A24B; color:#E7CF8F; }
+  .social-btn.yt { background:linear-gradient(135deg,#1B2A45,#141D2E); border:1px solid #C9A24B; color:#E7CF8F; }
   .story-circles { position:relative; display:flex; flex-direction:column; align-items:center; gap:26px; padding:22px 8px 26px; perspective:800px; }
   .story-circles::before { content:""; position:absolute; top:30px; bottom:30px; left:50%; width:0; border-left:4px dotted #D9B45B; opacity:.65; }
   .story-circle { position:relative; z-index:1; transition:transform .3s; }
@@ -455,6 +455,10 @@
   }
   .toast.show { display: block; }
   .star-btn { border: none; background: transparent; font-size: 18px; cursor: pointer; padding: 0 3px; }
+  body.night { background:#0B1120 !important; color:#E8EDF5; }
+  body.night .card, body.night .idiom-card { background:#16213A !important; color:#E8EDF5; border-color:#2A3A5C; }
+  body.night .btn-sm { color:#E8EDF5; }
+  body.night input, body.night select { background:#16213A; color:#E8EDF5; }
 </style>
 </head>
 <body>
@@ -468,7 +472,7 @@
     </div>
   </div>
   <div class="ribbon-actions">
-    <button class="r-btn" id="soundToggle" onclick="toggleSound()">🔊 المؤثرات: مفعّلة</button>
+    <button class="r-btn" id="soundToggle" onclick="toggleSound()">▶ المؤثرات: مفعّلة</button>
     <button class="r-btn" id="layoutToggle" onclick="toggleLayout()">↔ عرض واسع</button>
   </div>
 </div>
@@ -487,9 +491,9 @@
         <button class="quick-link" onclick="go('garden')">حديقة الطالب</button>
         <button class="quick-link" onclick="go('exams')">الاختبارات الدولية</button>
         <button class="quick-link" onclick="go('games')">الألعاب والسرعة</button>
-        <button class="quick-link" onclick="go('about')">شهادتي وحول التطبيق</button><div class="social-row"><a class="social-btn tg" href="https://t.me/inamalmakki" target="_blank" rel="noopener">✈️ قناة التليغرام</a><a class="social-btn yt" href="https://youtube.com/@inam_bookstore1" target="_blank" rel="noopener">▶️ قناة اليوتيوب</a>
-          <a class="social-btn yt" href="https://www.instagram.com/inam_bookstore" target="_blank" rel="noopener">📸 إنستغرام</a>
-          <a class="social-btn yt" href="https://www.facebook.com/share/1GTBS7Ahvp/" target="_blank" rel="noopener">📘 فيسبوك</a></div>
+        <button class="quick-link" onclick="go('about')">شهادتي وحول التطبيق</button><div class="social-row"><a class="social-btn tg" href="https://t.me/inamalmakki" target="_blank" rel="noopener">✦️ قناة التليغرام</a><a class="social-btn yt" href="https://youtube.com/@inam_bookstore1" target="_blank" rel="noopener">▶️ قناة اليوتيوب</a>
+          <a class="social-btn yt" href="https://www.instagram.com/inam_bookstore" target="_blank" rel="noopener">✦ إنستغرام</a>
+          <a class="social-btn yt" href="https://www.facebook.com/share/1GTBS7Ahvp/" target="_blank" rel="noopener">✦ فيسبوك</a></div>
       </div>
     </div>
     <div class="side-box">
@@ -530,9 +534,9 @@
         <div style="position:relative; z-index:2;">
           <button class="btn-gold" onclick="openPlacement()">ابدأ اختبار تحديد المستوى المرح ✦</button>
           <button class="btn-outline" onclick="go('home')">الدخول مباشرة إلى المسار</button>
-          <div class="creator-badge">فكرة وإشراف: المعلمة إنعام سعدي المكي</div><div class="social-row"><a class="social-btn tg" href="https://t.me/inamalmakki" target="_blank" rel="noopener">✈️ قناة التليغرام</a><a class="social-btn yt" href="https://youtube.com/@inam_bookstore1" target="_blank" rel="noopener">▶️ قناة اليوتيوب</a>
-          <a class="social-btn yt" href="https://www.instagram.com/inam_bookstore" target="_blank" rel="noopener">📸 إنستغرام</a>
-          <a class="social-btn yt" href="https://www.facebook.com/share/1GTBS7Ahvp/" target="_blank" rel="noopener">📘 فيسبوك</a></div>
+          <div class="creator-badge">فكرة وإشراف: المعلمة إنعام سعدي المكي</div><div class="social-row"><a class="social-btn tg" href="https://t.me/inamalmakki" target="_blank" rel="noopener">✦️ قناة التليغرام</a><a class="social-btn yt" href="https://youtube.com/@inam_bookstore1" target="_blank" rel="noopener">▶️ قناة اليوتيوب</a>
+          <a class="social-btn yt" href="https://www.instagram.com/inam_bookstore" target="_blank" rel="noopener">✦ إنستغرام</a>
+          <a class="social-btn yt" href="https://www.facebook.com/share/1GTBS7Ahvp/" target="_blank" rel="noopener">✦ فيسبوك</a></div>
         </div>
       </div>
 
@@ -556,8 +560,8 @@
             <small>فراشة إنعام الذهبية · خطوتك نحو الطلاقة</small>
           </div>
           <div class="stat-row">
-            <span class="stat-pill" id="streakPill">🔥 4</span>
-            <span class="stat-pill" id="xpPill">✦ 80</span>
+            <span class="stat-pill" id="streakPill">✦ 4</span>
+            <span class="stat-pill" id="xpPill">✦ 80</span><button class="stat-pill" style="border:none;cursor:pointer;font-family:inherit;" onclick="openSettings()" title="الإعدادات">⚙</button>
           </div>
         </div>
         <div class="body-pad">
@@ -584,7 +588,7 @@
               <div style="font-size:12.5px; color:var(--muted);" id="savedCountLbl">0 كلمة للمراجعة</div>
             </button>
             <button class="card" style="flex:1; margin:0; text-align:center; cursor:pointer; padding:10px;" onclick="go('about')">
-              <strong style="color:var(--navy); font-size:15px;">🎓 شهادتي الرقمية</strong>
+              <strong style="color:var(--navy); font-size:15px;">✦ شهادتي الرقمية</strong>
               <div style="font-size:12.5px; color:var(--muted);">عرض وحفظ الشهادة</div>
             </button>
           </div>
@@ -607,7 +611,7 @@
           <button class="btn-navy" onclick="passCurrentLevel()">اجتياز الاختبار</button>
         </div>
         <div class="subtabs">
-          <button class="subtab active" data-sub="sty" onclick="switchSubtab('sty', this)">القصص العالمية 🌍</button>
+          <button class="subtab active" data-sub="sty" onclick="switchSubtab('sty', this)">القصص العالمية ✦</button>
           <button class="subtab" data-sub="dlg" onclick="switchSubtab('dlg', this)">حوارات وترديد</button>
           <button class="subtab" data-sub="idm" onclick="switchSubtab('idm', this)">عبارات ذهبية</button>
           <button class="subtab" data-sub="grm" onclick="switchSubtab('grm', this)">القواعد من السياق</button>
@@ -775,7 +779,7 @@ let state = {
   plIdx: 0, plScore: 0, plAnswered: false, plLastCorrect: false,
   selectedEn: null, matchedPairs: [],
   examIdx: 0, examQIdx: 0, examScore: 0, examSecLeft: 0,
-  speedIdx: 0, speedScore: 0, speedActive: false, speedDone: []
+  speedIdx: 0, speedScore: 0, speedActive: false, speedDone: [], storyQDone: {}, settings: {font:1, rate:1, dark:false, reminder:'19:00'}
 };
 
 function loadState() {
@@ -823,12 +827,12 @@ function playChime(type='ok') {
 }
 function toggleSound() {
   soundEnabled = !soundEnabled;
-  document.getElementById('soundToggle').textContent = soundEnabled ? '🔊 المؤثرات: مفعّلة' : '🔇 المؤثرات: صامتة';
+  document.getElementById('soundToggle').textContent = soundEnabled ? '▶ المؤثرات: مفعّلة' : '■ المؤثرات: صامتة';
 }
 function toggleLayout() {
   const wrap = document.getElementById('stageWrap');
   wrap.classList.toggle('wide');
-  document.getElementById('layoutToggle').textContent = wrap.classList.contains('wide') ? '📱 إطار الهاتف' : '↔ عرض واسع';
+  document.getElementById('layoutToggle').textContent = wrap.classList.contains('wide') ? '✦ إطار الهاتف' : '↔ عرض واسع';
 }
 
 function toast(msg) {
@@ -877,8 +881,8 @@ function gradeExamSafe(btn, ok) {
   const q = EXAMS[state.examIdx].qs[state.examQIdx];
   gradeExam(btn, ok, q.exp);
 }
-function speakEn(text, rate=0.92) {
-  toast(rate < 0.85 ? 'تشغيل بطيء للترديد (Shadowing) 🐢' : 'جارٍ تشغيل النطق الإنجليزي 🔊');
+function speakEn(text, rate=0.92) { rate = rate * ((state.settings&&state.settings.rate)||1);
+  toast(rate < 0.85 ? 'تشغيل بطيء للترديد (Shadowing) ◐' : 'جارٍ تشغيل النطق الإنجليزي ▶');
   if (window.TTSBridge) {
     window.TTSBridge.postMessage(JSON.stringify({ text: String(text), rate: rate }));
     return;
@@ -892,7 +896,7 @@ function speakEn(text, rate=0.92) {
 }
 function speakFullDlg(rate=0.92) {
   const lines = LEVELS[state.currentLevel].dialogue.map(l => l.s + '. ' + l.en);
-  toast(rate < 0.85 ? 'تشغيل الحوار كاملاً ببطء 🐢' : 'تشغيل الحوار كاملاً 🔊');
+  toast(rate < 0.85 ? 'تشغيل الحوار كاملاً ببطء ◐' : 'تشغيل الحوار كاملاً ▶');
   if (window.TTSBridge) {
     window.TTSBridge.postMessage(JSON.stringify({ lines: lines, rate: rate }));
     return;
@@ -910,29 +914,48 @@ function stopSpeak() {
   if (window.TTSBridge) window.TTSBridge.postMessage(JSON.stringify({ stop: true }));
   if ('speechSynthesis' in window) window.speechSynthesis.cancel();
 }
-// Add a 🔊 button to every English sentence (.en) as content renders.
+// Add a ▶ button to every English sentence (.en) as content renders.
 function enhanceEnglish() {
   document.querySelectorAll('.en:not([data-tts])').forEach(el => {
     el.setAttribute('data-tts', '1');
     el.setAttribute('dir', 'ltr');
+    el.style.direction = 'ltr';
+    el.style.textAlign = 'left';
+    el.style.unicodeBidi = 'isolate';
+    if (el.closest('button')) return;
     const text = el.textContent.trim();
     if (!text || !/[A-Za-z]/.test(text)) return;
-    const b = document.createElement('button');
-    b.className = 'tts-btn';
-    b.type = 'button';
-    b.textContent = '🔊';
-    b.title = 'استماع';
-    b.onclick = (e) => { e.stopPropagation(); speakEn(text, 0.92); };
-    el.appendChild(b);
+    const makeBtn = (sentence) => {
+      const b = document.createElement('button');
+      b.className = 'tts-btn'; b.type = 'button'; b.textContent = '▶'; b.title = 'استماع';
+      b.onclick = (e) => { e.stopPropagation(); speakEn(sentence, 0.92); };
+      return b;
+    };
+    // Split multi-sentence English blocks so each sentence gets exactly one button after it
+    const sentences = text.split(/(?<=[.!?])\s+(?=[A-Z"“])/).filter(Boolean);
+    if (sentences.length > 1 && el.children.length === 0) {
+      el.textContent = '';
+      sentences.forEach(sentence => {
+        const span = document.createElement('span');
+        span.setAttribute('dir', 'ltr');
+        span.style.direction = 'ltr'; span.style.unicodeBidi = 'isolate';
+        span.textContent = sentence + ' ';
+        span.appendChild(makeBtn(sentence));
+        el.appendChild(span);
+        el.appendChild(document.createTextNode(' '));
+      });
+    } else if (!el.querySelector('.tts-btn')) {
+      el.appendChild(makeBtn(text));
+    }
   });
 }
 new MutationObserver(() => enhanceEnglish()).observe(document.documentElement, { childList: true, subtree: true });
 document.addEventListener('DOMContentLoaded', enhanceEnglish);
 
-function syncStats() {
+function syncStats() { applySettings();
   document.getElementById('xpPill').textContent = `✦ ${state.xp}`;
   document.getElementById('gamesXpPill').textContent = `✦ ${state.xp}`;
-  document.getElementById('streakPill').textContent = `🔥 ${state.streak}`;
+  document.getElementById('streakPill').textContent = `✦ ${state.streak}`;
   const lbl = document.getElementById('savedCountLbl');
   if (lbl) lbl.textContent = `${state.savedVocab.length} كلمة/عبارة للمراجعة`;
   const greet = document.getElementById('homeGreeting');
@@ -945,7 +968,7 @@ function toggleSaveVocab(en, ar) {
     state.savedVocab = state.savedVocab.filter(v => v.en !== en);
     toast('أُزيلت من قائمتكِ');
   } else {
-    state.savedVocab.unshift({ en, ar });
+    state.savedVocab.unshift({ en, ar, step:0, due:Date.now()+86400000 });
     state.xp += 5;
     playChime('ok');
     toast('أُضيفت إلى مفرداتك للمراجعة ★ (+5)');
@@ -967,7 +990,7 @@ function toggleFocusTimer() {
     if (focusSecs <= 0) {
       clearInterval(focusHandle); focusHandle = null; focusSecs = 15 * 60;
       state.xp += 35; state.weekDone[new Date().getDay()] = 1; saveState(); syncStats();
-      playChime('win'); toast('أكملتِ جلسة 15 دقيقة! +35 نقطة 🎉');
+      playChime('win'); toast('أكملتِ جلسة 15 دقيقة! +35 نقطة ✦');
     }
     btn.textContent = `⏸ ${String(Math.floor(focusSecs/60)).padStart(2,'0')}:${String(focusSecs%60).padStart(2,'0')}`;
   }, 1000);
@@ -1007,7 +1030,7 @@ function renderHome() {
         <div class="morph-box">
           <img class="morph-cocoon" src="${ASSETS.cocoon}" alt="" style="opacity:${cocoonOp}; transform:scale(${1-p*0.2}); ${unlocked?'':'filter:grayscale(0.75);'}">
           ${bflyOp > 0 ? `<div style="position:relative; z-index:2; opacity:${bflyOp}; transform:scale(${0.48+p*0.52});">${bflyHtml(ASSETS[lvl.id], 86, 58, p>=0.7?'floating':'')}</div>` : ''}
-          ${unlocked ? '' : '<div class="lock-badge">🔒</div>'}
+          ${unlocked ? '' : '<div class="lock-badge">●</div>'}
         </div>
         <div style="flex:1; min-width:0;">
           <div class="lvl-tags">
@@ -1070,7 +1093,7 @@ function renderPlacement() {
     <div id="plOpts">
       ${item.o.map((opt, i) => `<button class="choice-btn" id="plOpt${i}" onclick="answerPl(${i})">${opt}</button>`).join('')}
     </div>
-    <button class="btn-gold" id="plNextBtn" style="margin-top:8px; display:none;" onclick="nextPl()">${state.plIdx+1===PLACEMENT.length?'عرض نتيجتي وفراشتي 🎉':'السؤال التالي ←'}</button>
+    <button class="btn-gold" id="plNextBtn" style="margin-top:8px; display:none;" onclick="nextPl()">${state.plIdx+1===PLACEMENT.length?'عرض نتيجتي وفراشتي ✦':'السؤال التالي ←'}</button>
   `;
 }
 function answerPl(pick) {
@@ -1149,8 +1172,8 @@ function renderLevelContent(tab) {
       <div class="story-circles">
         ${lvl.stories.map((st, si) => {
           const dk = `${state.currentLevel}_${si}`;
-          const icons = {'Tortoise':'🐢','Wolf':'🐺','Ali Baba':'🪔','Match':'🕯️','Ant':'🐜','Cinderella':'👠','Duckling':'🦢','Emperor':'👑','Rip Van':'🌙','Monkey':'🐒','Happy Prince':'🕊️','Canterville':'👻','Scandal':'🕵️','Alice':'🐰','Eighty Days':'🌍','Treasure':'🏴‍☠️','Little Prince':'🪐','Pride':'💌','Jane Eyre':'🏰','Expectations':'🌫️','Dorian':'🖼️','Hamlet':'💀','Quixote':'⚔️','Crime':'🪓','Moby':'🐋'};
-          const icon = Object.keys(icons).find(k => st.titleEn.includes(k)) ? icons[Object.keys(icons).find(k => st.titleEn.includes(k))] : '🦋';
+          const icons = {};
+          const icon = Object.keys(icons).find(k => st.titleEn.includes(k)) ? icons[Object.keys(icons).find(k => st.titleEn.includes(k))] : '✦';
           return `<button class="story-circle ${si===sIdx?'active':''}" onclick="state.currentStoryIdx=${si}; state.showArStory=false; renderLevelContent('sty');">
             <span class="disc" style="background:linear-gradient(145deg, ${lvl.color}33, ${lvl.color}88); overflow:hidden;">${st.img?`<img src="${st.img}" alt="${st.titleAr}" style="width:100%;height:100%;object-fit:cover;">`:icon}</span>
             <span class="cap">${state.storiesDone.includes(dk)?'<span class="done">✓ </span>':''}${st.titleAr}</span>
@@ -1161,19 +1184,19 @@ function renderLevelContent(tab) {
       <div class="card">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
           <span class="lvl-code" style="background:var(--champagne); color:var(--gold-deep);">${s.src}</span>
-          <span style="font-size:12.5px; color:var(--muted);">⏱ ${s.readMin} دقائق قراءة</span>
+          <span style="font-size:12.5px; color:var(--muted);"> ${s.readMin} دقائق قراءة</span>
         </div>
         <h3 style="margin:8px 0 1px; font-size:21px; color:var(--navy);">${s.titleAr}</h3>
         <div class="en" style="color:${lvl.color}; font-weight:700; margin-bottom:10px;">${s.titleEn}</div>
         ${s.img?`<img class="story-hero" src="${s.img}" alt="${s.titleAr}">`:''}
         <div style="display:flex; gap:6px; align-items:center; background:var(--cream); border-radius:13px; padding:7px 10px; margin-bottom:11px;">
-          <button class="btn-sm" onclick="speakStory(0.94)">🔊 استماع</button>
-          <button class="btn-sm" style="background:#fff; border:1px solid var(--border);" onclick="speakStory(0.76)">🐢 بطيء للترديد</button>
-          <button class="btn-sm" style="background:#fff; border:1px solid var(--border);" onclick="stopSpeak()">⏹ إيقاف</button>
-          <button class="btn-sm" style="background:var(--champagne);" onclick="state.showArStory=!state.showArStory; renderLevelContent('sty');">${state.showArStory?'إخفاء الترجمة':'🌐 إظهار الترجمة'}</button>
+          <button class="btn-sm" onclick="speakStory(0.94)">▶ استماع</button>
+          <button class="btn-sm" style="background:#fff; border:1px solid var(--border);" onclick="speakStory(0.76)">◐ بطيء للترديد</button>
+          <button class="btn-sm" style="background:#fff; border:1px solid var(--border);" onclick="stopSpeak()">■ إيقاف</button>
+          <button class="btn-sm" style="background:var(--champagne);" onclick="state.showArStory=!state.showArStory; renderLevelContent('sty');">${state.showArStory?'إخفاء الترجمة':'✦ إظهار الترجمة'}</button>
         </div>
         ${s.text.split('\n\n').map(par=>`<p dir="ltr" style="font-size:16px; line-height:1.9; margin:0 0 12px; text-align:left; direction:ltr; unicode-bidi:isolate;">${par.split(/(?<=[.!?])\s+(?=[A-Z"“])/).map(x=>`<span class="en">${x}</span> `).join('')}</p>`).join('')}
-        ${state.showArStory && s.textAr ? `<div style="background:#F7EFDB; border:1px dashed var(--gold); border-radius:14px; padding:12px 14px; margin-bottom:12px;"><strong style="color:var(--gold-deep);">🌐 الترجمة العربية</strong>${s.textAr.split('\n\n').map(par=>`<p style="font-size:15px; line-height:1.9; margin:8px 0 0;">${par}</p>`).join('')}</div>` : ''}
+        ${state.showArStory && s.textAr ? `<div style="background:#F7EFDB; border:1px dashed var(--gold); border-radius:14px; padding:12px 14px; margin-bottom:12px;"><strong style="color:var(--gold-deep);">✦ الترجمة العربية</strong>${s.textAr.split('\n\n').map(par=>`<p style="font-size:15px; line-height:1.9; margin:8px 0 0;">${par}</p>`).join('')}</div>` : ''}
         <div style="padding:10px 12px; border-radius:14px; background:linear-gradient(135deg,#FAF2DD,#F5E6BF); font-size:14.5px; margin-bottom:12px;">
           <strong>✦ العبرة الملهمة:</strong> ${s.moralAr}
         </div>
@@ -1184,10 +1207,16 @@ function renderLevelContent(tab) {
           </button>`).join('')}
         </div>
         <div style="border-top:1px dashed var(--border); padding-top:11px;">
-          <strong class="en" style="display:block; margin-bottom:8px;">${s.q}</strong>
-          ${s.opts.map((o, oi) => `<button class="choice-btn" onclick="gradeStory(this, ${oi===s.ans}, '${doneKey}')">${o}</button>`).join('')}
-          ${isDone ? '<div style="color:var(--success); font-weight:700; text-align:center; margin-top:6px;">✓ أتممت هذه القصة بنجاح</div>' : ''}
+          <h4 style="margin:0 0 4px; color:var(--gold-deep);">✦ أسئلة الفهم · 5 أسئلة</h4>
+          <p style="font-size:13px; color:var(--muted); margin:0 0 10px;">أجب عن الأسئلة الخمسة لتتأكد أنك فهمت القصة، لا قرأتها فقط. أُنجز ${(state.storyQDone[doneKey]||[]).length} من 5</p>
+          ${storyQuestions(s).map((qq,qi)=>`
+            <div style="margin-bottom:14px;">
+              <strong class="en" style="display:block; margin-bottom:6px;">${qi+1}. ${qq.q}</strong>
+              ${qq.opts.map((o,oi)=>`<button class="choice-btn" onclick="gradeStoryQ(this, ${oi===qq.ans}, '${doneKey}', ${qi}, '${qq.opts[qq.ans].replace(/'/g,'')}')">${o}</button>`).join('')}
+            </div>`).join('')}
+          ${isDone ? '<div style="color:var(--success); font-weight:700; text-align:center; margin-top:6px;">✓ أتممت هذه القصة وفهمتها بنجاح</div>' : ''}
         </div>
+        ${recorderHtml(s.text.split(/(?<=[.!?])\s+/)[0])}
       </div>`;
   } else if (tab === 'dlg') {
     box.innerHTML = `
@@ -1196,17 +1225,18 @@ function renderLevelContent(tab) {
         <button class="btn-sm" style="background:var(--champagne);" onclick="state.showArDlg=!state.showArDlg; renderLevelContent('dlg');">${state.showArDlg?'إخفاء الترجمة':'إظهار الترجمة'}</button>
       </div>
       <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
-        <button class="btn-sm" onclick="speakFullDlg(0.94)">🔊 تشغيل الحوار كاملاً</button>
-        <button class="btn-sm" style="background:var(--cream);" onclick="speakFullDlg(0.74)">🐢 تشغيل الحوار ببطء</button>
-        <button class="btn-sm" style="background:#fff; border:1px solid var(--border);" onclick="stopSpeak()">⏹ إيقاف</button>
+        <button class="btn-sm" onclick="speakFullDlg(0.94)">▶ تشغيل الحوار كاملاً</button>
+        <button class="btn-sm" style="background:var(--cream);" onclick="speakFullDlg(0.74)">◐ تشغيل الحوار ببطء</button>
+        <button class="btn-sm" style="background:#fff; border:1px solid var(--border);" onclick="stopSpeak()">■ إيقاف</button>
       </div>
+      ${recorderHtml(lvl.dialogue[0].en)}
       ${lvl.dialogue.map((l, di) => `
         <div class="card">
           <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
             <strong style="color:${lvl.color};">${l.s}</strong>
             <div>
-              <button class="btn-sm" style="padding:2px 8px; font-size:12px;" onclick="speakDlg(${di}, 0.94)">🔊</button>
-              <button class="btn-sm" style="padding:2px 8px; font-size:12px; background:var(--cream);" onclick="speakDlg(${di}, 0.74)">🐢 بطيء</button>
+              <button class="btn-sm" style="padding:2px 8px; font-size:12px;" onclick="speakDlg(${di}, 0.94)">▶</button>
+              <button class="btn-sm" style="padding:2px 8px; font-size:12px; background:var(--cream);" onclick="speakDlg(${di}, 0.74)">◐ بطيء</button>
             </div>
           </div>
           <p class="en" style="margin:6px 0 4px; font-size:16px;">${l.en}</p>
@@ -1246,7 +1276,7 @@ function renderLevelContent(tab) {
         <div style="display:flex; gap:6px; margin-top:6px;">
           <input id="chatInp" class="en" placeholder="Write your reply..." style="flex:1; padding:8px 10px; border:1px solid var(--border); border-radius:12px; font-family:'Amiri',serif; font-size:15px;">
           <button class="btn-navy" onclick="sendAiChat()">إرسال</button>
-          <button class="btn-sm" onclick="simulateMic()">🎤</button>
+          <button class="btn-sm" onclick="simulateMic()">●</button>
         </div>
       </div>
       <div class="card">
@@ -1287,10 +1317,21 @@ function sendAiChat() {
 }
 function simulateMic() {
   const log = document.getElementById('chatLog');
-  log.innerHTML += `<div class="bubble me">🎤 (Voice analyzed)</div>`;
+  log.innerHTML += `<div class="bubble me">● (Voice analyzed)</div>`;
   log.innerHTML += `<div class="bubble ai">Pronunciation score: <strong>92%</strong> — warm rhythm and crisp consonants!</div>`;
   log.scrollTop = log.scrollHeight;
   state.xp += 20; saveState(); syncStats(); playChime('ok'); toast('تقييم النطق: 92% رائع!');
+}
+
+
+// --- Smart spaced review: 1 day, 3 days, 1 week ---
+function reviewWord(vi,known){
+  const v=state.savedVocab[vi];if(!v)return;
+  const gaps=[1,3,7,14,30];
+  if(known){v.step=Math.min((v.step||0)+1,gaps.length-1);v.due=Date.now()+gaps[v.step]*86400000;
+    toast('أحسنت ✓ ستعود الكلمة بعد '+gaps[v.step]+(gaps[v.step]===1?' يوم':' أيام'));}
+  else{v.step=0;v.due=Date.now()+86400000;toast('ستعود الكلمة غداً للمراجعة');}
+  saveState();renderReview();
 }
 
 // REVIEW FLASHCARDS
@@ -1300,17 +1341,26 @@ function renderReview() {
     box.innerHTML = `<div class="card" style="text-align:center;">احفظي كلمات من القصص أو العبارات بالضغط على ☆ لتظهر هنا للمراجعة السريعة.</div>`;
     return;
   }
-  box.innerHTML = `<p style="font-size:13.5px; color:var(--muted); margin:0 0 10px;">اضغط على البطاقة لإظهار المعنى، وعلى 🔊 لسماع النطق.</p>` +
+  const now=Date.now();
+  const dueCount=state.savedVocab.filter(v=>!v.due||v.due<=now).length;
+  box.innerHTML = `<div class="card" style="background:linear-gradient(135deg,#FAF2DD,#F5E6BF);"><strong>✦ مراجعة ذكية</strong><div style="font-size:13.5px; margin-top:4px;">الكلمات المحفوظة تعود بعد يوم، ثم 3 أيام، ثم أسبوع. مستحقة اليوم: <strong>${dueCount}</strong> كلمة.</div></div>
+  <p style="font-size:13.5px; color:var(--muted); margin:0 0 10px;">اضغط على البطاقة لإظهار المعنى، وعلى ▶ لسماع النطق.</p>` +
     state.savedVocab.map((v, vi) => `
       <div class="idiom-card" onclick="this.classList.toggle('open')">
         <div style="display:flex; justify-content:space-between; align-items:center;">
           <strong class="en" style="font-size:20px; color:var(--navy);">${v.en}</strong>
           <div>
-            <button class="btn-sm" style="padding:2px 8px;" onclick="event.stopPropagation(); speakSaved(${vi}, 0.9)">🔊</button>
+            <button class="btn-sm" style="padding:2px 8px;" onclick="event.stopPropagation(); speakSaved(${vi}, 0.9)">▶</button>
             <button class="star-btn" onclick="event.stopPropagation(); removeSaved(${vi});">✕</button>
           </div>
         </div>
-        <div class="idiom-back"><strong style="color:var(--gold-deep); font-size:17px;">${v.ar}</strong></div>
+        <div class="idiom-back"><strong style="color:var(--gold-deep); font-size:17px;">${v.ar}</strong>
+          <div style="font-size:12.5px; color:var(--muted); margin:6px 0;">${(!v.due||v.due<=Date.now())?'✦ مستحقة للمراجعة الآن':'المراجعة القادمة: '+new Date(v.due).toLocaleDateString('ar')}</div>
+          <div style="display:flex; gap:6px;">
+            <button class="btn-sm" style="background:#D7F1E5;" onclick="event.stopPropagation(); reviewWord(${vi},true)">✓ أعرفها</button>
+            <button class="btn-sm" style="background:#FDE8E8;" onclick="event.stopPropagation(); reviewWord(${vi},false)">أعيدها غداً</button>
+          </div>
+        </div>
       </div>`).join('');
 }
 
@@ -1478,6 +1528,106 @@ duolingo:[[["Choose the real English word:","flumate","generous","brintle"],1,"g
 };
 EXAMS.forEach(ex=>{ (EXTRA_EXAM_QS[ex.id]||[]).forEach(([arr,a,exp])=>ex.qs.push({q:arr[0],o:arr.slice(1),a,exp})); });
 
+
+// --- Comprehension questions (5 per story) ---
+function storyQuestions(s){
+  const v=s.vocab||[];
+  const pick=(i)=>{const c=v[i%v.length];const others=v.filter((_,j)=>j!==i%v.length).slice(0,2).map(x=>x[1]);
+    const opts=[c[1],...others]; const rot=i%3; const arr=opts.slice(rot).concat(opts.slice(0,rot));
+    return {q:`What does "${c[0]}" mean?`,opts:arr,ans:arr.indexOf(c[1])};};
+  return [
+    {q:s.q,opts:s.opts,ans:s.ans},
+    pick(0), pick(2),
+    {q:'What is the moral (lesson) of this story?',opts:[s.moralAr,'لا توجد عبرة من القصة','السرعة أهم من كل شيء دائماً'],ans:0},
+    {q:`Which title matches this story?`,opts:[s.titleEn,'A Journey to the Moon','The Lost Treasure Map'],ans:0}
+  ];
+}
+function gradeStoryQ(btn,correct,doneKey,qi,correctText){
+  if(!correct){btn.style.background='#FDE8E8';playChime('err');
+    let fb=btn.parentElement.querySelector('.fb-note');
+    if(!fb){fb=document.createElement('div');fb.className='fb-note';fb.style.cssText='background:#FFF4E5;border:1px dashed var(--gold);border-radius:12px;padding:8px 10px;margin-top:6px;font-size:13.5px;';btn.parentElement.appendChild(fb);}
+    fb.innerHTML='💡 شرح: الإجابة الصحيحة هي «<strong>'+correctText+'</strong>» لأنها المطابقة لأحداث القصة ومفرداتها. راجع الفقرة ثم حاول مجدداً.';
+    toast('إجابة غير صحيحة — اقرأ الشرح أسفل السؤال');return;}
+  btn.style.background='#D7F1E5';playChime('ok');
+  state.storyQDone=state.storyQDone||{};
+  const done=state.storyQDone[doneKey]=state.storyQDone[doneKey]||[];
+  if(!done.includes(qi))done.push(qi);
+  if(done.length>=5 && !state.storiesDone.includes(doneKey)){
+    state.storiesDone.push(doneKey);state.xp+=50;toast('🦋 فهمت القصة كاملة! +50 نقطة');
+  } else toast(`إجابة صحيحة ✓ (${done.length}/5)`);
+  saveState();syncStats();
+  setTimeout(()=>renderLevelContent('sty'),700);
+}
+// --- Record & compare ---
+let mediaRec=null,recChunks=[],recUrl=null;
+function recorderHtml(sentence){
+  const safe=(sentence||'').replace(/'/g,"\\'");
+  return `<div class="card" style="margin-top:12px; background:linear-gradient(135deg,#FFFDF6,#FAF2DD);">
+    <h4 style="margin:0 0 6px; color:var(--gold-deep);">● سجّل وقارن نطقك</h4>
+    <p class="en" style="margin:0 0 10px; font-weight:700;">${sentence||''}</p>
+    <div style="display:flex; gap:6px; flex-wrap:wrap;">
+      <button class="btn-sm" onclick="speakEn('${safe}',0.92)">▶ النطق الأصلي</button>
+      <button class="btn-sm" id="recBtn" style="background:#FDE8E8;" onclick="toggleRecord()">● سجّل صوتك</button>
+      <button class="btn-sm" id="playRecBtn" style="background:#fff; border:1px solid var(--border); display:none;" onclick="playRecording()">▶ اسمع تسجيلك</button>
+    </div>
+    <small style="color:var(--muted); display:block; margin-top:8px;">استمع للأصلي، سجّل صوتك، ثم قارن بينهما.</small>
+  </div>`;
+}
+async function toggleRecord(){
+  const btn=document.getElementById('recBtn');
+  if(mediaRec && mediaRec.state==='recording'){mediaRec.stop();return;}
+  try{
+    const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+    recChunks=[];mediaRec=new MediaRecorder(stream);
+    mediaRec.ondataavailable=e=>recChunks.push(e.data);
+    mediaRec.onstop=()=>{stream.getTracks().forEach(tr=>tr.stop());
+      recUrl=URL.createObjectURL(new Blob(recChunks,{type:'audio/webm'}));
+      if(btn)btn.textContent='● سجّل صوتك';
+      const pb=document.getElementById('playRecBtn');if(pb)pb.style.display='inline-block';
+      toast('تم التسجيل ✓ اضغط ▶ لسماع صوتك وقارنه بالأصلي');};
+    mediaRec.start();if(btn)btn.textContent='■ إيقاف التسجيل';toast('جارٍ التسجيل... تحدث الآن');
+  }catch(e){toast('لم يتم السماح بالميكروفون، فعّله من إعدادات الهاتف');}
+}
+function playRecording(){if(recUrl)new Audio(recUrl).play();}
+
+
+// --- Settings: font size, voice speed, night mode, reminder ---
+function applySettings(){
+  const st=state.settings||{font:1,rate:1,dark:false,reminder:'19:00'};
+  document.documentElement.style.fontSize=(16*st.font)+'px';
+  document.body.classList.toggle('night',!!st.dark);
+}
+function openSettings(){
+  const st=state.settings;
+  let m=document.getElementById('settingsModal');
+  if(!m){m=document.createElement('div');m.id='settingsModal';document.body.appendChild(m);}
+  m.style.cssText='position:fixed;inset:0;background:rgba(10,15,26,.55);z-index:999;display:flex;align-items:center;justify-content:center;padding:18px;';
+  m.innerHTML=`<div style="background:var(--card,#fff);color:inherit;border-radius:22px;padding:20px;width:100%;max-width:380px;box-shadow:0 24px 60px rgba(0,0,0,.35);">
+    <div style="display:flex;justify-content:space-between;align-items:center;"><h3 style="margin:0;">⚙ الإعدادات</h3>
+    <button class="btn-sm" onclick="document.getElementById('settingsModal').remove()">✕</button></div>
+    <label style="display:block;margin:16px 0 6px;font-weight:700;">حجم الخط</label>
+    <div style="display:flex;gap:6px;">${[[0.9,'صغير'],[1,'متوسط'],[1.15,'كبير'],[1.3,'كبير جداً']].map(([v,l])=>`<button class="btn-sm" style="flex:1;background:${st.font===v?'var(--gold)':'var(--cream)'}" onclick="state.settings.font=${v};saveState();applySettings();openSettings();">${l}</button>`).join('')}</div>
+    <label style="display:block;margin:16px 0 6px;font-weight:700;">سرعة الصوت</label>
+    <div style="display:flex;gap:6px;">${[[0.8,'بطيئة'],[1,'طبيعية'],[1.2,'سريعة']].map(([v,l])=>`<button class="btn-sm" style="flex:1;background:${st.rate===v?'var(--gold)':'var(--cream)'}" onclick="state.settings.rate=${v};saveState();openSettings();speakEn('Hello, let us learn English together.',0.92);">${l}</button>`).join('')}</div>
+    <label style="display:flex;justify-content:space-between;align-items:center;margin:18px 0 6px;font-weight:700;">الوضع الليلي
+      <button class="btn-sm" style="background:${st.dark?'var(--gold)':'var(--cream)'}" onclick="state.settings.dark=!state.settings.dark;saveState();applySettings();openSettings();">${st.dark?'مفعّل 🌙':'مطفأ'}</button></label>
+    <label style="display:block;margin:16px 0 6px;font-weight:700;">وقت التذكير اليومي</label>
+    <input type="time" value="${st.reminder}" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:12px;font-family:inherit;font-size:16px;"
+      onchange="state.settings.reminder=this.value;saveState();toast('سيصلك تذكير يومي الساعة '+this.value);if(window.Notification&&Notification.permission==='default')Notification.requestPermission();">
+    <small style="color:var(--muted);display:block;margin-top:8px;">يُحفظ كل شيء تلقائياً على جهازك.</small>
+  </div>`;
+  m.onclick=e=>{if(e.target===m)m.remove();};
+}
+setInterval(()=>{
+  const st=state.settings;if(!st||!st.reminder)return;
+  const now=new Date();const hh=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
+  if(hh===st.reminder && sessionStorage.getItem('reminded')!==hh+now.getDate()){
+    sessionStorage.setItem('reminded',hh+now.getDate());
+    toast('🦋 وقت تعلّم الإنجليزية! قصّة واحدة اليوم تكفي');
+    if(window.Notification&&Notification.permission==='granted')new Notification("Inam's Golden Butterfly",{body:'وقت تعلّم الإنجليزية اليوم'});
+  }
+},30000);
+
 // GAMES
 let GAME_PAIRS = [['Break the ice','كسر الجمود'],['Go the extra mile','بذل جهد إضافي'],['Food for thought','فكرة تستحق التأمل'],['Piece of cake','سهل جداً'],['Hit the books','بدء المذاكرة'],['Under the weather','متوعك صحياً'],['Cost an arm and a leg','باهظ الثمن'],['Once in a blue moon','نادراً جداً'],['Spill the beans','إفشاء السر'],['Bite the bullet','تحمّل الصعب بشجاعة'],['Call it a day','إنهاء العمل لليوم'],['Cut corners','الاختصار على حساب الجودة'],['Face the music','مواجهة العواقب'],['Get out of hand','الخروج عن السيطرة'],['Hang in there','اصبر ولا تستسلم'],['In the same boat','في نفس الموقف'],['Keep an eye on','راقب بانتباه'],['Miss the boat','فوات الفرصة'],['On cloud nine','في قمة السعادة'],['Pull yourself together','تمالك نفسك']];
 const GAME_POOL = GAME_PAIRS.concat([['A blessing in disguise','نعمة متنكرة في صورة محنة'],['Beat around the bush','اللف والدوران دون صراحة'],['Better late than never','أن تأتي متأخراً خير من ألا تأتي'],['Break a leg','حظاً موفقاً'],['By the book','حسب القواعد تماماً'],['Down to earth','متواضع وواقعي'],['Easy does it','على مهلك وبحذر'],['Get cold feet','التراجع خوفاً في اللحظة الأخيرة'],['Give it a shot','جرّب حظك'],['Go down in flames','الفشل فشلاً ذريعاً'],['Hang out','قضاء الوقت مع الأصدقاء'],['Hit the sack','الذهاب للنوم'],['It is a small world','الدنيا صغيرة'],['Jump on the bandwagon','ركوب الموجة'],['Keep your chin up','ابقَ متفائلاً'],['Let the cat out of the bag','إفشاء السر دون قصد'],['No pain no gain','لا مكسب دون تعب'],['Off the record','غير رسمي ولا للنشر'],['On the ball','يقظ وسريع البديهة'],['Speak of the devil','ذكرنا القط فجاء ينط']]);
@@ -1516,7 +1666,7 @@ function renderGames() {
       }).join('')}
     </div>
     <div class="card">
-      <h3 style="margin:0 0 6px;">لعبة مطابقة العبارات الذهبية · 20 عبارة (${matchPage+1}/5)</h3><button class="btn-sm" style="background:var(--champagne); margin-bottom:8px;" onclick="newMatchRound()">🔀 جولة جديدة بعبارات مختلفة</button>
+      <h3 style="margin:0 0 6px;">لعبة مطابقة العبارات الذهبية · 20 عبارة (${matchPage+1}/5)</h3><button class="btn-sm" style="background:var(--champagne); margin-bottom:8px;" onclick="newMatchRound()">↻ جولة جديدة بعبارات مختلفة</button>
       <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px;">
         ${matchEnOrder.filter(([en])=>GAME_PAIRS.slice(matchPage*4,matchPage*4+4).some(([e])=>e===en)).map(([en]) => {
           const m = state.matchedPairs.includes(en), s = state.selectedEn === en;
@@ -1535,7 +1685,7 @@ function renderGames() {
         : `<p style="text-align:center; font-weight:800; color:var(--gold-deep); margin:10px 0 0;">🦋 أكملت العبارات العشرين كلها!</p>`) : ''}
     </div>
     <div class="card">
-      <h3 style="margin:0 0 6px;">تحدي السرعة في المفردات ⚡ · 20 مفردة (${(state.speedIdx%20)+1}/20)</h3>
+      <h3 style="margin:0 0 6px;">تحدي السرعة في المفردات  · 20 مفردة (${(state.speedIdx%20)+1}/20)</h3>
       <p class="en" style="font-size:21px; font-weight:700; color:var(--navy); margin:0 0 8px;">${sp[0]}</p>
       <div style="display:grid; gap:6px;">
         ${sp[1].map((opt, oi) => `<button class="btn-sm" style="background:var(--cream); text-align:right; padding:8px 12px;" onclick="answerSpeed(${oi===sp[2]})">${opt}</button>`).join('')}
@@ -1566,17 +1716,17 @@ function pickMatch(en) {
   if (!state.selectedEn) return toast('اختر العبارة الإنجليزية أولاً');
   if (state.selectedEn === en) {
     state.matchedPairs.push(en); state.selectedEn = null; state.xp += 20; saveState(); syncStats(); playChime('ok'); toast('مطابقة رائع! +20');
-  } else { playChime('err'); toast('جرّب عبارة أخرى!'); }
+  } else { playChime('err'); toast('غير مطابقة: «'+state.selectedEn+'» معناها «'+(GAME_POOL.find(([e])=>e===state.selectedEn)||[])[1]+'»'); }
   renderGames();
 }
 function answerSpeed(ok) {
   const word = SPEED_QS[state.speedIdx % SPEED_QS.length][0];
   state.speedDone = state.speedDone || [];
   if (ok && !state.speedDone.includes(word)) {
-    state.speedDone.push(word); state.xp += 15; playChime('ok'); toast('إجابة سريعة صحيحة! +15 ⚡');
+    state.speedDone.push(word); state.xp += 15; playChime('ok'); toast('إجابة سريعة صحيحة! +15 ');
   } else if (ok) {
     playChime('ok'); toast('صحيحة ✓ لكن نجوم هذه المفردة أُخذت من قبل');
-  } else { playChime('err'); toast('جرّب الكلمة التالية!'); }
+  } else { playChime('err'); toast('غير صحيحة: معنى '+word+' هو «'+SPEED_QS[state.speedIdx % SPEED_QS.length][1][SPEED_QS[state.speedIdx % SPEED_QS.length][2]]+'»'); }
   state.speedIdx++; saveState(); syncStats(); renderGames();
 }
 
@@ -1602,9 +1752,9 @@ function renderAbout() {
         معلمة لغة إنجليزية وكاتبة وصانعة محتوى تعليمي رقمي، حاصلة على بكالوريوس التربية في اللغة الإنجليزية من جامعة البصرة. بخبرة تزيد عن 8 سنوات ومكتبة تضم أكثر من 15 كتاباً وكراسة تفاعلية، صُمّم تطبيق <strong>Inam's Golden Butterfly</strong> لمساعدة الطلاب العربيات على الطيران بثقة من <strong>B1 إلى C2</strong>.
       </p>
     </div>
-    <a class="btn-gold" style="display:block; text-align:center; text-decoration:none;" href="https://inam-almakki.github.io/learn-english-miss-inam-app/" target="_blank" rel="noopener">زيارة موقع المعلمة إنعام سعدي المكي</a><div class="social-row"><a class="social-btn tg" href="https://t.me/inamalmakki" target="_blank" rel="noopener">✈️ قناة التليغرام</a><a class="social-btn yt" href="https://youtube.com/@inam_bookstore1" target="_blank" rel="noopener">▶️ قناة اليوتيوب</a>
-          <a class="social-btn yt" href="https://www.instagram.com/inam_bookstore" target="_blank" rel="noopener">📸 إنستغرام</a>
-          <a class="social-btn yt" href="https://www.facebook.com/share/1GTBS7Ahvp/" target="_blank" rel="noopener">📘 فيسبوك</a></div>
+    <a class="btn-gold" style="display:block; text-align:center; text-decoration:none;" href="https://inam-almakki.github.io/learn-english-miss-inam-app/" target="_blank" rel="noopener">زيارة موقع المعلمة إنعام سعدي المكي</a><div class="social-row"><a class="social-btn tg" href="https://t.me/inamalmakki" target="_blank" rel="noopener">✦️ قناة التليغرام</a><a class="social-btn yt" href="https://youtube.com/@inam_bookstore1" target="_blank" rel="noopener">▶️ قناة اليوتيوب</a>
+          <a class="social-btn yt" href="https://www.instagram.com/inam_bookstore" target="_blank" rel="noopener">✦ إنستغرام</a>
+          <a class="social-btn yt" href="https://www.facebook.com/share/1GTBS7Ahvp/" target="_blank" rel="noopener">✦ فيسبوك</a></div>
   `;
 }
 
