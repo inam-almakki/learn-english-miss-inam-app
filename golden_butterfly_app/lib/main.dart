@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:webview_flutter/webview_flutter.dart';
+import 'package:webview_flutter_android/webview_flutter_android.dart';
 import 'services/tts_service.dart';
 
 void main() {
@@ -51,6 +52,13 @@ class _AppShellState extends State<AppShell> {
       ..setBackgroundColor(const Color(0xFF141D2E))
       ..addJavaScriptChannel('TTSBridge', onMessageReceived: _onTtsMessage)
       ..loadFlutterAsset('assets/app.html');
+    // Allow the in-app voice recorder (getUserMedia) to use the microphone.
+    final platform = _controller.platform;
+    if (platform is AndroidWebViewController) {
+      platform.setOnPlatformPermissionRequest((request) {
+        request.grant();
+      });
+    }
   }
 
   void _onTtsMessage(JavaScriptMessage message) {
