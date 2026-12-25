@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
+
 Sitemap: https://inam-almakki.github.io/learn-english-miss-inam-app/sitemap.xml
