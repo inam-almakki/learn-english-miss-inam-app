@@ -56,7 +56,7 @@ jobs:
           t = p.read_text()
           if 'android.permission.INTERNET' not in t:
               t = t.replace('>', '>\n    <uses-permission android:name="android.permission.INTERNET" />', 1)
-          t = t.replace('android:label="golden_butterfly_app"', 'android:label="Inam's Golden Butterfly"')
+          t = t.replace('android:label="golden_butterfly_app"', 'android:label="Inam\'s Golden Butterfly"')
           if 'TTS_SERVICE' not in t:
               t = t.replace('</manifest>', '    <queries><intent><action android:name="android.intent.action.TTS_SERVICE" /></intent></queries>\n</manifest>')
           p.write_text(t)
