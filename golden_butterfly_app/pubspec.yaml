@@ -1,7 +1,7 @@
 name: golden_butterfly_app
 description: "Inam's Golden Butterfly – فراشة إنعام الذهبية | تعليم الإنجليزية من B1 إلى C2 — فكرة وإشراف: المعلمة إنعام سعدي المكي"
 publish_to: 'none'
-version: 1.10.0+11
+version: 1.11.0+12
 
 environment:
   sdk: '>=3.3.0 <4.0.0'

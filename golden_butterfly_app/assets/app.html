@@ -271,13 +271,19 @@
   .social-btn { display:inline-flex; align-items:center; gap:6px; text-decoration:none; font-weight:800; font-size:13.5px; color:#fff; padding:9px 16px; border-radius:999px; box-shadow:0 6px 16px rgba(0,0,0,.18); }
   .social-btn.tg { background:linear-gradient(135deg,#2AABEE,#229ED9); }
   .social-btn.yt { background:linear-gradient(135deg,#FF4E45,#D90429); }
-  .story-circles { display:flex; gap:16px; overflow-x:auto; padding:14px 8px 16px; -webkit-overflow-scrolling:touch; scrollbar-width:thin; perspective:800px; }
-  .story-circle { flex:0 0 auto; width:92px; background:none; border:none; cursor:pointer; text-align:center; font-family:inherit; padding:0; }
-  .story-circle .disc { position:relative; width:86px; height:86px; margin:0 auto; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:40px; border:3px solid #E7CF8F; transform:rotateY(-16deg) rotateX(6deg); transform-style:preserve-3d; box-shadow:10px 14px 22px rgba(20,29,46,.35), inset 0 0 0 4px rgba(255,255,255,.35), inset -10px -12px 18px rgba(0,0,0,.28); transition:transform .3s, box-shadow .3s; }
+  .story-circles { position:relative; display:flex; flex-direction:column; align-items:center; gap:26px; padding:22px 8px 26px; perspective:800px; }
+  .story-circles::before { content:""; position:absolute; top:30px; bottom:30px; left:50%; width:0; border-left:4px dotted #D9B45B; opacity:.65; }
+  .story-circle { position:relative; z-index:1; transition:transform .3s; }
+  .story-circle:nth-child(4n+1) { transform:translateX(-78px); }
+  .story-circle:nth-child(4n+2) { transform:translateX(0); }
+  .story-circle:nth-child(4n+3) { transform:translateX(78px); }
+  .story-circle:nth-child(4n+4) { transform:translateX(0); }
+  .story-circle { flex:0 0 auto; width:132px; background:none; border:none; cursor:pointer; text-align:center; font-family:inherit; padding:0; }
+  .story-circle .disc { position:relative; width:112px; height:112px; margin:0 auto; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:40px; border:3px solid #E7CF8F; transform:rotateY(-16deg) rotateX(6deg); transform-style:preserve-3d; box-shadow:10px 14px 22px rgba(20,29,46,.35), inset 0 0 0 4px rgba(255,255,255,.35), inset -10px -12px 18px rgba(0,0,0,.28); transition:transform .3s, box-shadow .3s; }
   .story-circle .disc::after { content:""; position:absolute; inset:0; border-radius:50%; background:linear-gradient(125deg, rgba(255,255,255,.55) 0%, rgba(255,255,255,.08) 38%, rgba(0,0,0,.18) 100%); pointer-events:none; }
   .story-circle:hover .disc, .story-circle.active .disc { border-color:var(--gold); transform:rotateY(0deg) rotateX(0deg) scale(1.1) translateY(-4px); box-shadow:0 20px 30px rgba(201,152,41,.5), inset 0 0 0 4px rgba(255,255,255,.4); }
   .story-hero { width:100%; height:240px; object-fit:cover; border-radius:18px; margin-bottom:14px; transform:perspective(900px) rotateY(-5deg) rotateX(2deg); box-shadow:16px 22px 34px rgba(20,29,46,.38), inset 0 0 0 1px rgba(231,207,143,.8); border:3px solid #E7CF8F; }
-  .story-circle .cap { display:block; margin-top:6px; font-size:12.5px; font-weight:800; color:var(--navy); line-height:1.45; }
+  .story-circle .cap { display:block; margin-top:8px; font-weight:700; font-size:14.5px; background:rgba(255,255,255,.85); border-radius:999px; padding:3px 10px; box-shadow:0 4px 10px rgba(20,29,46,.12); } .story-circle .cap-x { display:block; margin-top:6px; font-size:12.5px; font-weight:800; color:var(--navy); line-height:1.45; }
   .story-circle .done { color:var(--success); }
   .swipe-hint { text-align: center; font-size: 11.5px; font-weight: 700; color: var(--muted); background: #FAF3E3; padding: 0 0 6px; }
 
@@ -641,7 +647,7 @@
         <div class="app-topbar">
           <div>
             <h2>الاختبارات الدولية</h2>
-            <small>6 اختبارات × 3 أسئلة تجريبية بمؤقت</small>
+            <small>6 اختبارات × 10 أسئلة تجريبية بمؤقت</small>
           </div>
           <span class="stat-pill" id="examsTimerHint">6 اختبارات</span>
         </div>
@@ -734,9 +740,19 @@ const LEVELS = [{"id": "b1", "code": "B1", "name": "الفراشة الذهبي�
 const PLACEMENT = [{"lvl": "B1", "q": "I usually ______ tea in the morning, but today I tried espresso.", "o": ["drink", "am drinking", "have drunk", "drank"], "a": 0, "tip": "عادة يومية متكررة تأخذ المضارع البسيط."}, {"lvl": "B1", "q": "While we were driving home, it suddenly ______ to rain.", "o": ["starts", "started", "was starting", "has started"], "a": 1, "tip": "حدث مفاجئ قاطع الاستمرارية = Past Simple."}, {"lvl": "B1+", "q": "She has been teaching English ______ 2018.", "o": ["for", "from", "since", "during"], "a": 2, "tip": "نقطة بداية زمنية محددة نستخدم معها since."}, {"lvl": "B1+", "q": "You ______ wear a jacket; it gets chilly after sunset.", "o": ["mustn’t", "ought to", "couldn’t", "needn’t"], "a": 1, "tip": "ought to تعبّر عن نصيحة لطيفة."}, {"lvl": "B2", "q": "If I ______ the warning earlier, I would have saved an hour.", "o": ["saw", "would see", "had seen", "have seen"], "a": 2, "tip": "الشرطية الثالثة: had + V3."}, {"lvl": "B2", "q": "The workshop was postponed ______ unforeseen travel delays.", "o": ["because", "owing to", "although", "unless"], "a": 1, "tip": "owing to يأتي بعدها اسم وليس جملة كاملة."}, {"lvl": "B2+", "q": "Not only ______ the melody, she also wrote the lyrics.", "o": ["she composed", "did she compose", "composed she", "has she composed"], "a": 1, "tip": "التقديم بعد Not only يعطي أناقة بلاغية."}, {"lvl": "B2+", "q": "Her clear explanation made every concept ______ into place.", "o": ["drop", "click", "throw", "push"], "a": 1, "tip": "click into place تعبير اصطلاحي = تتضح الأمور."}, {"lvl": "C1", "q": "The proposal was promising, ______ lacking a realistic timeline.", "o": ["albeit", "whereas", "hence", "whereby"], "a": 0, "tip": "albeit تعني «وإن كان» بأسلوب أكاديمي."}, {"lvl": "C1", "q": "Had we run a pilot study, we ______ those flaws early.", "o": ["spotted", "would spot", "would have spotted", "will spot"], "a": 2, "tip": "الشرطية الثالثة المتقدمة."}, {"lvl": "C2", "q": "Little ______ the profound ripple effect her stories would spark.", "o": ["did she anticipate", "she anticipated", "she anticipates", "anticipated she"], "a": 0, "tip": "تقديم الفعل المساعد بعد Little."}, {"lvl": "C2", "q": "True elegance in prose stems from precision rather than ______.", "o": ["clarity", "verbosity", "brevity", "cadence"], "a": 1, "tip": "verbosity = الإسهاب والغموض الممل عكس الدقة."}];
 const EXAMS = [{"id": "ielts", "name": "IELTS", "sub": "الأكاديمي والعام · 4 مهارات", "min": 12, "band": "Band 6.5–8.5", "color": "#B3293E", "tips": ["اقرئي الأسئلة قبل الصوت وانتبهي للمرادفات (Paraphrasing).", "في Writing Task 2 خصصي 5 دقائق للتخطيط قبل الكتابة.", "في Speaking أضيفي سبباً ومثالاً شخصياً لكل إجابة."], "qs": [{"q": "Best academic paraphrase for 'a lot of problems'?", "o": ["tons of stuff", "numerous challenges", "big messes"], "a": 1, "exp": "numerous challenges ترفع درجة Lexical Resource."}, {"q": "If a Reading text never mentions the ticket price, choose:", "o": ["False", "Not Given", "True"], "a": 1, "exp": "غياب المعلومة يعني Not Given وليس False."}, {"q": "Which linker best signals contrast in Task 2?", "o": ["Moreover", "Nevertheless", "Furthermore"], "a": 1, "exp": "Nevertheless تعبّر عن تناقض أكاديمي رفيع."}]}, {"id": "toefl", "name": "TOEFL", "sub": "القبول الجامعي الأمريكي", "min": 10, "band": "Score 90–115", "color": "#1A4FA3", "tips": ["دوّني ملاحظات مختصرة برموز أثناء المحاضرات.", "اربطي القراءة بالاستماع في Integrated Writing.", "وزّع وقتك بهدوء بين الفقرات الطويلة."], "qs": [{"q": "'However, recent data overturns this view' signals:", "o": ["An example", "A contrast", "A summary"], "a": 1, "exp": "تشير لتحول وتناقض جوهري في الحجة."}, {"q": "In TOEFL Speaking, strong responses usually begin with:", "o": ["A clear main position", "A long greeting", "Repeating the prompt twice"], "a": 0, "exp": "ابدأ بموقف واضح ومباشر لكسب ثقة المصحح."}, {"q": "The word 'bolster' in an academic passage means:", "o": ["Weaken", "Strengthen", "Postpone"], "a": 1, "exp": "bolster تعني يدعم ويعزّز."}]}, {"id": "pte", "name": "PTE", "sub": "اختبار محوسب سريع النتائج", "min": 8, "band": "Score 58–85", "color": "#0E6F52", "tips": ["حافظي على إيقاع وسرعة ثابتة في Read Aloud.", "الكلمات المفتاحية الدقيقة ترفع درجة التلخيص.", "راجعي الإملاء قبل التسليم لأن النظام آلي."], "qs": [{"q": "What boosts Repeat Sentence most?", "o": ["Chunks of meaning", "Word-by-word slow reading", "Long pauses"], "a": 0, "exp": "تقسيم الجملة لمعانٍ يحفظ النغمة والطلاقة."}, {"q": "In Describe Image, prioritize:", "o": ["Every tiny number", "Main trend & comparison", "Personal opinion"], "a": 1, "exp": "ركّزي على الاتجاه الرئيسي والمقارنة الأوضح."}, {"q": "To avoid losing speaking score, avoid:", "o": ["Natural stress", "Silent pauses over 3 seconds", "Clear intonation"], "a": 1, "exp": "التوقف الصامت لأكثر من 3 ثوانٍ يغلق المايك تلقائياً في PTE."}]}, {"id": "toeic", "name": "TOEIC", "sub": "لغة الأعمال والتواصل الوظيفي", "min": 8, "band": "Score 750–950", "color": "#9A7320", "tips": ["ركّزي على العقود والشحن والموارد البشرية.", "لا تتجاوزي دقيقة لكل سؤال في جزء القراءة.", "انتبهي لصيغ البريد الإلكتروني الرسمي."], "qs": [{"q": "The invoice must be settled ______ receipt.", "o": ["upon", "during", "unless"], "a": 0, "exp": "upon receipt صيغة رسمية تعني فور الاستلام."}, {"q": "Please find the quarterly forecast ______ to this email.", "o": ["attached", "attaching", "attach"], "a": 0, "exp": "الصيغة التجارية الصحيحة: attached to this email."}, {"q": "Ms. Karim will ______ the meeting while the director travels.", "o": ["chair", "sit", "floor"], "a": 0, "exp": "chair a meeting = تترأس الاجتماع."}]}, {"id": "cambridge", "name": "Cambridge", "sub": "B2 First · C1 Advanced · C2", "min": 10, "band": "Grade A / B", "color": "#6C3AA8", "tips": ["تدربي على التلازمات اللفظية وPhrasal Verbs.", "تابعي نبرة الكاتب والغرض الضمني.", "في Use of English اقرئي الجملة كاملةً قبل الحل."], "qs": [{"q": "She takes great pride ______ her progress.", "o": ["on", "in", "for"], "a": 1, "exp": "التلازم الصحيح: take pride in."}, {"q": "He turned ______ the job offer because it required relocation.", "o": ["down", "up", "over"], "a": 0, "exp": "turn down = يرفض عرضاً."}, {"q": "Hardly ______ arrived when the celebration began.", "o": ["she had", "had she", "she has"], "a": 1, "exp": "تقديم الفعل المساعد بعد Hardly."}]}, {"id": "duolingo", "name": "Duolingo", "sub": "اختبار تكيّفي مرن من المنزل", "min": 6, "band": "Score 115–145", "color": "#2E9A4E", "tips": ["تحدث 60 ثانية متواصلة في وصف الصورة.", "راجعي الإملاء الدقيق للكلمات الحقيقية.", "انظري للشاشة وثبّت الإضاءة والهدوء حولك."], "qs": [{"q": "Pick the real English word:", "o": ["plentish", "resilient", "broven"], "a": 1, "exp": "resilient صفة أصلية تعني «مرن وقادر على التعافي»."}, {"q": "Pick the real English word:", "o": ["meticulous", "glander", "trupple"], "a": 0, "exp": "meticulous = دقيق ومنظّم جداً."}, {"q": "Complete smoothly: 'Despite ______ tired, she finished reading.'", "o": ["be", "being", "to be"], "a": 1, "exp": "Despite يتبعها gerund (V-ing) أو اسم."}]}];
 const RARE = [
-  { id:'moon', name:'فراشة القمر اللؤلؤية', req:120, img:ASSETS.moon },
-  { id:'rose', name:'فراشة الكوارتز الوردية', req:240, img:ASSETS.rose }
+  { id:'clinic', name:'فراشة القمر اللؤلؤية', req:120, img:ASSETS.moon, dlg:'حوار العيادة' },
+  { id:'market', name:'فراشة الكوارتز الوردية', req:240, img:ASSETS.rose, dlg:'حوار السوق' },
+  { id:'restaurant', name:'الفراشة الذهبية', req:360, img:ASSETS.b1, dlg:'حوار المطعم' },
+  { id:'library', name:'فراشة الياقوت', req:480, img:ASSETS.b2, dlg:'حوار المكتبة' }
 ];
+let openDlg = null;
+const ADV_DIALOGUES = {
+clinic:[['Doctor','What seems to be the problem today?','ما المشكلة اليوم؟'],['Patient','I have had a sore throat and a fever since yesterday.','عندي التهاب حلق وحمى منذ أمس.'],['Doctor','Let me examine your throat. Please open your mouth.','دعني أفحص حلقك، افتح فمك من فضلك.'],['Patient','Is it serious, doctor?','هل الأمر خطير يا دكتور؟'],['Doctor','It is a mild infection. Take this medicine twice a day and rest.','التهاب بسيط، خذ هذا الدواء مرتين يومياً واسترح.'],['Patient','Thank you very much. When should I come back?','شكراً جزيلاً، متى أعود؟']],
+market:[['Customer','Excuse me, how much are these oranges?','عفواً، كم سعر هذا البرتقال؟'],['Seller','They are two dollars a kilo, and very fresh today.','بدولارين للكيلو، وطازج جداً اليوم.'],['Customer','Could you give me a better price if I buy three kilos?','هل تعطيني سعراً أفضل إذا اشتريت ثلاثة كيلو؟'],['Seller','Of course! Three kilos for five dollars.','طبعاً! ثلاثة كيلو بخمسة دولارات.'],['Customer','Great, I will take them. Do you accept card payment?','رائع، سآخذها. هل تقبل الدفع بالبطاقة؟'],['Seller','Yes, we do. Here is your receipt.','نعم، تفضل الإيصال.']],
+restaurant:[['Waiter','Good evening! Would you like to see the menu?','مساء الخير! هل تود رؤية القائمة؟'],['Guest','Yes, please. What do you recommend today?','نعم من فضلك، بماذا تنصح اليوم؟'],['Waiter','The grilled salmon is excellent, and the soup is homemade.','السلمون المشوي ممتاز، والحساء منزلي.'],['Guest','I will have the salmon with rice, please.','سآخذ السلمون مع الأرز من فضلك.'],['Waiter','Certainly. Would you like anything to drink?','بالتأكيد، هل تود شيئاً للشرب؟'],['Guest','Fresh orange juice, please.','عصير برتقال طازج من فضلك.']],
+library:[['Student','Excuse me, where can I find books about history?','عفواً، أين أجد كتب التاريخ؟'],['Librarian','They are on the second floor, section H.','في الطابق الثاني، قسم H.'],['Student','Can I borrow this book for two weeks?','هل أستطيع استعارة هذا الكتاب لأسبوعين؟'],['Librarian','Yes, just show me your library card.','نعم، أرني بطاقة المكتبة فقط.'],['Student','Is there a quiet place to study here?','هل يوجد مكان هادئ للدراسة هنا؟'],['Librarian','The reading room is on your left. Enjoy!','قاعة المطالعة على يسارك، بالتوفيق!']]
+};
+function toggleDlg(id){ openDlg = openDlg===id ? null : id; renderGames(); }
 const PRAISE = ['أحسنت! طيران رائع ✦', 'مبدع! جناحاك يتألقان', 'إجابة ذهبية!', 'رائع جداً، واصل!', 'يا سلام على تركيزكِ!'];
 const STORAGE_KEY = 'inam_golden_butterfly_v3';
 
@@ -1141,7 +1157,7 @@ function renderLevelContent(tab) {
           </button>`;
         }).join('')}
       </div>
-      <div class="swipe-hint">↔ اسحب الدوائر يميناً ويساراً لاختيار قصة</div>
+      <div class="swipe-hint">🦋 اتبع سلسلة الدوائر المتعرجة واختر قصة</div>
       <div class="card">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
           <span class="lvl-code" style="background:var(--champagne); color:var(--gold-deep);">${s.src}</span>
@@ -1386,7 +1402,7 @@ function renderExamQuestion() {
     box.innerHTML = `<div class="card" style="text-align:center; padding:22px;">
       <h3 style="margin:0; color:${ex.color};">أكملتِ تدريب ${ex.name}!</h3>
       <p style="font-size:18px; margin:8px 0;">النتيجة: <strong>${state.examScore} / ${ex.qs.length}</strong></p>
-      <p style="color:var(--muted);">المستوى التقديري: <strong>${state.examScore===3?ex.band:'قريبة جداً من الهدف — واصل!'}</strong> · +60 نقطة</p>
+      <p style="color:var(--muted);">المستوى التقديري: <strong>${state.examScore>=8?ex.band:'قريبة جداً من الهدف — واصل!'}</strong> · +60 نقطة</p>
       <button class="btn-gold" onclick="renderExams()">العودة لجميع الاختبارات</button>
     </div>`;
     return;
@@ -1414,13 +1430,68 @@ function gradeExam(btn, ok, exp) {
   document.getElementById('examNextBtn').style.display = 'block';
 }
 
+
+// Extra exam questions -> 10 per exam
+const EXTRA_EXAM_QS = {
+ielts:[["Which sentence is most formal?","Kids need stuff.","Children require resources.","Children gotta have things."],1,"الصياغة الأكاديمية تستخدم مفردات رسمية."],
+["In IELTS Listening, answers usually appear:","In random order","In the order of the recording","Only at the end"],1,"الأسئلة مرتبة مع تسلسل الصوت."],
+["A band 7 essay must have:","Memorised phrases only","Clear progression and varied sentences","Very long sentences only"],1,"التنوع والترابط من معايير الدرجة العالية."],
+["'Substantial' is closest to:","Tiny","Considerable","Temporary"],1,"substantial تعني كبير/معتبر."],
+["In Speaking Part 3, the examiner expects:","One-word answers","Discussion of abstract ideas","Reading aloud"],1,"الجزء الثالث نقاش أفكار عامة."],
+["Which is a correct collocation?","Make research","Conduct research","Do a research"],1,"conduct research تركيب أكاديمي صحيح."],
+["Skimming a Reading passage helps you find:","Every detail","The main idea quickly","The answer key"],1,"التصفح السريع للفكرة العامة."]],
+toefl:[["A professor's main point is usually signalled by:","A joke","Phrases like 'the key idea is'","Silence"],1,"عبارات الإشارة تدل على الفكرة الرئيسية."],
+["In Integrated Writing you must:","Copy the lecture","Summarise and connect both sources","Give only your opinion"],1,"الربط بين القراءة والمحاضرة أساسي."],
+["'Nevertheless' shows:","Cause","Contrast","Example"],1," nevertheless للتناقض."],
+["Strong TOEFL notes use:","Full sentences","Abbreviations and symbols","No structure"],1,"الاختصارات توفر الوقت."],
+["The word 'inevitable' means:","Avoidable","Unavoidable","Unlikely"],1,"inevitable تعني حتمي."],
+["In a lecture, an example usually:","Replaces the theory","Illustrates the main point","Ends the talk"],1,"المثال يوضح الفكرة."],
+["Paraphrasing means:","Copying exactly","Restating in your own words","Translating word by word"],1,"إعادة الصياغة بكلماتك."]],
+pte:[["Read Aloud scoring rewards:","Speed only","Fluency and pronunciation","Loud voice"],1,"الطلاقة والنطق معاً."],
+["In Repeat Sentence, focus on:","Every article","Content words and rhythm","Spelling"],1,"الكلمات الأساسية والإيقاع."],
+["Summarise Written Text must be:","Three sentences","One sentence","A paragraph of opinions"],1,"جملة واحدة فقط."],
+["Describe Image should end with:","A conclusion or implication","Silence","A question"],0,"خاتمة قصيرة تكمل الوصف."],
+["Write from Dictation tests:","Listening and spelling","Drawing","Memory of numbers only"],0,"استماع وإملاء معاً."],
+["'Approximately' means:","Exactly","Roughly","Never"],1,"approximately تعني تقريباً."],
+["A steady pace in speaking avoids:","Fluency","Long hesitations","Clarity"],1,"التردد الطويل يخفض الدرجة."]],
+toeic:[["'The meeting has been postponed' means it is:","Cancelled forever","Delayed","Finished"],1,"postponed تعني مؤجل."],
+["A polite email closing is:","See ya","Best regards","Whatever"],1,"خاتمة مهنية مهذبة."],
+["'Invoice' is a document for:","Payment","Travel","Hiring"],0,"الفاتورة للمطالبة بالدفع."],
+["In a business call, 'I'll get back to you' means:","I will return physically","I will reply later","I quit"],1,"سأرد عليك لاحقاً."],
+["'Deadline' means:","A dead line","Final time limit","A holiday"],1,"الموعد النهائي."],
+["Which is formal?","Hey guys","Dear Ms Smith","Yo"],1,"المخاطبة الرسمية."],
+["'Quarterly report' is produced:","Every month","Every three months","Every year"],1,"ربع سنوي."]],
+cambridge:[["'She suggested ___ earlier.'","to leave","leaving","leave"],1,"suggest يتبعها فعل-ing."],
+["Which is correct?","Despite of rain","Despite the rain","In spite rain"],1,"despite بدون of."],
+["'Hardly had I sat down ___ the phone rang.'","than","when","then"],1,"hardly...when تركيب ثابت."],
+["A synonym of 'reluctant' is:","Eager","Unwilling","Certain"],1,"reluctant تعني متردد/غير راغب."],
+["'The report ___ by Friday.'","must submit","must be submitted","must submitting"],1,"مبني للمجهول مع must."],
+["Which linker adds a result?","However","Consequently","Meanwhile"],1,"consequently للنتيجة."],
+["'To look into' means:","To stare","To investigate","To ignore"],1,"look into تعني يحقق في."]],
+duolingo:[["Choose the real English word:","flumate","generous","brintle"],1,"generous كلمة حقيقية."],
+["Complete: 'She has lived here ___ 2020.'","for","since","from"],1,"since مع نقطة بداية."],
+["Which sentence is correct?","He don't like tea.","He doesn't like tea.","He not likes tea."],1,"doesn't مع he."],
+["Opposite of 'ancient':","Old","Modern","Antique"],1,"modern عكس ancient."],
+["'I am looking forward ___ you.'","to see","to seeing","see"],1,"look forward to + ing."],
+["Which word means 'very happy'?","Delighted","Tired","Nervous"],0,"delighted تعني مسرور جداً."],
+["Complete: 'If it rains, we ___ at home.'","stay","would stayed","stays yesterday"],0,"الشرط الأول."]]
+};
+EXAMS.forEach(ex=>{ (EXTRA_EXAM_QS[ex.id]||[]).forEach(([arr,a,exp])=>ex.qs.push({q:arr[0],o:arr.slice(1),a,exp})); });
+
 // GAMES
-const GAME_PAIRS = [['Break the ice','كسر الجمود'],['Go the extra mile','بذل جهد إضافي'],['Food for thought','فكرة تستحق التأمل']];
+const GAME_PAIRS = [['Break the ice','كسر الجمود'],['Go the extra mile','بذل جهد إضافي'],['Food for thought','فكرة تستحق التأمل'],['Piece of cake','سهل جداً'],['Hit the books','بدء المذاكرة'],['Under the weather','متوعك صحياً'],['Cost an arm and a leg','باهظ الثمن'],['Once in a blue moon','نادراً جداً'],['Spill the beans','إفشاء السر'],['Bite the bullet','تحمّل الصعب بشجاعة'],['Call it a day','إنهاء العمل لليوم'],['Cut corners','الاختصار على حساب الجودة'],['Face the music','مواجهة العواقب'],['Get out of hand','الخروج عن السيطرة'],['Hang in there','اصبر ولا تستسلم'],['In the same boat','في نفس الموقف'],['Keep an eye on','راقب بانتباه'],['Miss the boat','فوات الفرصة'],['On cloud nine','في قمة السعادة'],['Pull yourself together','تمالك نفسك']];
+let matchPage = 0;
 const SPEED_QS = [
-  ['resilient', ['مرن وقادر على التعافي', 'متسرّع', 'غامض'], 0],
-  ['luminous', ['مظلم', 'مضيء ومشرق', 'ثقيل'], 1],
-  ['humble', ['متواضع', 'متكبّر', 'غاضب'], 0],
-  ['peculiar', ['عادي جداً', 'غريب ومميز', 'سهل'], 1]
+  ['resilient',['مرن وقادر على التعافي','متسرّع','غامض'],0],['luminous',['مظلم','مضيء ومشرق','ثقيل'],1],
+  ['humble',['متواضع','متكبّر','غاضب'],0],['peculiar',['عادي جداً','غريب ومميز','سهل'],1],
+  ['vivid',['باهت','حيوي وواضح','بطيء'],1],['fragile',['قوي','هش وسريع الكسر','ثقيل'],1],
+  ['generous',['بخيل','كريم وسخي','خجول'],1],['curious',['فضولي ومحب للمعرفة','كسول','صامت'],0],
+  ['ancient',['حديث','قديم جداً','سريع'],1],['brave',['جبان','شجاع','متردد'],1],
+  ['gentle',['قاسٍ','لطيف ورقيق','صاخب'],1],['honest',['كاذب','صادق وأمين','ماكر'],1],
+  ['patient',['صبور','عجول','غاضب'],0],['rapid',['بطيء','سريع جداً','ثابت'],1],
+  ['silent',['صامت وهادئ','صاخب','مشرق'],0],['wealthy',['فقير','ثري وغني','ضعيف'],1],
+  ['polite',['وقح','مهذب ولطيف','متكبر'],1],['dangerous',['آمن','خطير','ممل'],1],
+  ['delicious',['لذيذ الطعم','مر','مالح'],0],['grateful',['ناكر للجميل','ممتن وشاكر','حزين'],1]
 ];
 function renderGames() {
   const challenges = [
@@ -1441,22 +1512,26 @@ function renderGames() {
       }).join('')}
     </div>
     <div class="card">
-      <h3 style="margin:0 0 6px;">لعبة مطابقة العبارات الذهبية</h3>
+      <h3 style="margin:0 0 6px;">لعبة مطابقة العبارات الذهبية · 20 عبارة (${matchPage+1}/5)</h3>
       <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px;">
-        ${GAME_PAIRS.map(([en]) => {
+        ${GAME_PAIRS.slice(matchPage*4,matchPage*4+4).map(([en]) => {
           const m = state.matchedPairs.includes(en), s = state.selectedEn === en;
           return `<button class="btn-sm en" style="background:${m?'#D7F1E5':s?'var(--gold)':'var(--cream)'}; opacity:${m?0.6:1};" onclick="${m?'':`state.selectedEn='${en}';renderGames();`}">${en}</button>`;
         }).join('')}
       </div>
       <div style="display:flex; flex-wrap:wrap; gap:6px;">
-        ${GAME_PAIRS.map(([en,ar]) => {
+        ${GAME_PAIRS.slice(matchPage*4,matchPage*4+4).map(([en,ar]) => {
           const m = state.matchedPairs.includes(en);
           return `<button class="btn-sm" style="background:${m?'#D7F1E5':'#fff'}; border:1px solid var(--border);" onclick="${m?'':`pickMatch('${en}')`}">${ar}</button>`;
         }).join('')}
       </div>
     </div>
+      ${GAME_PAIRS.slice(matchPage*4,matchPage*4+4).every(([en])=>state.matchedPairs.includes(en)) ? (matchPage<4
+        ? `<button class="btn-gold" style="width:100%; margin-top:10px;" onclick="matchPage++; state.selectedEn=null; renderGames();">🦋 التالي ➜</button>`
+        : `<p style="text-align:center; font-weight:800; color:var(--gold-deep); margin:10px 0 0;">🦋 أكملت العبارات العشرين كلها!</p>`) : ''}
+    </div>
     <div class="card">
-      <h3 style="margin:0 0 6px;">تحدي السرعة في المفردات ⚡</h3>
+      <h3 style="margin:0 0 6px;">تحدي السرعة في المفردات ⚡ · 20 مفردة (${(state.speedIdx%20)+1}/20)</h3>
       <p class="en" style="font-size:21px; font-weight:700; color:var(--navy); margin:0 0 8px;">${sp[0]}</p>
       <div style="display:grid; gap:6px;">
         ${sp[1].map((opt, oi) => `<button class="btn-sm" style="background:var(--cream); text-align:right; padding:8px 12px;" onclick="answerSpeed(${oi===sp[2]})">${opt}</button>`).join('')}
@@ -1467,13 +1542,17 @@ function renderGames() {
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; text-align:center;">
         ${RARE.map(r => {
           const open = state.xp >= r.req;
-          return `<div style="padding:10px; border-radius:16px; background:var(--ivory);">
+          return `<button onclick="toggleDlg('${r.id}')" style="padding:10px; border-radius:16px; background:var(--ivory); border:2px solid ${openDlg===r.id?'var(--gold)':'transparent'}; cursor:pointer; font-family:inherit;">
             ${bflyHtml(r.img, 105, 70, open?'floating':'locked')}
             <div style="font-weight:700; font-size:13.5px; margin-top:4px;">${r.name}</div>
-            <div style="font-size:11.5px; color:var(--muted);">${open?'مفتوحة ✓':'عند '+r.req+' نقطة'}</div>
-          </div>`;
+            <div style="font-size:11.5px; color:var(--muted);">${open?'مفتوحة ✓':'عند '+r.req+' نقطة'} · اضغط لعرض ${r.dlg}</div>
+          </button>`;
         }).join('')}
       </div>
+      ${openDlg ? `<div style="margin-top:14px; background:#fff; border:1px dashed var(--gold); border-radius:16px; padding:14px;">
+        <h4 style="margin:0 0 10px; color:var(--gold-deep);">${RARE.find(r=>r.id===openDlg).dlg} · حوار متقدم</h4>
+        ${ADV_DIALOGUES[openDlg].map(([s,en,ar])=>`<div style="margin-bottom:10px;"><strong>${s}:</strong> <span class="en">${en}</span><div style="color:var(--muted); font-size:13.5px;">${ar}</div></div>`).join('')}
+      </div>` : ''}
     </div>`;
 }
 function doneChallenge(id, xp) {
