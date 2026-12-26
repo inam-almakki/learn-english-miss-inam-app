@@ -361,11 +361,11 @@
   .story-circle:nth-child(even){transform:translateX(-18px);}
 
   #flyingStage{position:relative;min-height:520px;background:radial-gradient(circle at 20% 20%,#FFF8DC,#F2D98C 55%,#E8C86A);border-radius:26px;overflow:hidden;}
-  #flyingStage::before{content:'🌸 🌺 🌼 🌷 🌸 🌺';position:absolute;inset:auto 0 8px 0;text-align:center;font-size:34px;letter-spacing:14px;text-shadow:0 6px 14px rgba(92,69,16,.55),0 2px 0 #fff;filter:drop-shadow(0 8px 10px rgba(201,162,75,.6));}
+  
   .roamer{position:absolute;text-align:center;animation:flutter 2.4s ease-in-out infinite;}
 
   .story-circles{position:relative;padding:34px 0 40px;}
-  .story-circles::before{content:'START / البداية 🚩';position:absolute;top:0;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,#F2D98C,#C9A24B);color:#141D2E;font-weight:800;padding:5px 18px;border-radius:999px;box-shadow:0 4px 12px rgba(201,162,75,.45);z-index:3;}
+  .story-circles::before{content:'START / البداية 🚩';position:absolute;top:0;height:auto;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,#F2D98C,#C9A24B);color:#141D2E;font-weight:800;padding:5px 18px;border-radius:999px;box-shadow:0 4px 12px rgba(201,162,75,.45);z-index:3;}
   .story-circles::after{content:'FINISH / النهاية 🏆';position:absolute;bottom:0;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,#F2D98C,#C9A24B);color:#141D2E;font-weight:800;padding:5px 18px;border-radius:999px;box-shadow:0 4px 12px rgba(201,162,75,.45);z-index:3;}
   .story-circle{position:relative;z-index:2;counter-increment:storynum;}
   .story-circles{counter-reset:storynum;}
