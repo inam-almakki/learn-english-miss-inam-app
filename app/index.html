@@ -303,6 +303,11 @@
   .nav-btn{background:transparent!important;border:none!important;color:#C9A24B!important;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px;}
   .nav-btn.active{color:#F2D98C!important;}
   .nav-btn svg{width:24px;height:24px;}
+
+  .subtabs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:6px 2px;}
+  .subtab{background:#FFF8E6!important;border:1.5px solid #C9A24B!important;border-radius:999px!important;color:#8A6A1F!important;padding:7px 16px!important;box-shadow:0 2px 8px rgba(201,162,75,.25);width:auto!important;}
+  .subtab.active{background:linear-gradient(135deg,#F2D98C,#C9A24B)!important;color:#141D2E!important;}
+  .subtab .en{font-size:14px!important;}
 </style>
 </head>
 <body>
@@ -1250,6 +1255,7 @@ function sendAiChat() {
   const typing=document.createElement('div'); typing.className='bubble ai'; typing.textContent='🦋 typing…'; log.appendChild(typing); log.scrollTop=log.scrollHeight;
   const finish=(reply)=>{ aiTurn++;
     typing.innerHTML=reply+` <button class="btn-sm" style="padding:2px 8px;" onclick="speakEn(this.parentElement.textContent,0.94)">▶</button>`;
+    const tr=document.createElement('button');tr.className='btn-sm';tr.textContent='إظهار الترجمة';tr.onclick=async()=>{tr.textContent='جارٍ الترجمة…';try{const r=await fetch('https://api.mymemory.translated.net/get?q='+encodeURIComponent(typing.textContent.replace(/▶/g,''))+'&langpair=en|ar');const d=await r.json();const div=document.createElement('div');div.className='bubble ar';div.textContent=d.responseData.translatedText;log.appendChild(div);log.scrollTop=log.scrollHeight;tr.remove();}catch(e){tr.textContent='تعذّرت الترجمة';}};log.appendChild(tr);
     log.scrollTop=log.scrollHeight; playChime('ok'); if(window._aiVoice!==false) speakEn(typing.textContent.replace(/▶/g,''),0.94);
   };
   aiOnline(txt).then(finish).catch(()=>finish(aiReply(txt)));
