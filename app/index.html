@@ -327,6 +327,8 @@
   .story-circle .disc{width:76px!important;height:76px!important;}
   .choice-btn.correct{background:#DFF3E4!important;border-color:#2E7D4F!important;color:#14532D!important;}
   .choice-btn.wrong{background:#FBE3E3!important;border-color:#B03A3A!important;color:#7F1D1D!important;}
+
+  .card img{display:block;margin:0 auto;max-width:82%;border-radius:18px;}
 </style>
 </head>
 <body>
@@ -811,6 +813,7 @@ function enhanceEnglish() {
     if (el.closest('button')) return;
     const text = el.textContent.trim();
     if (!text || !/[A-Za-z]/.test(text)) return;
+    if (/^\d+\.\s/.test(text)) { const b=makeBtn(text.replace(/^\d+\.\s/,'')); el.appendChild(document.createTextNode(' ')); el.appendChild(b); return; }
     const makeBtn = (sentence) => {
       const b = document.createElement('button');
       b.className = 'tts-btn'; b.type = 'button'; b.textContent = '▶'; b.title = 'استماع';
