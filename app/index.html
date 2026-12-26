@@ -314,12 +314,19 @@
   .opt-btn,.choice-btn{direction:ltr!important;text-align:left!important;}
   .week-dots>*{width:auto!important;}
 
-  .opt-btn,.choice-btn,.speed-opt{background:#FFF8E6!important;border:1.5px solid #C9A24B!important;border-radius:999px!important;color:#141D2E!important;padding:10px 20px!important;margin:6px 0!important;width:100%;font-weight:700;box-shadow:0 2px 8px rgba(201,162,75,.22);}
+  .opt-btn,.choice-btn,.speed-opt{background:#FFF8E6;border:1.5px solid #C9A24B!important;border-radius:999px!important;color:#141D2E!important;padding:10px 20px!important;margin:6px 0!important;width:100%;font-weight:700;box-shadow:0 2px 8px rgba(201,162,75,.22);}
   .opt-btn.correct,.choice-btn.correct{background:#DFF3E4!important;border-color:#2E7D4F!important;}
   .opt-btn.wrong,.choice-btn.wrong{background:#FBE3E3!important;border-color:#B03A3A!important;}
 
   body{font-size:1rem;}
   p,li,.bubble,.card p{font-size:1em;}
+
+  .level-card img,.chrysalis img{max-height:180px!important;width:auto!important;margin:0 auto;}
+  .vocab-chip{background:linear-gradient(135deg,#FFF3C4,#F2D98C)!important;border:1.5px solid #C9A24B!important;border-radius:999px!important;color:#5C4510!important;padding:8px 16px!important;margin:4px!important;font-weight:700;}
+  .story-circle .cap{background:none!important;border:none!important;box-shadow:none!important;color:#8A6A1F!important;text-shadow:0 2px 6px rgba(201,162,75,.55);font-weight:800;}
+  .story-circle .disc{width:76px!important;height:76px!important;}
+  .choice-btn.correct{background:#DFF3E4!important;border-color:#2E7D4F!important;color:#14532D!important;}
+  .choice-btn.wrong{background:#FBE3E3!important;border-color:#B03A3A!important;color:#7F1D1D!important;}
 </style>
 </head>
 <body>
@@ -1094,7 +1101,7 @@ function renderLevelContent(tab) {
           <strong>✦ العبرة الملهمة:</strong> ${s.moralAr}
         </div>
         <div style="margin-bottom:12px;">
-          <strong style="font-size:14px;">مفردات ذهبية (اضغط لحفظها في مراجعتك ★):</strong><br>
+          <strong class="en" style="font-size:16px;display:block;">Golden Vocabulary</strong><span style="font-size:12px;color:var(--muted);">مفردات ذهبية — اضغط لحفظها ★</span><br>
           ${s.vocab.map(([en, ar], vIdx) => `<button class="vocab-chip" onclick="toggleSaveStoryVocab(${vIdx})">
             ${isVocabSaved(en)?'★':'☆'} <span class="en"><strong>${en}</strong></span> — ${ar}
           </button>`).join('')}
@@ -1178,7 +1185,7 @@ function renderLevelContent(tab) {
         <textarea id="writeArea" rows="3" class="en" placeholder="Write here..." oninput="document.getElementById('wc').textContent = this.value.trim()?this.value.trim().split(/\s+/).length:0" style="width:100%; border:1px solid var(--border); border-radius:12px; padding:10px; font-family:'Amiri',serif; font-size:15px;"></textarea>
         <div style="display:flex; justify-content:space-between; align-items:center; margin-top:8px;">
           <span style="font-size:13px; color:var(--muted);">الكلمات: <strong id="wc">0</strong></span>
-          <button class="btn-sm" onclick="gainProgress(0.22, 5)">تقييم وحفظ (+5 ★)</button>
+          <button class="btn-sm" onclick="evalWriting()">تقييم وحفظ (+5 ★)</button>
         </div>
       </div>`;
   }
@@ -1480,12 +1487,12 @@ function storyQuestions(s,seed){
   ];
 }
 function gradeStoryQ(btn,correct,doneKey,qi,correctText,why){
-  if(!correct){btn.style.background='#FDE8E8';playChime('err');
+  if(!correct){btn.classList.add('wrong');btn.style.background='#FBE3E3';playChime('err');
     let fb=btn.parentElement.querySelector('.fb-note');
     if(!fb){fb=document.createElement('div');fb.className='fb-note';fb.style.cssText='background:#FFF4E5;border:1px dashed var(--gold);border-radius:12px;padding:8px 10px;margin-top:6px;font-size:13.5px;';btn.parentElement.appendChild(fb);}
     fb.innerHTML='💡 شرح: الإجابة الصحيحة هي «<strong>'+correctText+'</strong>». '+(why||'راجع أحداث القصة ثم حاول مجدداً.');
     toast('إجابة غير صحيحة — اقرأ الشرح أسفل السؤال');return;}
-  btn.style.background='#D7F1E5';playChime('ok');
+  btn.classList.add('correct');btn.style.background='#DFF3E4';playChime('ok');
   state.storyQDone=state.storyQDone||{};
   const done=state.storyQDone[doneKey]=state.storyQDone[doneKey]||[];
   if(!done.includes(qi))done.push(qi);
@@ -1497,11 +1504,16 @@ function gradeStoryQ(btn,correct,doneKey,qi,correctText,why){
 }
 // --- Record & compare ---
 let mediaRec=null,recChunks=[],recUrl=null;
+function evalWriting(){
+  const v=(document.getElementById('writeArea')||{}).value||'';
+  const words=v.trim().split(/\s+/).filter(w=>/^[A-Za-z][A-Za-z'.,!?-]*$/.test(w));
+  if(words.length<15){toast('اكتب 4-6 جمل إنجليزية صحيحة أولاً — لا نجوم على كتابة غير مفهومة');return;}
+  gainProgress(0.22,5);
+}
 function recorderHtml(sentence){
   const safe=(sentence||'').replace(/'/g,"\\'");
   return `<div class="card" style="margin-top:12px; background:linear-gradient(135deg,#FFFDF6,#FAF2DD);">
     <h4 style="margin:0 0 6px; color:var(--gold-deep);">Record & Compare<span style="display:block;font-size:13px;font-weight:400;color:var(--muted);">سجّل القصة كاملة وقارن نطقك</span></h4>
-    <p class="en" style="margin:0 0 10px; font-weight:700;">${sentence||''}</p>
     <div style="display:flex; gap:6px; flex-wrap:wrap;">
       <button class="btn-sm" onclick="speakEn('${safe}',0.92)">▶ النطق الأصلي</button>
       <button class="btn-sm" id="recBtn" style="background:#FDE8E8;" onclick="toggleRecord()">● سجّل صوتك</button>
