@@ -359,6 +359,10 @@
   .story-circle:nth-child(even){flex-direction:row-reverse;}
   .story-circle:nth-child(odd){transform:translateX(18px);}
   .story-circle:nth-child(even){transform:translateX(-18px);}
+
+  #flyingStage{position:relative;min-height:520px;background:radial-gradient(circle at 20% 20%,#FFF8DC,#F2D98C 55%,#E8C86A);border-radius:26px;overflow:hidden;}
+  #flyingStage::before{content:'✿ ✦ ❀ ✿ ✦ ❀';position:absolute;inset:auto 0 8px 0;text-align:center;font-size:26px;color:rgba(255,255,255,.85);letter-spacing:18px;}
+  .roamer{position:absolute;text-align:center;animation:flutter 2.4s ease-in-out infinite;}
 </style>
 </head>
 <body>
@@ -1122,6 +1126,8 @@ function renderLevelContent(tab) {
           <button class="btn-sm" style="background:#fff; border:1px solid var(--border);" onclick="speakStory(0.76)">◐ بطيء للترديد</button>
           <button class="btn-sm" style="background:#fff; border:1px solid var(--border);" onclick="stopSpeak()">■ إيقاف</button>
           <button class="btn-sm" style="background:var(--champagne);" onclick="state.showArStory=!state.showArStory; renderLevelContent('sty');">${state.showArStory?'إخفاء الترجمة':'✦ إظهار الترجمة'}</button>
+          <button class="btn-sm" id="recBtn" style="background:#FDE8E8;" onclick="toggleRecord()">● سجّل صوتك</button>
+          <button class="btn-sm" id="playRecBtn" style="background:#fff; border:1px solid var(--border); display:none;" onclick="playRecording()">▶ اسمع تسجيلك</button>
         </div>
         ${s.text.split('\n\n').map(par=>`<p dir="ltr" style="font-size:16px; line-height:1.9; margin:0 0 12px; text-align:left; direction:ltr; unicode-bidi:isolate;">${par.split(/(?<=[.!?])\s+(?=[A-Z"“])/).map(x=>`<span class="en">${x}</span> `).join('')}</p>`).join('')}
         ${state.showArStory && s.textAr ? `<div style="background:#F7EFDB; border:1px dashed var(--gold); border-radius:14px; padding:12px 14px; margin-bottom:12px;"><strong style="color:var(--gold-deep);">✦ الترجمة العربية</strong>${s.textAr.split('\n\n').map(par=>`<p style="font-size:15px; line-height:1.9; margin:8px 0 0;">${par}</p>`).join('')}</div>` : ''}
@@ -1144,7 +1150,6 @@ function renderLevelContent(tab) {
             </div>`).join('')}
           ${isDone ? '<div style="color:var(--success); font-weight:700; text-align:center; margin-top:6px;">✓ أتممت هذه القصة وفهمتها بنجاح</div>' : ''}
         </div>
-        ${recorderHtml(s.text)}
       </div>`;
   } else if (tab === 'dlg') {
     box.innerHTML = `
