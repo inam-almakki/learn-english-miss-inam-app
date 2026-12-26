@@ -286,6 +286,12 @@
   .story-circle:active { transform:scale(.96); }
   .story-circle .cap { display:inline-block; margin-top:0; max-width:150px; line-height:1.35; font-size:13.5px; font-weight:800; letter-spacing:.2px; color:#141D2E; background:linear-gradient(180deg,#FFFDF7,#FBF3DC); border:1px solid #E6D2A0; padding:6px 14px; border-radius:999px; box-shadow:0 8px 18px rgba(20,29,46,.14); }
   body.night .story-circle .cap { background:#16213A; color:#F2D98C; border-color:#3A4E78; }
+
+  html,body{overflow-x:hidden!important;max-width:100vw;}
+  p,li,.card,.bubble,.choice-btn,.btn-sm,.cap{font-size:calc(1em*var(--fscale,1));}
+  .story-circle{background:none!important;border:none!important;box-shadow:none!important;}
+  .bottom-nav button{font-size:12px!important;}
+  .bottom-nav svg,.bottom-nav img{width:26px!important;height:26px!important;}
 </style>
 </head>
 <body>
@@ -1484,7 +1490,7 @@ function playRecording(){if(recUrl)new Audio(recUrl).play();}
 // --- Settings: font size, voice speed, night mode, reminder ---
 function applySettings(){
   const st=state.settings||{font:1,rate:1,dark:false,reminder:'19:00'};
-  document.documentElement.style.fontSize=(16*st.font)+'px'; document.body.style.zoom=st.font;
+  document.documentElement.style.fontSize=(16*st.font)+'px'; document.body.style.setProperty('--fscale',st.font);
   document.body.classList.toggle('night',!!st.dark);
 }
 function openSettings(){
