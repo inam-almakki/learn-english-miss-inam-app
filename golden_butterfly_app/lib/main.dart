@@ -56,18 +56,7 @@ class _AppShellState extends State<AppShell> {
       ..setBackgroundColor(const Color(0xFF141D2E))
       ..addJavaScriptChannel('TTSBridge', onMessageReceived: _onTtsMessage)
       ..addJavaScriptChannel('ShareBridge', onMessageReceived: _onShareMessage)
-      ..setNavigationDelegate(NavigationDelegate(
-        onNavigationRequest: (request) async {
-          final uri = Uri.tryParse(request.url);
-          if (uri == null) return NavigationDecision.prevent;
-          final isAppPage = uri.scheme == 'file' || uri.scheme == 'about' || uri.scheme == 'data';
-          if (isAppPage) return NavigationDecision.navigate;
-          // External links (Telegram, Facebook, YouTube, Instagram, website)
-          // open in their own apps / browser instead of inside the WebView.
-          try { await launchUrl(uri, mode: LaunchMode.externalApplication); } catch (_) {}
-          return NavigationDecision.prevent;
-        },
-      ))
+      ..addJavaScriptChannel('LinkBridge', onMessageReceived: _onLinkMessage)
       ..loadFlutterAsset('assets/app.html');
     // Allow the in-app voice recorder (getUserMedia) to use the microphone.
     final platform = _controller.platform;
@@ -75,6 +64,13 @@ class _AppShellState extends State<AppShell> {
       platform.setOnPlatformPermissionRequest((request) {
         request.grant();
       });
+    }
+  }
+
+  Future<void> _onLinkMessage(JavaScriptMessage message) async {
+    final uri = Uri.tryParse(message.message);
+    if (uri != null) {
+      try { await launchUrl(uri, mode: LaunchMode.externalApplication); } catch (_) {}
     }
   }
 
