@@ -353,6 +353,12 @@
   .garden-wrap,#gardenView{background:linear-gradient(160deg,#FFF3C4,#F2D98C)!important;border-radius:24px;}
 
   .story-circle:active .disc,.story-circle:focus .disc{box-shadow:0 14px 30px rgba(92,69,16,.8),0 0 0 6px rgba(139,90,43,.45)!important;}
+
+  .story-circles{display:flex!important;flex-direction:column;align-items:center;gap:14px!important;}
+  .story-circle{display:flex!important;flex-direction:row;align-items:center;gap:14px;width:300px;justify-content:center;}
+  .story-circle:nth-child(even){flex-direction:row-reverse;}
+  .story-circle:nth-child(odd){transform:translateX(18px);}
+  .story-circle:nth-child(even){transform:translateX(-18px);}
 </style>
 </head>
 <body>
