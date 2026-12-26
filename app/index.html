@@ -313,6 +313,13 @@
   .celebrate-overlay.show{display:flex!important;flex-direction:column;align-items:center;justify-content:center;position:fixed;inset:0;z-index:200;background:rgba(20,29,46,.92);}
   .opt-btn,.choice-btn{direction:ltr!important;text-align:left!important;}
   .week-dots>*{width:auto!important;}
+
+  .opt-btn,.choice-btn,.speed-opt{background:#FFF8E6!important;border:1.5px solid #C9A24B!important;border-radius:999px!important;color:#141D2E!important;padding:10px 20px!important;margin:6px 0!important;width:100%;font-weight:700;box-shadow:0 2px 8px rgba(201,162,75,.22);}
+  .opt-btn.correct,.choice-btn.correct{background:#DFF3E4!important;border-color:#2E7D4F!important;}
+  .opt-btn.wrong,.choice-btn.wrong{background:#FBE3E3!important;border-color:#B03A3A!important;}
+
+  body{font-size:1rem;}
+  p,li,.bubble,.card p{font-size:1em;}
 </style>
 </head>
 <body>
@@ -1524,7 +1531,7 @@ function playRecording(){if(recUrl)new Audio(recUrl).play();}
 // --- Settings: font size, voice speed, night mode, reminder ---
 function applySettings(){
   const st=state.settings||{font:1,rate:1,dark:false,reminder:'19:00'};
-  document.documentElement.style.fontSize=(16*st.font)+'px'; document.body.style.setProperty('--fscale',st.font);
+  document.documentElement.style.fontSize=(16*st.font)+'px'; document.documentElement.style.fontSize=(16*st.font)+'px';
   document.body.classList.toggle('night',!!st.dark);
 }
 function openSettings(){
@@ -1540,13 +1547,7 @@ function openSettings(){
     <label style="display:block;margin:16px 0 6px;font-weight:700;">سرعة الصوت</label>
     <div style="display:flex;gap:6px;">${[[0.8,'بطيئة'],[1,'طبيعية'],[1.2,'سريعة']].map(([v,l])=>`<button class="btn-sm" style="flex:1;background:${st.rate===v?'var(--gold)':'var(--cream)'}" onclick="state.settings.rate=${v};saveState();openSettings();speakEn('Hello, let us learn English together.',0.92);">${l}</button>`).join('')}</div>
     <label style="display:flex;justify-content:space-between;align-items:center;margin:18px 0 6px;font-weight:700;">الوضع الليلي
-      <button class="btn-sm" style="background:${st.dark?'var(--gold)':'var(--cream)'}" onclick="state.settings.dark=!state.settings.dark;saveState();applySettings();openSettings();">${st.dark?'مفعّل 🌙':'مطفأ'}</button></label>
-        <label style="display:block;margin:14px 0 6px;font-weight:700;">مفتاح الذكاء الاصطناعي (Gemini) للدردشة بالإنترنت</label>
-    <input type="password" value="${st.aiKey||''}" placeholder="الصق المفتاح هنا" dir="ltr"
-      style="width:100%;padding:10px;border:1px solid var(--border);border-radius:12px;font-family:inherit;font-size:14px;"
-      onchange="state.settings.aiKey=this.value.trim();saveState();toast('تم حفظ مفتاح الذكاء الاصطناعي ✓')">
-    <p style="font-size:12.5px;color:var(--muted);margin:6px 0 0;">يبقى المفتاح محفوظاً على جهازك فقط. بدونه تعمل الدردشة الذكية داخل التطبيق.</p>
-    <label style="display:block;margin:14px 0 6px;font-weight:700;">وقت التذكير اليومي</label>
+      <button class="btn-sm" style="background:${st.dark?'var(--gold)':'var(--cream)'}" onclick="state.settings.dark=!state.settings.dark;saveState();applySettings();openSettings();">${st.dark?'مفعّل 🌙':'مطفأ'}</button></label>    <label style="display:block;margin:14px 0 6px;font-weight:700;">وقت التذكير اليومي</label>
     <input type="time" value="${st.reminder}" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:12px;font-family:inherit;font-size:16px;"
       onchange="state.settings.reminder=this.value;saveState();toast('سيصلك تذكير يومي الساعة '+this.value);if(window.Notification&&Notification.permission==='default')Notification.requestPermission();">
     <small style="color:var(--muted);display:block;margin-top:8px;">يُحفظ كل شيء تلقائياً على جهازك.</small>
