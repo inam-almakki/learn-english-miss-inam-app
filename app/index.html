@@ -288,10 +288,21 @@
   body.night .story-circle .cap { background:#16213A; color:#F2D98C; border-color:#3A4E78; }
 
   html,body{overflow-x:hidden!important;max-width:100vw;}
-  p,li,.card,.bubble,.choice-btn,.btn-sm,.cap{font-size:calc(1em*var(--fscale,1));}
   .story-circle{background:none!important;border:none!important;box-shadow:none!important;}
   .bottom-nav button{font-size:12px!important;}
   .bottom-nav svg,.bottom-nav img{width:26px!important;height:26px!important;}
+
+  .week-dots{display:flex!important;flex-direction:row!important;gap:6px;flex-wrap:nowrap;justify-content:center;}
+  .bottom-nav{display:flex!important;flex-wrap:nowrap!important;}
+  .bottom-nav>*{flex:1 1 0!important;min-width:0!important;}
+
+  #rareDock{display:grid!important;grid-template-columns:repeat(2,1fr);gap:14px;text-align:center;padding:8px 4px;}
+  #rareDock>div{text-align:center;}
+
+  .bottom-nav{background:#141D2E!important;}
+  .nav-btn{background:transparent!important;border:none!important;color:#C9A24B!important;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px;}
+  .nav-btn.active{color:#F2D98C!important;}
+  .nav-btn svg{width:24px;height:24px;}
 </style>
 </head>
 <body>
@@ -536,15 +547,15 @@
       <!-- BOTTOM NAV -->
       <nav id="bottomNav" class="bottom-nav">
         <button class="nav-btn active" data-tab="home" onclick="go('home')">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12l9-8 9 8"/><path d="M5 10v10h14V10"/></svg><span class="en" style="font-size:13px;font-weight:800;">Path</span><span style="font-size:10px;opacity:.75;">المسار</span></button>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12l9-8 9 8"/><path d="M5 10v10h14V10"/></svg><span class="en" style="font-size:13px;font-weight:800;">Path</span></button>
         <button class="nav-btn" data-tab="garden" onclick="go('garden')">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22v-8"/><path d="M12 14C7 14 4 10 4 5c5 0 8 3 8 9z"/><path d="M12 14c5 0 8-4 8-9-5 0-8 3-8 9z"/></svg><span class="en" style="font-size:13px;font-weight:800;">Garden</span><span style="font-size:10px;opacity:.75;">حديقتي</span></button>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22v-8"/><path d="M12 14C7 14 4 10 4 5c5 0 8 3 8 9z"/><path d="M12 14c5 0 8-4 8-9-5 0-8 3-8 9z"/></svg><span class="en" style="font-size:13px;font-weight:800;">Garden</span></button>
         <button class="nav-btn" data-tab="exams" onclick="go('exams')">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2"/><path d="M9 2h6"/></svg><span class="en" style="font-size:13px;font-weight:800;">Exams</span><span style="font-size:10px;opacity:.75;">الاختبارات</span></button>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2"/><path d="M9 2h6"/></svg><span class="en" style="font-size:13px;font-weight:800;">Exams</span></button>
         <button class="nav-btn" data-tab="games" onclick="go('games')">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87L18.18 22 12 18.27 5.82 22 7 14.14l-5-4.87 7.1-1.01z"/></svg><span class="en" style="font-size:13px;font-weight:800;">Fun</span><span style="font-size:10px;opacity:.75;">المتعة</span></button>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87L18.18 22 12 18.27 5.82 22 7 14.14l-5-4.87 7.1-1.01z"/></svg><span class="en" style="font-size:13px;font-weight:800;">Fun</span></button>
         <button class="nav-btn" data-tab="about" onclick="go('about')">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r="0.7" fill="currentColor"/></svg><span class="en" style="font-size:13px;font-weight:800;">About</span><span style="font-size:10px;opacity:.75;">حول</span></button>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r="0.7" fill="currentColor"/></svg><span class="en" style="font-size:13px;font-weight:800;">About</span></button>
       </nav>
     </div>
   </div>
@@ -1582,9 +1593,9 @@ GAME_PAIRS = shuffleArr(GAME_POOL).slice(0,20); matchEnOrder=shuffleArr(GAME_PAI
 
 function renderGames() {
   const challenges = [
-    ['c1','اقرئي قصة واحدة كاملة من مستواك',25],
-    ['c2','استماع لحوار بالسرعة البطيئة (Shadowing)',20],
-    ['c3','احفظي 3 مفردات جديدة في قائمتكِ',30]
+    ['c1','قراءة قصة واحدة كاملة من مستواك',5],
+    ['c2','استماع لحوار بالسرعة البطيئة (Shadowing)',5],
+    ['c3','حفظ 3 مفردات جديدة في القائمة',5]
   ];
   const sp = SPEED_QS[state.speedIdx % SPEED_QS.length];
   document.getElementById('gamesBody').innerHTML = `
