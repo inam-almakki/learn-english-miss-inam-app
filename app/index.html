@@ -470,6 +470,15 @@
   body.night .story-circle .cap { color:#E8EDF5; }
   body.night .cert-card { background:linear-gradient(155deg,#1B2745,#141D2E) !important; color:#E8EDF5; }
 
+
+  .story-circles { position:relative; padding:18px 0 8px; }
+  .story-circle { width:150px; margin:0 auto 26px; }
+  .story-circle:nth-child(odd) { transform:translateX(-62px); }
+  .story-circle:nth-child(even) { transform:translateX(62px); }
+  .story-circle .disc { width:104px; height:104px; border:3px solid #C9A24B; box-shadow:0 14px 28px rgba(20,29,46,.28), inset 0 0 0 4px rgba(255,255,255,.55); }
+  .story-circle.active .disc { border-color:#141D2E; box-shadow:0 0 0 5px rgba(201,162,75,.45), 0 16px 32px rgba(20,29,46,.35); }
+  .story-circle .cap { font-size:13px; font-weight:700; color:#141D2E; background:#FFFDF7; border:1px solid #E6D2A0; padding:5px 12px; border-radius:999px; box-shadow:0 6px 14px rgba(20,29,46,.12); }
+  body.night .story-circle .cap { background:#16213A; color:#F2D98C; border-color:#3A4E78; }
 </style>
 </head>
 <body>
@@ -628,7 +637,7 @@
           <button class="subtab" data-sub="grm" onclick="switchSubtab('grm', this)"><span class="en" style="display:block;font-size:15px;font-weight:800;">Grammar</span><span style="display:block;font-size:11px;opacity:.75;">القواعد من السياق</span></button>
           <button class="subtab" data-sub="aiw" onclick="switchSubtab('aiw', this)"><span class="en" style="display:block;font-size:15px;font-weight:800;">AI & Writing</span><span style="display:block;font-size:11px;opacity:.75;">ذكاء اصطناعي وكتابة</span></button>
         </div>
-        <div class="swipe-hint">↔ اسحب يميناً ويساراً للتنقل بين التبويبات</div>
+        <div class="swipe-hint">مرّر للأعلى والأسفل لتصفح المحتوى</div>
         <div class="body-pad" id="lvlContent"></div>
       </div>
 
@@ -800,7 +809,7 @@ let state = {
   plIdx: 0, plScore: 0, plAnswered: false, plLastCorrect: false,
   selectedEn: null, matchedPairs: [],
   examIdx: 0, examQIdx: 0, examScore: 0, examSecLeft: 0,
-  speedIdx: 0, speedScore: 0, speedActive: false, speedDone: [], storyQDone: {}, settings: {font:1, rate:1, dark:false, reminder:'19:00'}
+  speedIdx: 0, speedScore: 0, speedActive: false, speedDone: [], storyQDone: {}, xpOnce: {}, settings: {font:1, rate:1, dark:false, reminder:'19:00'}
 };
 
 function loadState() {
@@ -990,9 +999,9 @@ function toggleSaveVocab(en, ar) {
     toast('أُزيلت من قائمتكِ');
   } else {
     state.savedVocab.unshift({ en, ar, step:0, due:Date.now()+86400000 });
-    state.xp += 5;
+    if(!state.xpOnce['vocab_'+en]){state.xpOnce['vocab_'+en]=1;state.xp+=5;}
     playChime('ok');
-    toast('أُضيفت إلى مفرداتك للمراجعة ★ (+5)');
+    toast('أُضيفت إلى مفرداتك للمراجعة ★');
   }
   saveState(); syncStats();
 }
@@ -1081,7 +1090,7 @@ function renderPlacement() {
     const idx = s <= 2 ? 0 : s <= 4 ? 1 : s <= 6 ? 2 : s <= 8 ? 3 : s <= 10 ? 4 : 5;
     if (idx > state.unlockedIdx) state.unlockedIdx = idx;
     state.progress[idx] = Math.max(state.progress[idx] || 0, 0.3);
-    state.xp += 50; saveState(); playChime('win');
+    if(!state.xpOnce.placement){state.xpOnce.placement=1;state.xp+=50;} saveState(); playChime('win');
     const lvl = LEVELS[idx];
     document.getElementById('plCounter').textContent = 'اكتمل الاختبار بنجاح!';
     box.innerHTML = `
@@ -1127,7 +1136,7 @@ function answerPl(pick) {
   document.getElementById('plOpt' + item.a).classList.add('correct');
   if (ok) {
     state.plScore++;
-    state.xp += 10;
+    if(!state.xpOnce['pl'+state.plIdx]){state.xpOnce['pl'+state.plIdx]=1;state.xp+=10;}
     playChime('ok');
     bfly.classList.remove('joy-jump'); void bfly.offsetWidth; bfly.classList.add('joy-jump');
     praise.textContent = PRAISE[Math.floor(Math.random() * PRAISE.length)] + ' (+10)';
@@ -1174,6 +1183,9 @@ function updateLvlBar() {
 }
 function gainProgress(delta, xp) {
   const i = state.currentLevel;
+  const gk='gain_'+i+'_'+delta+'_'+xp;
+  if(state.xpOnce[gk]){toast('أُخذت نقاط هذا النشاط من قبل ✓');return;}
+  state.xpOnce[gk]=1;
   state.progress[i] = Math.min(1, (state.progress[i]||0) + delta);
   state.xp += xp; saveState(); syncStats(); updateLvlBar();
   playChime('ok');
@@ -1197,7 +1209,7 @@ function renderLevelContent(tab) {
           const icon = Object.keys(icons).find(k => st.titleEn.includes(k)) ? icons[Object.keys(icons).find(k => st.titleEn.includes(k))] : '✦';
           return `<button class="story-circle ${si===sIdx?'active':''}" onclick="state.currentStoryIdx=${si}; state.showArStory=false; renderLevelContent('sty');">
             <span class="disc" style="background:linear-gradient(145deg, ${lvl.color}33, ${lvl.color}88); overflow:hidden;">${st.img?`<img src="${st.img}" alt="${st.titleAr}" style="width:100%;height:100%;object-fit:cover;">`:icon}</span>
-            <span class="cap">${state.storiesDone.includes(dk)?'<span class="done">✓ </span>':''}${st.titleAr}</span>
+            <span class="cap">${state.storiesDone.includes(dk)?'<span class="done">✓ </span>':''}<span class="en">${st.titleEn}</span></span>
           </button>`;
         }).join('')}
       </div>
@@ -1334,14 +1346,14 @@ function sendAiChat() {
   log.innerHTML += `<div class="bubble me">${txt}</div>`;
   log.innerHTML += `<div class="bubble ai">Wonderful expression! Natural fluency estimate: <strong>94%</strong>. Try connecting another idea with <em>although</em> or <em>moreover</em>.</div>`;
   inp.value = ''; log.scrollTop = log.scrollHeight;
-  state.xp += 15; saveState(); syncStats(); playChime('ok');
+  saveState(); syncStats(); playChime('ok');
 }
 function simulateMic() {
   const log = document.getElementById('chatLog');
   log.innerHTML += `<div class="bubble me">● (Voice analyzed)</div>`;
   log.innerHTML += `<div class="bubble ai">Pronunciation score: <strong>92%</strong> — warm rhythm and crisp consonants!</div>`;
   log.scrollTop = log.scrollHeight;
-  state.xp += 20; saveState(); syncStats(); playChime('ok'); toast('تقييم النطق: 92% رائع!');
+  saveState(); syncStats(); playChime('ok'); toast('تقييم النطق: 92% رائع!');
 }
 
 
@@ -1392,7 +1404,7 @@ function passCurrentLevel() {
   state.progress[i] = 1;
   if (!state.passed.includes(i)) state.passed.push(i); state.certDate=Date.now();
   if (i + 1 < LEVELS.length && i + 1 > state.unlockedIdx) state.unlockedIdx = i + 1;
-  state.xp += 100; saveState(); syncStats(); playChime('win');
+  if(!state.xpOnce['pass_'+i]){state.xpOnce['pass_'+i]=1;state.xp+=100;} saveState(); syncStats(); playChime('win');
 
   const cel = document.getElementById('celebrateOverlay');
   document.getElementById('celButterfly').innerHTML = bflyHtml(ASSETS[lvl.id], 225, 148, 'floating joy-jump', '0.55s');
@@ -1469,7 +1481,7 @@ function renderExamQuestion() {
   const box = document.getElementById('examsBody');
   if (state.examQIdx >= ex.qs.length) {
     clearInterval(examTimerHandle);
-    state.xp += 60; saveState(); syncStats(); playChime('win');
+    if(!state.xpOnce['exam_'+ex.id]){state.xpOnce['exam_'+ex.id]=1;state.xp+=60;} saveState(); syncStats(); playChime('win');
     box.innerHTML = `<div class="card" style="text-align:center; padding:22px;">
       <h3 style="margin:0; color:${ex.color};">أكملتِ تدريب ${ex.name}!</h3>
       <p style="font-size:18px; margin:8px 0;">النتيجة: <strong>${state.examScore} / ${ex.qs.length}</strong></p>
@@ -1717,12 +1729,13 @@ function renderGames() {
     </div>`;
 }
 function doneChallenge(id, xp) {
+  if(state.doneChallenges.includes(id)) return;
   state.doneChallenges.push(id); state.xp += xp; saveState(); syncStats(); playChime('ok'); renderGames(); toast(`أحسنت! +${xp} نقطة`);
 }
 function pickMatch(en) {
   if (!state.selectedEn) return toast('اختر العبارة الإنجليزية أولاً');
   if (state.selectedEn === en) {
-    state.matchedPairs.push(en); state.selectedEn = null; state.xp += 20; saveState(); syncStats(); playChime('ok'); toast('مطابقة رائع! +20');
+    state.matchedPairs.push(en); state.selectedEn = null; if(!state.xpOnce['match_'+en]){state.xpOnce['match_'+en]=1;state.xp+=20;} saveState(); syncStats(); playChime('ok'); toast('مطابقة رائع! +20');
   } else { playChime('err'); toast('غير مطابقة: «'+state.selectedEn+'» معناها «'+(GAME_POOL.find(([e])=>e===state.selectedEn)||[])[1]+'»'); }
   renderGames();
 }
