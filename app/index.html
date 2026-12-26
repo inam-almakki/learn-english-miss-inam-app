@@ -1715,10 +1715,10 @@ function renderGames() {
         : `<p style="text-align:center; font-weight:800; color:var(--gold-deep); margin:10px 0 0;">🦋 أكملت العبارات العشرين كلها!</p>`) : ''}
     </div>
     <div class="card">
-      <h3 style="margin:0 0 6px;">تحدي السرعة في المفردات  · 20 مفردة (${(state.speedIdx%20)+1}/20)</h3>
+      <h3 style="margin:0 0 6px;"><span class="en">Speed Vocabulary Challenge</span> · 20 words (${(state.speedIdx%20)+1}/20)<span style="display:block;font-size:13px;font-weight:400;color:var(--muted);">تحدي السرعة في المفردات</span></h3>
       <p class="en" style="font-size:21px; font-weight:700; color:var(--navy); margin:0 0 8px;">${sp[0]}</p>
       <div style="display:grid; gap:6px;">
-        ${sp[1].map((opt, oi) => `<button class="btn-sm" style="background:var(--cream); text-align:right; padding:8px 12px;" onclick="answerSpeed(${oi===sp[2]})">${opt}</button>`).join('')}
+        ${shuffledOpts(sp[1], sp[2], 'speed_'+state.speedIdx).map(o => `<button class="btn-sm" style="background:var(--cream); text-align:right; padding:8px 12px;" onclick="answerSpeed(${o.correct})">${o.text}</button>`).join('')}
       </div>
     </div>
     <div class="card">
