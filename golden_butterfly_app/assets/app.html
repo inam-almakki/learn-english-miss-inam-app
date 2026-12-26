@@ -374,7 +374,7 @@
 
   .lvl-code{font-weight:900!important;font-size:16px!important;background:#141D2E!important;color:#F2D98C!important;padding:4px 12px;border-radius:999px;}
 
-  .story-circles{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 600' preserveAspectRatio='none'><path d='M220 20 C220 110 80 110 80 200 C80 290 220 290 220 380 C220 470 80 470 80 560' fill='none' stroke='%23C9A24B' stroke-width='14' stroke-linecap='round'/><path d='M220 20 C220 110 80 110 80 200 C80 290 220 290 220 380 C220 470 80 470 80 560' fill='none' stroke='white' stroke-width='2' stroke-dasharray='8 10'/></svg>");background-repeat:no-repeat;background-position:center;background-size:220px 100%;}
+  .story-circles{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 600' preserveAspectRatio='none'><path d='M220 20 C220 110 80 110 80 200 C80 290 220 290 220 380 C220 470 80 470 80 560' fill='none' stroke='%23C9A24B' stroke-width='14' stroke-linecap='round'/><path d='M220 20 C220 110 80 110 80 200 C80 290 220 290 220 380 C220 470 80 470 80 560' fill='none' stroke='white' stroke-width='2' stroke-dasharray='8 10'/></svg>");background-repeat:no-repeat;background-position:center;background-size:200px 100%;}
 
   #flyingStage{min-height:340px!important;display:grid!important;grid-template-columns:repeat(3,1fr);gap:10px;padding:16px;align-items:center;}
   .roamer{position:static!important;}
@@ -395,8 +395,12 @@
 
   .roamer img{animation:flutter 2.2s ease-in-out infinite;}
 
-  .story-circle:nth-child(odd) .cap{transform:translateX(-36px);}
-  .story-circle:nth-child(even) .cap{transform:translateX(20px);}
+  .story-circle:nth-child(odd) .cap{transform:translateX(-52px);}
+  .story-circle:nth-child(even) .cap{transform:translateX(36px);}
+
+  body.night{background:#141D2E!important;color:#F5EFE0!important;}
+  body.night .card,body.night .story-circles{background-color:#1E2A3F!important;color:#F5EFE0!important;}
+  body.night .story-circle .cap{color:#F2D98C!important;background:rgba(20,29,46,.92);}
 </style>
 </head>
 <body>
