@@ -1195,6 +1195,17 @@ function aiReply(txt){
 }
 let aiHistory=[];
 async function aiOnline(txt){
+  if(!(state.settings && state.settings.aiKey)){
+    aiHistory.push({role:'user',parts:[{text:txt}]});
+    const convo=aiHistory.slice(-8).map(m=>(m.role==='user'?'Student: ':'Tutor: ')+m.parts[0].text).join('\n');
+    const prompt='You are a friendly English conversation tutor in the app Inam Golden Butterfly by teacher Inam Almakki. Chat in English, reply in 2-4 short sentences, gently correct grammar mistakes, always end with a question to continue the conversation.\n'+convo+'\nTutor:';
+    const res=await fetch('https://text.pollinations.ai/'+encodeURIComponent(prompt)+'?model=openai');
+    if(!res.ok) throw new Error('ai');
+    const reply=(await res.text()).trim();
+    if(!reply) throw new Error('ai');
+    aiHistory.push({role:'model',parts:[{text:reply}]});
+    return reply.replace(/</g,'&lt;').replace(/\n/g,'<br>');
+  }
   aiHistory.push({role:'user',parts:[{text:txt}]});
   const res=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key='+encodeURIComponent(state.settings.aiKey),{
     method:'POST',headers:{'Content-Type':'application/json'},
@@ -1216,10 +1227,8 @@ function sendAiChat() {
     typing.innerHTML=reply+` <button class="btn-sm" style="padding:2px 8px;" onclick="speakEn(this.parentElement.textContent,0.94)">▶</button>`;
     log.scrollTop=log.scrollHeight; playChime('ok');
   };
-  if(state.settings && state.settings.aiKey){
-    aiOnline(txt).then(finish).catch(()=>finish(aiReply(txt)));
-    saveState(); syncStats(); return;
-  }
+  aiOnline(txt).then(finish).catch(()=>finish(aiReply(txt)));
+  saveState(); syncStats(); return;
   setTimeout(()=>{
     const reply=aiReply(txt); aiTurn++;
     typing.innerHTML=reply+` <button class="btn-sm" style="padding:2px 8px;" onclick="speakEn(this.parentElement.textContent,0.94)">▶</button>`;
