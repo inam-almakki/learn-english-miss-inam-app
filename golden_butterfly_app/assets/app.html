@@ -946,11 +946,9 @@ function renderHome() {
     const cocoonOp = Math.max(0, 1 - p * 0.9);
     const bflyOp = unlocked && p > 0.05 ? p : 0;
     return `
-      <div class="level-card ${unlocked?'':'locked'}" onclick="${unlocked?`openLevel(${i}, 'sty')`:`toast('أكملي اختبار المستوى السابق لفتح شرنقة ${lvl.name}')`}">
+      <div class="level-card ${unlocked?'':'locked'}" onclick="${unlocked?`openLevel(${i}, 'sty')`:`toast('أكملي اختبار المستوى السابق لفتح فراشة ${lvl.name}')`}">
         <div class="morph-box">
-          <img class="morph-cocoon" src="${ASSETS.cocoon}" alt="" style="opacity:${cocoonOp}; transform:scale(${1-p*0.2}); ${unlocked?'':'filter:grayscale(0.75);'}">
-          ${bflyOp > 0 ? `<div style="position:relative; z-index:2; opacity:${bflyOp}; transform:scale(${0.48+p*0.52});">${bflyHtml(ASSETS[lvl.id], 86, 58, p>=0.7?'floating':'')}</div>` : ''}
-          ${unlocked ? '' : '<div class="lock-badge">●</div>'}
+          <div style="position:relative; z-index:2; opacity:${unlocked?1:0.35}; ${unlocked?'':'filter:grayscale(0.4);'}">${bflyHtml(ASSETS[lvl.id], 86, 58, unlocked?'floating':'')}</div>
         </div>
         <div style="flex:1; min-width:0;">
           <div class="lvl-tags">
@@ -959,7 +957,7 @@ function renderHome() {
           </div>
           <h3 class="en" style="margin:0; font-size:23px; color:var(--navy); letter-spacing:.2px;">${lvl.en}</h3><div style="font-size:14px; color:var(--muted); margin-top:1px;">${lvl.name}</div>
           <div style="font-size:12.5px; color:${passed?'var(--success)':'var(--muted)'}; font-weight:${passed?700:400}; margin:1px 0 5px;">
-            ${unlocked ? (passed ? 'انضمت إلى حديقتك بنجاح ✓' : `تفتّح الفراشة: ${Math.round(p*100)}%`) : 'شرنقة مقفلة — بانتظاركِ'}
+            ${unlocked ? (passed ? 'انضمت إلى حديقتك بنجاح ✓' : `تفتّح الفراشة: ${Math.round(p*100)}%`) : 'فراشة مقفلة — بانتظارك'}
           </div>
           ${unlocked ? `<div class="progress-track"><div class="progress-fill" style="width:${Math.round(p*100)}%; background:${lvl.color};"></div></div>` : ''}
         </div>
