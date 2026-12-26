@@ -616,7 +616,7 @@ let state = {
   plIdx: 0, plScore: 0, plAnswered: false, plLastCorrect: false,
   selectedEn: null, matchedPairs: [],
   examIdx: 0, examQIdx: 0, examScore: 0, examSecLeft: 0,
-  speedIdx: 0, speedScore: 0, speedActive: false, speedDone: [], storyQDone: {}, xpOnce: {}, settings: {font:1, rate:1, dark:false, reminder:'19:00'}
+  speedIdx: 0, speedScore: 0, speedActive: false, speedDone: [], storyQDone: {}, xpOnce: {}, settings: {font:1, rate:1, dark:false, reminder:'19:00', aiKey:''}
 };
 
 function loadState() {
@@ -1067,7 +1067,7 @@ function renderLevelContent(tab) {
             </div>`).join('')}
           ${isDone ? '<div style="color:var(--success); font-weight:700; text-align:center; margin-top:6px;">✓ أتممت هذه القصة وفهمتها بنجاح</div>' : ''}
         </div>
-        ${recorderHtml(s.text.split(/(?<=[.!?])\s+/)[0])}
+        ${recorderHtml(s.text)}
       </div>`;
   } else if (tab === 'dlg') {
     box.innerHTML = `
@@ -1092,7 +1092,7 @@ function renderLevelContent(tab) {
           <p class="en" style="margin:6px 0 4px; font-size:16px;">${l.en}</p>
           ${state.showArDlg ? `<p style="margin:0; font-size:14px; color:var(--muted);">${l.ar}</p>` : ''}
         </div>`).join('')}
-      ${recorderHtml(lvl.dialogue[0].en)}
+      ${recorderHtml(lvl.dialogue.map(l=>l.en).join(' '))}
       <button class="btn-gold" onclick="gainProgress(0.2, 5)">أتممتُ الحوار والترديد (+5 ★)</button>`;
   } else if (tab === 'idm') {
     box.innerHTML = `<p style="font-size:13.5px; color:var(--muted); margin:0 0 10px;">اضغط على البطاقة لكشف المعنى والمثال، أو النجمة لحفظها للمراجعة.</p>` +
@@ -1123,9 +1123,10 @@ function renderLevelContent(tab) {
     box.innerHTML = `
       <div class="card">
         <h3 style="margin:0 0 6px;"><span class="en" style="display:block;font-size:24px;font-weight:800;line-height:1.25;">AI Conversation</span><span style="display:block;font-size:13px;font-weight:400;color:var(--muted);margin-top:1px;">محادثة ذكية وتقييم النطق</span></h3>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;">${['Travel','Food','My work','Books','Family','Movies','My dreams','Iraq'].map(x=>`<button class="chip" onclick="aiTopic('Let us talk about ${x.toLowerCase()}')">${x}</button>`).join('')}</div>
         <div class="chat-log" id="chatLog"><div class="bubble ai">${lvl.aiOpening}</div></div>
         <div style="display:flex; gap:6px; margin-top:6px;">
-          <input id="chatInp" class="en" placeholder="Write your reply..." style="flex:1; padding:8px 10px; border:1px solid var(--border); border-radius:12px; font-family:'Amiri',serif; font-size:15px;">
+          <input id="chatInp" class="en" placeholder="Write your reply in English..." onkeydown="if(event.key==='Enter')sendAiChat()" style="flex:1; padding:8px 10px; border:1px solid var(--border); border-radius:12px; font-family:'Amiri',serif; font-size:15px;">
           <button class="btn-navy" onclick="sendAiChat()">إرسال</button>
           <button class="btn-sm" onclick="simulateMic()">●</button>
         </div>
@@ -1157,23 +1158,84 @@ function gradeGrammar(btn, ok, tip) {
   document.getElementById('grmTip').innerHTML = `<div style="margin-top:10px; padding:10px 12px; border-radius:14px; background:var(--champagne); font-size:14.5px;">✦ ${tip}</div>`;
   if (ok) gainProgress(0.2, 5); else playChime('err');
 }
+const AI_TOPICS=[
+ {k:/travel|trip|holiday|vacation|fly|flight|hotel|beach|mountain/i,r:["That sounds lovely! Where would you like to travel next, and what attracts you to that place?","Travelling teaches us so much. What was the most memorable trip you have ever taken?","Interesting! When you travel, do you prefer planning everything or being spontaneous?","A beach or the mountains — which one recharges your energy more, and why?"]},
+ {k:/food|eat|cook|restaurant|hungry|breakfast|lunch|dinner|coffee|tea/i,r:["Yummy! What is your signature dish, the one everyone asks you to cook?","Food brings people together. Which restaurant would you recommend to a visitor?","That sounds delicious! Can you describe its taste and texture?","Do you prefer cooking at home or eating out? What makes the difference for you?"]},
+ {k:/work|job|teach|teacher|school|student|study|university/i,r:["Teaching is a noble profession. What moment with a student made you proudest?","That is great! What is the most challenging part of your work, and how do you handle it?","Wonderful. If you could change one thing about education, what would it be?","How do you keep your students motivated when they feel English is difficult?"]},
+ {k:/book|read|story|novel|author|poem/i,r:["I love books too! Which story changed the way you see the world?","Reading is magical. What are you reading these days, and what is it about?","Great choice! If you could meet any author, who would you choose and what would you ask?"]},
+ {k:/family|mother|father|sister|brother|children|kids|husband|wife/i,r:["Family is everything. What is your favourite family tradition?","That is sweet! Who in your family are you closest to, and why?","Lovely! How do you spend quality time together on weekends?"]},
+ {k:/movie|film|music|song|singer|series/i,r:["Nice! What kind of films move you the most — drama, comedy, or adventure?","That is a great choice. Which scene or song stayed in your heart?","Music heals. Do you listen to English songs to improve your listening?"]},
+ {k:/sport|football|run|gym|exercise|swim|walk/i,r:["Healthy body, healthy mind! How often do you exercise?","That is impressive. What sport would you love to try one day?"]},
+ {k:/weather|rain|sunny|cold|hot|winter|summer/i,r:["Weather affects our mood, doesn't it? Which season do you love most, and why?","Interesting! How does the weather change your daily plans?"]},
+ {k:/dream|future|goal|plan|hope|wish/i,r:["Dreams give life direction. What is your biggest goal this year?","Beautiful ambition! What is the first small step you will take this week?","I believe in you. What would success look like for you in five years?"]},
+ {k:/sad|tired|stress|difficult|problem|worried|angry/i,r:["I am sorry you feel that way. Would you like to talk about what happened?","That sounds tough. Remember, small steps every day still move you forward. What is one thing that usually comforts you?"]},
+ {k:/happy|great|wonderful|amazing|excited|love it/i,r:["Your happiness is contagious! What made today special?","Wonderful! Tell me the best part of it."]},
+ {k:/hello|hi|hey|good morning|good evening/i,r:["Hello! It is lovely to chat with you. How was your day, in one interesting sentence?","Hi there! Shall we talk about travel, food, books, your work, or your dreams today?"]},
+ {k:/thank/i,r:["You are very welcome! Your English is growing with every sentence. Shall we continue with a new topic?"]},
+ {k:/yes|yeah|sure|okay|ok/i,r:["Great! Tell me more — what is the story behind it?","Wonderful. And what happened next?","I see! Why do you think so?"]},
+ {k:/no|never|not really/i,r:["I understand. What do you prefer instead?","Fair enough! What would you rather do?"]},
+ {k:/iraq|baghdad|basra|mosul|erbil/i,r:["Iraq has such a rich history! What place there would you show a foreign visitor first?","Beautiful country. What Iraqi dish should everyone taste at least once?"]},
+ {k:/english|learn|language|grammar|vocabulary|pronunciation/i,r:["Learning English opens doors. Which skill do you want to improve most: speaking, listening, reading, or writing?","Consistency beats intensity. How many minutes do you practise each day?","Great mindset! Shall I teach you a beautiful new phrase today?"]}
+];
+const AI_FOLLOW=["That is interesting! Can you tell me more about it?","I see. How did that make you feel?","Really? What happened after that?","Nice! Why is that important to you?","Good point. Can you give me a real example?","And what are your plans for tomorrow?","What do you enjoy doing in your free time?","If you could change one thing about that, what would it be?"];
+const AI_FIXES=[[/\bi am go\b/i,'I am going'],[/\bi go yesterday\b/i,'I went yesterday'],[/\bhe go\b/i,'he goes'],[/\bshe go\b/i,'she goes'],[/\bi have went\b/i,'I have gone'],[/\bmore better\b/i,'better'],[/\bi am agree\b/i,'I agree'],[/\bdiscuss about\b/i,'discuss'],[/\bi am boring\b/i,'I am bored (boring describes things)'],[/\bpeoples\b/i,'people'],[/\bi did not went\b/i,'I did not go'],[/\bshe do not\b/i,'she does not'],[/\bvery much happy\b/i,'very happy'],[/\bmarried with\b/i,'married to'],[/\bdepend of\b/i,'depend on'],[/\bi am from iraq country\b/i,'I am from Iraq']];
+const AI_PHRASES=["by the way","as a matter of fact","in my opinion","on the other hand","for example","in the end","to be honest","as soon as possible"];
+let aiTurn=0;
+function aiReply(txt){
+  let fix='';
+  for(const [re,good] of AI_FIXES){ if(re.test(txt)){ fix=`<div style="font-size:13px;color:var(--gold-deep);margin-top:4px;">✦ Small correction: say “${good}”.</div>`; break; } }
+  const words=txt.trim().split(/\s+/).length;
+  let praise='';
+  if(words>=12) praise=' Beautiful, detailed sentence! ';
+  else if(words<=3 && aiTurn>0) praise=' Try a full sentence to grow faster. ';
+  for(const topic of AI_TOPICS){ if(topic.k.test(txt)) return topic.r[aiTurn%topic.r.length]+praise+fix; }
+  if(/\?$/.test(txt.trim())) return "Good question! In my opinion, daily practice is the real secret. What do you think?"+fix;
+  if(aiTurn%4===3) return AI_FOLLOW[aiTurn%AI_FOLLOW.length]+` Try using “${AI_PHRASES[aiTurn%AI_PHRASES.length]}” in your next sentence.`+fix;
+  return AI_FOLLOW[aiTurn%AI_FOLLOW.length]+praise+fix;
+}
+let aiHistory=[];
+async function aiOnline(txt){
+  aiHistory.push({role:'user',parts:[{text:txt}]});
+  const res=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key='+encodeURIComponent(state.settings.aiKey),{
+    method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({systemInstruction:{parts:[{text:'You are a friendly English conversation tutor in the app Inam Golden Butterfly by teacher Inam Almakki. Chat in English, keep replies short (2-4 sentences), always end with a question to continue the conversation, gently correct grammar mistakes, adapt to the learner level, be warm and encouraging.'}]},contents:aiHistory.slice(-12)})
+  });
+  if(!res.ok) throw new Error('ai');
+  const data=await res.json();
+  const reply=data.candidates[0].content.parts.map(x=>x.text).join('');
+  aiHistory.push({role:'model',parts:[{text:reply}]});
+  return reply.replace(/</g,'&lt;').replace(/\n/g,'<br>');
+}
 function sendAiChat() {
-  const inp = document.getElementById('chatInp'); const txt = inp.value.trim();
-  if (!txt) return;
-  const log = document.getElementById('chatLog');
-  log.innerHTML += `<div class="bubble me">${txt}</div>`;
-  log.innerHTML += `<div class="bubble ai">Wonderful expression! Natural fluency estimate: <strong>94%</strong>. Try connecting another idea with <em>although</em> or <em>moreover</em>.</div>`;
-  inp.value = ''; log.scrollTop = log.scrollHeight;
-  saveState(); syncStats(); playChime('ok');
+  const inp=document.getElementById('chatInp'); const txt=inp.value.trim(); if(!txt) return;
+  const log=document.getElementById('chatLog');
+  log.innerHTML+=`<div class="bubble me">${txt.replace(/</g,'&lt;')}</div>`;
+  inp.value=''; log.scrollTop=log.scrollHeight;
+  const typing=document.createElement('div'); typing.className='bubble ai'; typing.textContent='🦋 typing…'; log.appendChild(typing); log.scrollTop=log.scrollHeight;
+  const finish=(reply)=>{ aiTurn++;
+    typing.innerHTML=reply+` <button class="btn-sm" style="padding:2px 8px;" onclick="speakEn(this.parentElement.textContent,0.94)">▶</button>`;
+    log.scrollTop=log.scrollHeight; playChime('ok');
+  };
+  if(state.settings && state.settings.aiKey){
+    aiOnline(txt).then(finish).catch(()=>finish(aiReply(txt)));
+    saveState(); syncStats(); return;
+  }
+  setTimeout(()=>{
+    const reply=aiReply(txt); aiTurn++;
+    typing.innerHTML=reply+` <button class="btn-sm" style="padding:2px 8px;" onclick="speakEn(this.parentElement.textContent,0.94)">▶</button>`;
+    log.scrollTop=log.scrollHeight; playChime('ok');
+  },800);
+  saveState(); syncStats();
 }
+function aiTopic(topic){ const inp=document.getElementById('chatInp'); inp.value=topic; sendAiChat(); }
 function simulateMic() {
-  const log = document.getElementById('chatLog');
-  log.innerHTML += `<div class="bubble me">● (Voice analyzed)</div>`;
-  log.innerHTML += `<div class="bubble ai">Pronunciation score: <strong>92%</strong> — warm rhythm and crisp consonants!</div>`;
-  log.scrollTop = log.scrollHeight;
-  saveState(); syncStats(); playChime('ok'); toast('تقييم النطق: 92% رائع!');
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){ toast('التعرف الصوتي غير متاح هنا — اكتب ردك'); return; }
+  const rec=new SR(); rec.lang='en-US';
+  rec.onresult=e=>{ document.getElementById('chatInp').value=e.results[0][0].transcript; sendAiChat(); };
+  rec.onerror=()=>toast('لم أسمعك جيداً، حاول مرة أخرى');
+  toast('تحدث بالإنجليزية الآن ●'); rec.start();
 }
-
 
 // --- Smart spaced review: 1 day, 3 days, 1 week ---
 function reviewWord(vi,known){
@@ -1382,7 +1444,7 @@ let mediaRec=null,recChunks=[],recUrl=null;
 function recorderHtml(sentence){
   const safe=(sentence||'').replace(/'/g,"\\'");
   return `<div class="card" style="margin-top:12px; background:linear-gradient(135deg,#FFFDF6,#FAF2DD);">
-    <h4 style="margin:0 0 6px; color:var(--gold-deep);">Record & Compare<span style="display:block;font-size:13px;font-weight:400;color:var(--muted);">سجّل وقارن نطقك</span></h4>
+    <h4 style="margin:0 0 6px; color:var(--gold-deep);">Record & Compare<span style="display:block;font-size:13px;font-weight:400;color:var(--muted);">سجّل القصة كاملة وقارن نطقك</span></h4>
     <p class="en" style="margin:0 0 10px; font-weight:700;">${sentence||''}</p>
     <div style="display:flex; gap:6px; flex-wrap:wrap;">
       <button class="btn-sm" onclick="speakEn('${safe}',0.92)">▶ النطق الأصلي</button>
@@ -1431,6 +1493,12 @@ function openSettings(){
     <label style="display:flex;justify-content:space-between;align-items:center;margin:18px 0 6px;font-weight:700;">الوضع الليلي
       <button class="btn-sm" style="background:${st.dark?'var(--gold)':'var(--cream)'}" onclick="state.settings.dark=!state.settings.dark;saveState();applySettings();openSettings();">${st.dark?'مفعّل 🌙':'مطفأ'}</button></label>
     <label style="display:block;margin:16px 0 6px;font-weight:700;">وقت التذكير اليومي</label>
+    <label style="display:block;margin:14px 0 6px;font-weight:700;">مفتاح الذكاء الاصطناعي (Gemini) للدردشة بالإنترنت</label>
+    <input type="password" value="${st.aiKey||''}" placeholder="الصق المفتاح هنا" dir="ltr"
+      style="width:100%;padding:10px;border:1px solid var(--border);border-radius:12px;font-family:inherit;font-size:14px;"
+      onchange="state.settings.aiKey=this.value.trim();saveState();toast('تم حفظ مفتاح الذكاء الاصطناعي ✓')">
+    <p style="font-size:12.5px;color:var(--muted);margin:6px 0 0;">يبقى المفتاح محفوظاً على جهازك فقط. بدونه تعمل الدردشة الذكية داخل التطبيق.</p>
+    <label style="display:block;margin:14px 0 6px;font-weight:700;">وقت التذكير اليومي</label>
     <input type="time" value="${st.reminder}" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:12px;font-family:inherit;font-size:16px;"
       onchange="state.settings.reminder=this.value;saveState();toast('سيصلك تذكير يومي الساعة '+this.value);if(window.Notification&&Notification.permission==='default')Notification.requestPermission();">
     <small style="color:var(--muted);display:block;margin-top:8px;">يُحفظ كل شيء تلقائياً على جهازك.</small>
