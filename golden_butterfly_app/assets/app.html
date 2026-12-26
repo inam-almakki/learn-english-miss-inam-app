@@ -340,6 +340,17 @@
   .story-circles::before{content:'';position:absolute;top:0;bottom:0;left:50%;width:120px;transform:translateX(-50%);background-image:radial-gradient(circle,#C9A24B 3px,transparent 3.5px);background-size:120px 44px;background-position:0 0,60px 22px;background-repeat:repeat-y;opacity:.9;pointer-events:none;}
 
   .level-card img{max-height:96px!important;width:96px!important;height:96px!important;object-fit:cover;border:3px solid #C9A24B;border-radius:14px;box-shadow:0 6px 16px rgba(201,162,75,.35);}
+
+  .story-circles{gap:26px!important;}
+  .story-circle:nth-child(5n+1){transform:translateX(46px);}
+  .story-circle:nth-child(5n+2){transform:translateX(-46px);}
+  .story-circle:nth-child(5n+3){transform:translateX(46px);}
+  .story-circle:nth-child(5n+4){transform:translateX(-46px);}
+  .story-circle:nth-child(5n+5){transform:translateX(0);}
+  .level-card{display:flex!important;flex-direction:row-reverse;align-items:center;gap:14px;text-align:right;}
+  .level-card img{width:92px!important;height:92px!important;object-fit:contain;border:3px solid #C9A24B;border-radius:14px;animation:flutter 2.2s ease-in-out infinite;}
+  @keyframes flutter{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.86) rotate(-2deg)}}
+  .garden-wrap,#gardenView{background:linear-gradient(160deg,#FFF3C4,#F2D98C)!important;border-radius:24px;}
 </style>
 </head>
 <body>
@@ -503,7 +514,7 @@
           <button class="subtab active" data-sub="sty" onclick="switchSubtab('sty', this)"><span class="en" style="display:block;font-size:15px;font-weight:800;">World Stories</span><span style="display:block;font-size:11px;opacity:.75;">القصص العالمية</span></button>
           <button class="subtab" data-sub="aiw" onclick="switchSubtab('aiw', this)"><span class="en" style="display:block;font-size:15px;font-weight:800;">AI & Writing</span><span style="display:block;font-size:11px;opacity:.75;">ذكاء اصطناعي وكتابة</span></button>
         </div>
-        <div class="swipe-hint">مرّر للأعلى والأسفل لتصفح المحتوى</div>
+        <div class="swipe-hint"></div>
         <div class="body-pad" id="lvlContent"></div>
       </div>
 
@@ -1013,7 +1024,7 @@ function answerPl(pick) {
   document.getElementById('plOpt' + item.a).classList.add('correct');
   if (ok) {
     state.plScore++;
-    if(!state.xpOnce['pl'+state.plIdx]){state.xpOnce['pl'+state.plIdx]=1;state.xp+=2;}
+    if(!state.xpOnce['pl'+state.plIdx]){state.xpOnce['pl'+state.plIdx]=1;state.xp+=20;}
     playChime('ok');
     bfly.classList.remove('joy-jump'); void bfly.offsetWidth; bfly.classList.add('joy-jump');
     praise.textContent = PRAISE[Math.floor(Math.random() * PRAISE.length)] + ' (+2 ★)';
@@ -1188,7 +1199,7 @@ function renderLevelContent(tab) {
           <input id="chatInp" class="en" placeholder="Write anything you like in English..." onkeydown="if(event.key==='Enter')sendAiChat()" style="flex:1; padding:8px 10px; border:1px solid var(--border); border-radius:12px; font-family:'Amiri',serif; font-size:15px;">
           <div style="display:flex;flex-direction:column;gap:6px;">
             <button class="btn-navy" onclick="sendAiChat()" title="إرسال" style="width:48px;height:48px;border-radius:50%;font-size:20px;">➤</button>
-            <button class="btn-sm" onclick="simulateMic()" title="تحدث" style="width:48px;height:48px;border-radius:50%;font-size:20px;background:#25D366;color:#fff;border:none;">🎤</button>
+            <button class="btn-sm" onclick="simulateMic()" title="تحدث" style="width:48px;height:48px;border-radius:50%;font-size:20px;background:#141D2E;color:#F2D98C;border:none;">🎙</button>
           </div><button class="btn-sm" onclick="aiSuggest()">💡 اقترح موضوعاً</button><button class="btn-sm" onclick="window._aiVoice=window._aiVoice===false?true:false;this.textContent=window._aiVoice===false?'🔇 الصوت: مطفأ':'🔊 الصوت: مفعّل'">🔊 الصوت: مفعّل</button>
         </div>
       </div>
@@ -1356,11 +1367,13 @@ function renderReview() {
 // CELEBRATION
 function passCurrentLevel() {
   const i = state.currentLevel;
+  const doneCount = LEVELS[i].stories.filter((s,si)=>(state.storyQDone[i+'_'+si]||[]).length>=5).length;
+  if(doneCount<5){toast('أكمل قصص المستوى الخمس وأجب عن أسئلتها أولاً — أُنجز '+doneCount+' من 5');return;}
   const lvl = LEVELS[i];
   state.progress[i] = 1;
   if (!state.passed.includes(i)) state.passed.push(i); state.certDate=Date.now();
   if (i + 1 < LEVELS.length && i + 1 > state.unlockedIdx) state.unlockedIdx = i + 1;
-  if(!state.xpOnce['pass_'+i]){state.xpOnce['pass_'+i]=1;state.xp+=2;} saveState(); syncStats(); playChime('win');
+  if(!state.xpOnce['pass_'+i]){state.xpOnce['pass_'+i]=1;state.xp+=20;} saveState(); syncStats(); playChime('win');
 
   const cel = document.getElementById('celebrateOverlay');
   document.getElementById('celButterfly').innerHTML = bflyHtml(ASSETS[lvl.id], 225, 148, 'floating joy-jump', '0.55s');
@@ -1695,7 +1708,7 @@ function doneChallenge(id, xp) {
 function pickMatch(en) {
   if (!state.selectedEn) return toast('اختر العبارة الإنجليزية أولاً');
   if (state.selectedEn === en) {
-    state.matchedPairs.push(en); state.selectedEn = null; if(!state.xpOnce['match_'+en]){state.xpOnce['match_'+en]=1;state.xp+=2;} saveState(); syncStats(); playChime('ok'); toast('مطابقة رائعة! +2 ★');
+    state.matchedPairs.push(en); state.selectedEn = null; if(!state.xpOnce['match_'+en]){state.xpOnce['match_'+en]=1;state.xp+=20;} saveState(); syncStats(); playChime('ok'); toast('مطابقة رائعة! +2 ★');
   } else { playChime('err'); toast('غير مطابقة: «'+state.selectedEn+'» معناها «'+(GAME_POOL.find(([e])=>e===state.selectedEn)||[])[1]+'»'); }
   renderGames();
 }

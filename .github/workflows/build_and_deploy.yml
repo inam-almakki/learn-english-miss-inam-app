@@ -88,11 +88,11 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          TAG="golden-butterfly-v1.46.0"
+          TAG="golden-butterfly-v1.47.0"
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" build/release-apks/*.apk --clobber
           else
-            gh release create "$TAG" build/release-apks/*.apk --title "Inam's Golden Butterfly v1.46.0" --notes "تطبيق تعليم الإنجليزية من B1 إلى C2 — فكرة وإشراف: المعلمة إنعام سعدي المكي."
+            gh release create "$TAG" build/release-apks/*.apk --title "Inam's Golden Butterfly v1.47.0" --notes "تطبيق تعليم الإنجليزية من B1 إلى C2 — فكرة وإشراف: المعلمة إنعام سعدي المكي."
           fi
       - name: Deploy web build into app/ on main (GitHub Pages serves main)
         working-directory: .
