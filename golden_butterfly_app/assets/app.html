@@ -1606,7 +1606,7 @@ function playRecording(){if(recUrl)new Audio(recUrl).play();}
 // --- Settings: font size, voice speed, night mode, reminder ---
 function applySettings(){
   const st=state.settings||{font:1,rate:1,dark:false,reminder:'19:00'};
-  document.documentElement.style.fontSize=(16*st.font)+'px';
+  document.documentElement.style.fontSize=(16*st.font)+'px'; document.body.style.zoom=st.font;
   document.body.classList.toggle('night',!!st.dark);
 }
 function openSettings(){
