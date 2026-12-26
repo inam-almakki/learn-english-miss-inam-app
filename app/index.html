@@ -459,6 +459,17 @@
   body.night .card, body.night .idiom-card { background:#16213A !important; color:#E8EDF5; border-color:#2A3A5C; }
   body.night .btn-sm { color:#E8EDF5; }
   body.night input, body.night select { background:#16213A; color:#E8EDF5; }
+  body.night .app-view, body.night .topbar, body.night .bottom-nav { background:#0B1120 !important; color:#E8EDF5; }
+  body.night h1, body.night h2, body.night h3, body.night p, body.night span, body.night div { color:inherit; }
+  body.night .card h3, body.night .cert-card h3 { color:#F2D98C !important; }
+  body.night .btn-sm, body.night .chip, body.night .match-card, body.night .opt-btn, body.night .speed-opt { background:#22304F !important; color:#E8EDF5 !important; border-color:#3A4E78 !important; }
+  body.night .modal-box, body.night .settings-box { background:#16213A !important; color:#E8EDF5 !important; }
+  body.night .modal-box button, body.night .settings-box button { color:#141D2E; }
+  body.night .nav-btn { color:#C9D4EA; }
+  body.night .nav-btn.active { background:#22304F; color:#F2D98C; }
+  body.night .story-circle .cap { color:#E8EDF5; }
+  body.night .cert-card { background:linear-gradient(155deg,#1B2745,#141D2E) !important; color:#E8EDF5; }
+
 </style>
 </head>
 <body>
@@ -926,7 +937,7 @@ function stopSpeak() {
 }
 // Add a ▶ button to every English sentence (.en) as content renders.
 function enhanceEnglish() {
-  document.querySelectorAll('.en:not([data-tts]):not(h1):not(h2):not(h3)').forEach(el => {
+  document.querySelectorAll('#lvlContent .en:not([data-tts]), .bubble .en:not([data-tts])').forEach(el => {
     el.setAttribute('data-tts', '1');
     el.setAttribute('dir', 'ltr');
     el.style.direction = 'ltr';
@@ -963,8 +974,8 @@ new MutationObserver(() => enhanceEnglish()).observe(document.documentElement, {
 document.addEventListener('DOMContentLoaded', enhanceEnglish);
 
 function syncStats() { applySettings();
-  document.getElementById('xpPill').textContent = `✦ ${state.xp}`;
-  document.getElementById('gamesXpPill').textContent = `✦ ${state.xp}`;
+  document.getElementById('xpPill').textContent = `★ ${state.xp}`;
+  document.getElementById('gamesXpPill').textContent = `★ ${state.xp}`;
   document.getElementById('streakPill').textContent = `✦ ${state.streak}`;
   const lbl = document.getElementById('savedCountLbl');
   if (lbl) lbl.textContent = `${state.savedVocab.length} كلمة/عبارة للمراجعة`;
