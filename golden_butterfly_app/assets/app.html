@@ -1397,8 +1397,8 @@ function closeCelebration() {
 // GARDEN
 function renderGarden() {
   const stage = document.getElementById('flyingStage');
-  const unlocked = LEVELS.filter((_, i) => state.passed.includes(i));
-  if (unlocked.length === 0) {
+  const unlocked = LEVELS;
+  if (false) {
     stage.innerHTML = `<div style="margin:64px 20px 0; padding:20px; border-radius:24px; background:rgba(18,26,42,0.78); border:1px solid rgba(232,199,106,0.35); color:#FFF5DC; text-align:center;">
       ${bflyHtml(ASSETS.b1, 145, 96, 'floating')}
       <p style="margin:10px 0 12px; font-size:15.5px; line-height:1.65;">أكملي اختبار المستوى B1 لتطير أول فراشة ذهبية وتنضم إلى حديقتكِ!</p>
