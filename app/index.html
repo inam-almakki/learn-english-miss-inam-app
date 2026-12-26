@@ -1142,7 +1142,7 @@ function renderLevelContent(tab) {
         <div style="display:flex; gap:6px; margin-top:6px;">
           <input id="chatInp" class="en" placeholder="Write anything you like in English..." onkeydown="if(event.key==='Enter')sendAiChat()" style="flex:1; padding:8px 10px; border:1px solid var(--border); border-radius:12px; font-family:'Amiri',serif; font-size:15px;">
           <button class="btn-navy" onclick="sendAiChat()">إرسال</button>
-          <button class="btn-sm" onclick="simulateMic()">●</button>
+          <button class="btn-sm" onclick="simulateMic()" title="تحدث">🎤 تحدث</button><button class="btn-sm" onclick="aiSuggest()">💡 اقترح موضوعاً</button><button class="btn-sm" onclick="window._aiVoice=window._aiVoice===false?true:false;this.textContent=window._aiVoice===false?'🔇 الصوت: مطفأ':'🔊 الصوت: مفعّل'">🔊 الصوت: مفعّل</button>
         </div>
       </div>
       <div class="card">
@@ -1212,7 +1212,7 @@ async function aiOnline(txt){
   if(!(state.settings && state.settings.aiKey)){
     aiHistory.push({role:'user',parts:[{text:txt}]});
     const convo=aiHistory.slice(-8).map(m=>(m.role==='user'?'Student: ':'Tutor: ')+m.parts[0].text).join('\n');
-    const prompt='You are a friendly English conversation tutor in the app Inam Golden Butterfly by teacher Inam Almakki. Chat in English, reply in 2-4 short sentences, gently correct grammar mistakes, always end with a question to continue the conversation.\n'+convo+'\nTutor:';
+    const prompt='You are a friendly English conversation tutor in the app Inam Golden Butterfly by teacher Inam Almakki. Chat in English only. Reply in 2-4 short sentences. If the student made a grammar or vocabulary mistake, first show Correction: followed by the correct sentence, then continue naturally. Always end with a question or a suggested next topic to keep the conversation going. Adapt to the student level and be warm and encouraging.\n'+convo+'\nTutor:';
     const res=await fetch('https://text.pollinations.ai/'+encodeURIComponent(prompt)+'?model=openai');
     if(!res.ok) throw new Error('ai');
     const reply=(await res.text()).trim();
@@ -1223,7 +1223,7 @@ async function aiOnline(txt){
   aiHistory.push({role:'user',parts:[{text:txt}]});
   const res=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key='+encodeURIComponent(state.settings.aiKey),{
     method:'POST',headers:{'Content-Type':'application/json'},
-    body:JSON.stringify({systemInstruction:{parts:[{text:'You are a friendly English conversation tutor in the app Inam Golden Butterfly by teacher Inam Almakki. Chat in English, keep replies short (2-4 sentences), always end with a question to continue the conversation, gently correct grammar mistakes, adapt to the learner level, be warm and encouraging.'}]},contents:aiHistory.slice(-12)})
+    body:JSON.stringify({systemInstruction:{parts:[{text:'You are a friendly English conversation tutor in the app Inam Golden Butterfly by teacher Inam Almakki. Chat in English only, keep replies short (2-4 sentences). If the student made a mistake, first show Correction: followed by the correct sentence, then continue. Always end with a question or suggested next topic. Adapt to the learner level, be warm and encouraging.'}]},contents:aiHistory.slice(-12)})
   });
   if(!res.ok) throw new Error('ai');
   const data=await res.json();
@@ -1239,7 +1239,7 @@ function sendAiChat() {
   const typing=document.createElement('div'); typing.className='bubble ai'; typing.textContent='🦋 typing…'; log.appendChild(typing); log.scrollTop=log.scrollHeight;
   const finish=(reply)=>{ aiTurn++;
     typing.innerHTML=reply+` <button class="btn-sm" style="padding:2px 8px;" onclick="speakEn(this.parentElement.textContent,0.94)">▶</button>`;
-    log.scrollTop=log.scrollHeight; playChime('ok');
+    log.scrollTop=log.scrollHeight; playChime('ok'); if(window._aiVoice!==false) speakEn(typing.textContent.replace(/▶/g,''),0.94);
   };
   aiOnline(txt).then(finish).catch(()=>finish(aiReply(txt)));
   saveState(); syncStats(); return;
@@ -1249,6 +1249,11 @@ function sendAiChat() {
     log.scrollTop=log.scrollHeight; playChime('ok');
   },800);
   saveState(); syncStats();
+}
+function aiSuggest(){
+  const ideas=['Tell me about your favourite childhood memory.','Describe your perfect day from morning to night.','What is a skill you want to learn this year?','Tell me about a place in Iraq you love.','What movie or book would you recommend to me?','Describe your best friend in English.'];
+  document.getElementById('chatInp').value=ideas[Math.floor(Math.random()*ideas.length)];
+  sendAiChat();
 }
 function aiTopic(topic){ const inp=document.getElementById('chatInp'); inp.value=topic; sendAiChat(); }
 function simulateMic() {
