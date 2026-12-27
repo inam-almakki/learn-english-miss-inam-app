@@ -285,35 +285,5 @@ function renderBooks(list){
 document.getElementById('bookGrid').innerHTML=renderBooks(bookList.filter(b=>!womenCats.some(c=>b[0].includes(c))));
 document.getElementById('womenGrid').innerHTML=renderBooks(bookList.filter(b=>womenCats.some(c=>b[0].includes(c))));
 </script>
-<script>
-(function(){
- const KEY='inam_site_comments_v1'; let rating=5;
- const starsEl=document.getElementById('cStars');
- function drawStars(){starsEl.innerHTML=[1,2,3,4,5].map(i=>'<span data-s="'+i+'" style="color:'+(i<=rating?'#c9a24b':'#d8c690')+'">★</span>').join('');}
- starsEl.addEventListener('click',e=>{const s=e.target.dataset&&e.target.dataset.s;if(s){rating=+s;drawStars();}});
- drawStars();
- function load(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(_){return[]}}
- function esc(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
- function render(){
-  const list=load();
-  document.getElementById('commentsGrid').innerHTML=list.length?list.slice().reverse().map(c=>
-   '<article class="card"><div class="pad"><div class="stars">'+'★'.repeat(c.rating||5)+'</div><p class="quote">'+esc(c.text)+'</p><b>'+esc(c.name)+'</b> <small style="color:var(--mut)">'+esc(c.date||'')+'</small></div></article>').join('')
-   :'<p class="sub" style="margin:0 auto">لا توجد تعليقات بعد — كن أول من يعلّق 🦋</p>';
- }
- document.getElementById('cPublish').addEventListener('click',()=>{
-  const name=document.getElementById('cName').value.trim()||'زائر';
-  const text=document.getElementById('cText').value.trim();
-  const msg=document.getElementById('cMsg');
-  if(text.length<2){msg.textContent='اكتب تعليقاً أولاً.';return;}
-  const list=load();
-  list.push({name:name,text:text,rating:rating,date:new Date().toLocaleDateString('ar')});
-  try{localStorage.setItem(KEY,JSON.stringify(list.slice(-100)))}catch(_){}
-  document.getElementById('cText').value='';
-  msg.textContent='تم نشر تعليقك، شكراً لك 🦋';
-  render();
- });
- render();
-})();
-</script>
 <script>fetch('https://api.github.com/repos/inam-almakki/learn-english-miss-inam-app/releases/latest').then(r=>r.json()).then(d=>{let n=(d.assets||[]).reduce((a,x)=>a+x.download_count,0);document.getElementById('dlCount').textContent=n}).catch(()=>{})</script></body>
 </html>
