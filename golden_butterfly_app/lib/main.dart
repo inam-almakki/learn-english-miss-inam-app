@@ -12,6 +12,7 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:timezone/data/latest_all.dart' as tzdata;
 import 'package:timezone/timezone.dart' as tz;
 import 'package:flutter_timezone/flutter_timezone.dart';
+import 'package:permission_handler/permission_handler.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -63,6 +64,7 @@ class _AppShellState extends State<AppShell> {
       ..addJavaScriptChannel('LinkBridge', onMessageReceived: _onLinkMessage)
       ..addJavaScriptChannel('BackupBridge', onMessageReceived: _onBackupMessage)
       ..addJavaScriptChannel('NotifyBridge', onMessageReceived: _onNotifyMessage)
+      ..addJavaScriptChannel('MicSettingsBridge', onMessageReceived: _onMicSettingsMessage)
       ..loadFlutterAsset('assets/app.html');
     // Allow the in-app voice recorder (getUserMedia) to use the microphone.
     final platform = _controller.platform;
@@ -121,6 +123,10 @@ class _AppShellState extends State<AppShell> {
       await file.writeAsString(message.message);
       await Share.shareXFiles([XFile(file.path)], text: "Inam's Golden Butterfly - Backup");
     } catch (_) {}
+  }
+
+  Future<void> _onMicSettingsMessage(JavaScriptMessage message) async {
+    try { await openAppSettings(); } catch (_) {}
   }
 
   Future<void> _onLinkMessage(JavaScriptMessage message) async {
