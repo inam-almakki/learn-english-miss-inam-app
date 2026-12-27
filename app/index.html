@@ -1634,7 +1634,7 @@ async function toggleRecord(){
       const pb=document.getElementById('playRecBtn');if(pb)pb.style.display='inline-block';
       toast('تم التسجيل ✓ اضغط ▶ لسماع صوتك وقارنه بالأصلي');};
     mediaRec.start();if(btn)btn.textContent='■ إيقاف التسجيل';toast('جارٍ التسجيل... تحدث الآن');
-  }catch(e){toast('لم يتم السماح بالميكروفون، فعّله من إعدادات الهاتف');}
+  }catch(e){if(window.MicSettingsBridge){toast('فعّل إذن الميكروفون من الإعدادات');setTimeout(()=>window.MicSettingsBridge.postMessage('open'),600);}else toast('لم يتم السماح بالميكروفون، فعّله من إعدادات المتصفح');}
 }
 function playRecording(){if(recUrl)new Audio(recUrl).play();}
 
