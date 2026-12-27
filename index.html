@@ -291,5 +291,5 @@ function renderBooks(list){
 document.getElementById('bookGrid').innerHTML=renderBooks(bookList.filter(b=>!womenCats.some(c=>b[0].includes(c))));
 document.getElementById('womenGrid').innerHTML=renderBooks(bookList.filter(b=>womenCats.some(c=>b[0].includes(c))));
 </script>
-<script>fetch('https://api.github.com/repos/inam-almakki/learn-english-miss-inam-app/releases?per_page=100').then(r=>r.json()).then(d=>{let n=(Array.isArray(d)?d:[]).reduce((a,rel)=>a+(rel.assets||[]).filter(x=>x.name==='Inaam-Golden-Butterfly.apk').reduce((b,x)=>b+x.download_count,0),0);document.getElementById('dlCount').textContent=n}).catch(()=>{})</script></body>
+<script>fetch('https://api.github.com/repos/inam-almakki/learn-english-miss-inam-app/releases?per_page=100&t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(d=>{let n=(Array.isArray(d)?d:[]).reduce((a,rel)=>a+(rel.assets||[]).filter(x=>x.name==='Inaam-Golden-Butterfly.apk').reduce((b,x)=>b+x.download_count,0),0);document.getElementById('dlCount').textContent=n}).catch(()=>{})</script></body>
 </html>
