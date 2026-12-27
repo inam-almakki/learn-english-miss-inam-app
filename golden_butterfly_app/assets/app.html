@@ -1661,6 +1661,8 @@ function openSettings(){
       <button class="btn-sm" style="background:${st.dark?'var(--gold)':'var(--cream)'}" onclick="state.settings.dark=!state.settings.dark;saveState();applySettings();openSettings();">${st.dark?'مفعّل 🌙':'مطفأ'}</button></label>    <label style="display:block;margin:14px 0 6px;font-weight:700;">وقت التذكير اليومي</label>
     <input type="time" value="${st.reminder}" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:12px;font-family:inherit;font-size:16px;"
       onchange="state.settings.reminder=this.value;saveState();scheduleReminder(true);toast('سيصلك تذكير يومي الساعة '+this.value);">
+    <label style="display:block;margin:18px 0 6px;font-weight:700;">الحساب والمزامنة</label>
+    <div id="syncBox">${syncBoxHTML()}</div>
     <label style="display:block;margin:18px 0 6px;font-weight:700;">التطبيق والنسخ الاحتياطي</label>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
       <button class="btn-sm" onclick="installPWA()">📲 تثبيت التطبيق</button>
@@ -1908,6 +1910,58 @@ function importBackup(input){
   r.readAsText(f);
 }
 if(state.settings&&state.settings.notifications)scheduleReminder(false);
+</script>
+
+<script>
+// Account sync via Supabase (v1.57)
+const SB_URL='https://tpdldvtgaszsoivdgxtt.supabase.co';
+const SB_KEY='sb_publishable_Z3W6uV6WbZkWbs8zN3eH2g_c6v5m2kD';
+function sbSession(){try{return JSON.parse(localStorage.getItem('gb_sync_session')||'null')}catch(_){return null}}
+function syncBoxHTML(){
+  const ses=sbSession();
+  if(ses&&ses.user)return `<small style="display:block;margin-bottom:6px;">مسجّل: ${ses.user.email||''} — تتم المزامنة تلقائياً ☁️</small>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;"><button class="btn-sm" onclick="syncNow(true)">☁️ مزامنة الآن</button><button class="btn-sm" onclick="syncSignOut()">تسجيل الخروج</button></div>`;
+  return `<input id="syncEmail" type="email" placeholder="البريد الإلكتروني" style="width:100%;padding:10px;margin-bottom:6px;border:1px solid var(--border);border-radius:12px;font-family:inherit;">
+  <input id="syncPass" type="password" placeholder="كلمة المرور" style="width:100%;padding:10px;margin-bottom:6px;border:1px solid var(--border);border-radius:12px;font-family:inherit;">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;"><button class="btn-sm" onclick="syncAuth(false)">تسجيل الدخول</button><button class="btn-sm" onclick="syncAuth(true)">إنشاء حساب</button></div>`;
+}
+async function sbFetch(path,opts){
+  opts=opts||{};const ses=sbSession();
+  opts.headers=Object.assign({'apikey':SB_KEY,'Content-Type':'application/json'},ses&&ses.access_token?{'Authorization':'Bearer '+ses.access_token}:{},opts.headers||{});
+  const r=await fetch(SB_URL+path,opts);const t=await r.text();let d=null;try{d=JSON.parse(t)}catch(_){}
+  if(!r.ok)throw new Error((d&&(d.msg||d.message||d.error_description))||'خطأ بالمزامنة');
+  return d;
+}
+async function syncAuth(signup){
+  const email=document.getElementById('syncEmail').value.trim(),password=document.getElementById('syncPass').value;
+  if(!email||password.length<6){toast('أدخل بريداً وكلمة مرور 6 أحرف على الأقل');return;}
+  try{
+    const d=await sbFetch(signup?'/auth/v1/signup':'/auth/v1/token?grant_type=password',{method:'POST',body:JSON.stringify({email,password})});
+    if(!d.access_token){toast('تم إنشاء الحساب، أكّد بريدك ثم سجّل الدخول ✉️');return;}
+    localStorage.setItem('gb_sync_session',JSON.stringify(d));
+    toast('تم تسجيل الدخول ☁️');await syncNow(true);openSettings();
+  }catch(e){toast(e.message);}
+}
+function syncSignOut(){localStorage.removeItem('gb_sync_session');openSettings();toast('تم تسجيل الخروج');}
+let syncTimer=null;
+async function syncPush(){
+  const ses=sbSession();if(!ses||!ses.user)return;
+  await sbFetch('/rest/v1/progress',{method:'POST',headers:{'Prefer':'resolution=merge-duplicates'},body:JSON.stringify({user_id:ses.user.id,data:state,updated_at:new Date().toISOString()})});
+}
+async function syncNow(manual){
+  const ses=sbSession();if(!ses||!ses.user)return;
+  try{
+    const rows=await sbFetch('/rest/v1/progress?select=data,updated_at&user_id=eq.'+ses.user.id);
+    const remote=rows&&rows[0]&&rows[0].data;
+    if(remote&&((remote.xp||0)>(state.xp||0)||!(state.xp>0))){
+      state={...state,...remote};saveState();syncStats&&syncStats();
+      if(manual)toast('تمت مزامنة تقدمك ☁️');
+    }else{await syncPush();if(manual)toast('تمت مزامنة تقدمك ☁️');}
+  }catch(e){if(manual)toast(e.message);}
+}
+const _saveState=saveState;
+saveState=function(){_saveState();clearTimeout(syncTimer);syncTimer=setTimeout(()=>syncPush().catch(()=>{}),3000);};
+if(sbSession())syncNow(false);
 </script>
 </body>
 </html>
