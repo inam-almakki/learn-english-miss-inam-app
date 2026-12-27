@@ -52,16 +52,23 @@ jobs:
               gt = gt.replace('release {', insert, 1)
           if 'checkReleaseBuilds' not in gt:
               gt = gt.replace('android {', 'android {\n    lint { checkReleaseBuilds = false }', 1)
+          if 'coreLibraryDesugaring' not in gt:
+              gt = gt.replace('compileOptions {', 'compileOptions {\n        isCoreLibraryDesugaringEnabled = true', 1) if 'compileOptions {' in gt else gt
+              gt = gt.replace('dependencies {', 'dependencies {\n    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")', 1) if 'dependencies {' in gt else gt
           g.write_text(gt)
           print(gt)
           p = pathlib.Path('android/app/src/main/AndroidManifest.xml')
           t = p.read_text()
-          for perm in ['RECORD_AUDIO','MODIFY_AUDIO_SETTINGS']:
+          for perm in ['RECORD_AUDIO','MODIFY_AUDIO_SETTINGS','POST_NOTIFICATIONS','RECEIVE_BOOT_COMPLETED']:
               if perm not in t:
                   t = t.replace('>', '>\n    <uses-permission android:name="android.permission.'+perm+'" />', 1)
           if 'android.permission.INTERNET' not in t:
               t = t.replace('>', '>\n    <uses-permission android:name="android.permission.INTERNET" />', 1)
           t = t.replace('android:label="golden_butterfly_app"', 'android:label="Inam\'s Golden Butterfly"')
+          if 'ScheduledNotificationReceiver' not in t:
+              t = t.replace('</application>', '''<receiver android:exported="false" android:name="com.dexterous.flutterlocalnotifications.ScheduledNotificationReceiver" />
+          <receiver android:exported="false" android:name="com.dexterous.flutterlocalnotifications.ScheduledNotificationBootReceiver"><intent-filter><action android:name="android.intent.action.BOOT_COMPLETED"/><action android:name="android.intent.action.MY_PACKAGE_REPLACED"/><action android:name="android.intent.action.QUICKBOOT_POWERON"/><action android:name="com.htc.intent.action.QUICKBOOT_POWERON"/></intent-filter></receiver>
+          </application>''')
           if 'TTS_SERVICE' not in t:
               t = t.replace('</manifest>', '    <queries><intent><action android:name="android.intent.action.TTS_SERVICE" /></intent></queries>\n</manifest>')
           p.write_text(t)
@@ -91,11 +98,11 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          TAG="golden-butterfly-v1.55.0"
+          TAG="golden-butterfly-v1.56.0"
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" build/release-apks/*.apk --clobber
           else
-            gh release create "$TAG" build/release-apks/*.apk --title "Inam's Golden Butterfly v1.55.0" --notes "تطبيق تعليم الإنجليزية من B1 إلى C2 — فكرة وإشراف: المعلمة إنعام سعدي المكي."
+            gh release create "$TAG" build/release-apks/*.apk --title "Inam's Golden Butterfly v1.56.0" --notes "تطبيق تعليم الإنجليزية من B1 إلى C2 — فكرة وإشراف: المعلمة إنعام سعدي المكي."
           fi
       - name: Deploy web build into app/ on main (GitHub Pages serves main)
         working-directory: .
@@ -105,6 +112,7 @@ jobs:
           cp golden_butterfly_app/assets/app.html app/index.html
           cp -a golden_butterfly_app/web/icons app/icons
           cp golden_butterfly_app/web/manifest.json app/manifest.json
+          cp golden_butterfly_app/web/sw.js app/sw.js
           cp golden_butterfly_app/web/favicon.png app/favicon.png
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

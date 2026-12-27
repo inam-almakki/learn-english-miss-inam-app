@@ -8,6 +8,10 @@ import 'dart:io';
 import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import 'package:timezone/data/latest_all.dart' as tzdata;
+import 'package:timezone/timezone.dart' as tz;
+import 'package:flutter_timezone/flutter_timezone.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -57,6 +61,8 @@ class _AppShellState extends State<AppShell> {
       ..addJavaScriptChannel('TTSBridge', onMessageReceived: _onTtsMessage)
       ..addJavaScriptChannel('ShareBridge', onMessageReceived: _onShareMessage)
       ..addJavaScriptChannel('LinkBridge', onMessageReceived: _onLinkMessage)
+      ..addJavaScriptChannel('BackupBridge', onMessageReceived: _onBackupMessage)
+      ..addJavaScriptChannel('NotifyBridge', onMessageReceived: _onNotifyMessage)
       ..loadFlutterAsset('assets/app.html');
     // Allow the in-app voice recorder (getUserMedia) to use the microphone.
     final platform = _controller.platform;
@@ -65,6 +71,56 @@ class _AppShellState extends State<AppShell> {
         request.grant();
       });
     }
+  }
+
+  final _notifications = FlutterLocalNotificationsPlugin();
+  bool _notificationsReady = false;
+
+  Future<void> _initNotifications() async {
+    if (_notificationsReady) return;
+    tzdata.initializeTimeZones();
+    try { tz.setLocalLocation(tz.getLocation(await FlutterTimezone.getLocalTimezone())); } catch (_) {}
+    await _notifications.initialize(const InitializationSettings(
+      android: AndroidInitializationSettings('@mipmap/ic_launcher'),
+    ));
+    _notificationsReady = true;
+  }
+
+  Future<void> _onNotifyMessage(JavaScriptMessage message) async {
+    try {
+      final data = jsonDecode(message.message) as Map<String, dynamic>;
+      final parts = (data['time'] as String? ?? '19:00').split(':');
+      final hour = int.parse(parts[0]); final minute = int.parse(parts[1]);
+      await _initNotifications();
+      if (data['request'] == true) {
+        await _notifications.resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>()?.requestNotificationsPermission();
+      }
+      final now = tz.TZDateTime.now(tz.local);
+      var when = tz.TZDateTime(tz.local, now.year, now.month, now.day, hour, minute);
+      if (!when.isAfter(now)) when = tz.TZDateTime(tz.local, now.year, now.month, now.day + 1, hour, minute);
+      await _notifications.zonedSchedule(
+        1,
+        "Inam's Golden Butterfly 🦋",
+        'وقت تعلّم الإنجليزية اليوم — قصّة واحدة تكفي',
+        when,
+        const NotificationDetails(android: AndroidNotificationDetails(
+          'daily_reminder', 'التذكير اليومي',
+          channelDescription: 'تذكير يومي بتعلّم الإنجليزية',
+          importance: Importance.high, priority: Priority.high,
+        )),
+        androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+        matchDateTimeComponents: DateTimeComponents.time,
+      );
+    } catch (_) {}
+  }
+
+  Future<void> _onBackupMessage(JavaScriptMessage message) async {
+    try {
+      final dir = await getTemporaryDirectory();
+      final file = File('${dir.path}/golden-butterfly-backup.json');
+      await file.writeAsString(message.message);
+      await Share.shareXFiles([XFile(file.path)], text: "Inam's Golden Butterfly - Backup");
+    } catch (_) {}
   }
 
   Future<void> _onLinkMessage(JavaScriptMessage message) async {
