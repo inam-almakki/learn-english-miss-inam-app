@@ -54,7 +54,7 @@ jobs:
               gt = gt.replace('android {', 'android {\n    lint { checkReleaseBuilds = false }', 1)
           if 'coreLibraryDesugaring' not in gt:
               gt = gt.replace('compileOptions {', 'compileOptions {\n        isCoreLibraryDesugaringEnabled = true', 1) if 'compileOptions {' in gt else gt
-              gt = gt.replace('dependencies {', 'dependencies {\n    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")', 1) if 'dependencies {' in gt else gt
+              gt += '\ndependencies { coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4") }\n'
           g.write_text(gt)
           print(gt)
           p = pathlib.Path('android/app/src/main/AndroidManifest.xml')
