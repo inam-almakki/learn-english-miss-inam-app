@@ -7,6 +7,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Inam's Butterfly">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icons/Icon-192.png">
+<link rel="apple-touch-icon" href="icons/Icon-192.png">
 <title>Inam's Golden Butterfly — فراشة إنعام الذهبية</title>
 <style>
   @font-face {
@@ -1647,7 +1650,7 @@ function openSettings(){
   let m=document.getElementById('settingsModal');
   if(!m){m=document.createElement('div');m.id='settingsModal';document.body.appendChild(m);}
   m.style.cssText='position:fixed;inset:0;background:rgba(10,15,26,.55);z-index:999;display:flex;align-items:center;justify-content:center;padding:18px;';
-  m.innerHTML=`<div style="background:var(--card,#fff);color:inherit;border-radius:22px;padding:20px;width:100%;max-width:380px;box-shadow:0 24px 60px rgba(0,0,0,.35);">
+  m.innerHTML=`<div style="background:var(--card,#fff);color:inherit;border-radius:22px;padding:20px;width:100%;max-width:380px;max-height:92vh;overflow:auto;box-shadow:0 24px 60px rgba(0,0,0,.35);">
     <div style="display:flex;justify-content:space-between;align-items:center;"><h3 style="margin:0;"><span class="en" style="display:block;font-size:24px;font-weight:800;line-height:1.25;">Settings</span><span style="display:block;font-size:13px;font-weight:400;color:var(--muted);margin-top:1px;">الإعدادات</span></h3>
     <button class="btn-sm" onclick="document.getElementById('settingsModal').remove()">✕</button></div>
     <label style="display:block;margin:16px 0 6px;font-weight:700;">حجم الخط</label>
@@ -1657,8 +1660,16 @@ function openSettings(){
     <label style="display:flex;justify-content:space-between;align-items:center;margin:18px 0 6px;font-weight:700;">الوضع الليلي
       <button class="btn-sm" style="background:${st.dark?'var(--gold)':'var(--cream)'}" onclick="state.settings.dark=!state.settings.dark;saveState();applySettings();openSettings();">${st.dark?'مفعّل 🌙':'مطفأ'}</button></label>    <label style="display:block;margin:14px 0 6px;font-weight:700;">وقت التذكير اليومي</label>
     <input type="time" value="${st.reminder}" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:12px;font-family:inherit;font-size:16px;"
-      onchange="state.settings.reminder=this.value;saveState();toast('سيصلك تذكير يومي الساعة '+this.value);if(window.Notification&&Notification.permission==='default')Notification.requestPermission();">
-    <small style="color:var(--muted);display:block;margin-top:8px;">يُحفظ كل شيء تلقائياً على جهازك.</small>
+      onchange="state.settings.reminder=this.value;saveState();scheduleReminder(true);toast('سيصلك تذكير يومي الساعة '+this.value);">
+    <label style="display:block;margin:18px 0 6px;font-weight:700;">التطبيق والنسخ الاحتياطي</label>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+      <button class="btn-sm" onclick="installPWA()">📲 تثبيت التطبيق</button>
+      <button class="btn-sm" onclick="enableNotifications()">🔔 تفعيل الإشعارات</button>
+      <button class="btn-sm" onclick="exportBackup()">⬇ تصدير التقدم</button>
+      <button class="btn-sm" onclick="document.getElementById('backupFile').click()">⬆ استيراد نسخة</button>
+    </div>
+    <input id="backupFile" type="file" accept="application/json,.json" style="display:none" onchange="importBackup(this)">
+    <small style="color:var(--muted);display:block;margin-top:8px;">يُحفظ تقدمك تلقائياً على جهازك. صدّر نسخة احتياطية لنقله بين الجوال والويب.</small>
   </div>`;
   m.onclick=e=>{if(e.target===m)m.remove();};
 }
@@ -1851,6 +1862,52 @@ document.addEventListener('click', function(e){
   const a = e.target.closest('a[href^="http"]');
   if(a && window.LinkBridge){ e.preventDefault(); window.LinkBridge.postMessage(a.href); }
 });
+</script>
+
+<script>
+// PWA + backup + notifications (v1.56)
+let deferredInstallPrompt=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstallPrompt=e;});
+if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
+  window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+}
+async function installPWA(){
+  if(window.LinkBridge){toast('التطبيق مثبّت على جهازك بالفعل 🦋');return;}
+  if(deferredInstallPrompt){deferredInstallPrompt.prompt();await deferredInstallPrompt.userChoice;deferredInstallPrompt=null;return;}
+  toast('من سفاري: زر المشاركة ⬆️ ثم «إضافة إلى الشاشة الرئيسية»');
+}
+function scheduleReminder(request){
+  const t=(state.settings&&state.settings.reminder)||'19:00';
+  if(window.NotifyBridge){window.NotifyBridge.postMessage(JSON.stringify({time:t,request:!!request}));return;}
+  if(request&&window.Notification&&Notification.permission==='default')Notification.requestPermission();
+}
+async function enableNotifications(){
+  state.settings.notifications=true;saveState();scheduleReminder(true);
+  if(!window.NotifyBridge&&window.Notification){
+    const p=await Notification.requestPermission();
+    toast(p==='granted'?'تم تفعيل الإشعارات 🔔':'لم يتم السماح بالإشعارات');
+    if(p==='granted'&&'serviceWorker' in navigator){const r=await navigator.serviceWorker.ready;r.showNotification("Inam's Golden Butterfly",{body:'تم تفعيل تذكير التعلم اليومي 🦋',icon:'icons/Icon-192.png'});}
+  }else toast('تم تفعيل التذكير اليومي 🔔');
+}
+function exportBackup(){
+  const data=JSON.stringify({app:'InamsGoldenButterfly',version:1,exportedAt:new Date().toISOString(),state:state},null,2);
+  if(window.BackupBridge){window.BackupBridge.postMessage(data);toast('جارٍ مشاركة النسخة الاحتياطية');return;}
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));
+  a.download='golden-butterfly-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+  toast('تم تصدير النسخة الاحتياطية ⬇');
+}
+function importBackup(input){
+  const f=input.files&&input.files[0];if(!f)return;
+  const r=new FileReader();
+  r.onload=()=>{try{
+    const d=JSON.parse(r.result);
+    if(d.app!=='InamsGoldenButterfly'||!d.state)throw 0;
+    if(!confirm('استيراد هذه النسخة واستبدال التقدم الحالي؟'))return;
+    state={...state,...d.state};saveState();toast('تم استيراد التقدم بنجاح 🦋');setTimeout(()=>location.reload(),700);
+  }catch(_){toast('ملف النسخة الاحتياطية غير صالح');}};
+  r.readAsText(f);
+}
+if(state.settings&&state.settings.notifications)scheduleReminder(false);
 </script>
 </body>
 </html>

@@ -32,6 +32,8 @@
   "orientation": "portrait-primary",
   "prefer_related_applications": false,
   "short_name": "فراشة إنعام",
-  "start_url": ".",
-  "theme_color": "#C9A043"
+  "start_url": "./",
+  "theme_color": "#141D2E",
+  "id": "./",
+  "scope": "./"
 }
