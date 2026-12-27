@@ -1963,5 +1963,25 @@ const _saveState=saveState;
 saveState=function(){_saveState();clearTimeout(syncTimer);syncTimer=setTimeout(()=>syncPush().catch(()=>{}),3000);};
 if(sbSession())syncNow(false);
 </script>
+
+<script>
+// First-open account prompt (v1.58)
+(function(){
+  if(sbSession()||localStorage.getItem('gb_sync_skip'))return;
+  setTimeout(()=>{
+    if(document.getElementById('syncWelcome'))return;
+    const m=document.createElement('div');m.id='syncWelcome';
+    m.style.cssText='position:fixed;inset:0;background:rgba(10,15,26,.6);z-index:1000;display:flex;align-items:center;justify-content:center;padding:18px;';
+    m.innerHTML=`<div style="background:#fff;color:#141D2E;border-radius:22px;padding:22px;width:100%;max-width:380px;box-shadow:0 24px 60px rgba(0,0,0,.35);text-align:center;">
+      <div style="font-size:44px;">🦋</div>
+      <h3 style="margin:6px 0;">Inam's Golden Butterfly</h3>
+      <p style="margin:8px 0 14px;">أنشئ حساباً لحفظ تقدمك ومزامنته بين الجوال والويب، أو تابع كزائر.</p>
+      <div id="syncBox">${syncBoxHTML()}</div>
+      <button class="btn-sm" style="margin-top:12px;width:100%;" onclick="localStorage.setItem('gb_sync_skip','1');document.getElementById('syncWelcome').remove();">المتابعة كزائر</button>
+    </div>`;
+    document.body.appendChild(m);
+  },1200);
+})();
+</script>
 </body>
 </html>
