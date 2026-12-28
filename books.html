@@ -42,6 +42,24 @@ header h1{color:#F2D98C}
 .cover,.cover.alt,.cover.sky,.cover.rose{background:linear-gradient(150deg,#4A2C6D,#2E1A47)!important;border-bottom:5px solid #C9A24B}
 .meta{color:#8A6A24!important}footer a{color:#4A2C6D!important}
 .card{box-shadow:0 10px 28px rgba(46,26,71,.14)!important}
+
+.bundle{background:linear-gradient(160deg,#2E1A47,#4A2C6D);border:3px solid #C9A24B;border-radius:32px;color:#FBF7EF;text-align:center;padding:44px 5%;margin:0 5%}
+.bundle .bk-kicker{color:#F2D98C;font-weight:800;font-family:'AlHoda',serif}
+.bundle h2{color:#fff;font-family:'AlHoda',serif;font-size:clamp(1.9rem,4.5vw,2.8rem);margin:6px 0}
+.bundle .bk-sub{color:#F2D98C;font-size:1.15rem;font-weight:700;margin-bottom:26px}
+.bundle .bk-covers{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:640px;margin:0 auto 22px}
+.bundle .bk-covers figure{margin:0}
+.bundle .bk-covers img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:top;border-radius:12px;border:2px solid #C9A24B}
+.bundle .bk-covers figcaption{font-size:.92rem;margin-top:8px;line-height:1.6;color:#FBF7EF}
+.bundle .bk-covers figcaption b{color:#F2D98C;display:block;direction:ltr}
+.bundle ul{list-style:none;padding:0;margin:0 auto 8px;max-width:560px;text-align:right}
+.bundle ul li{padding:6px 0;font-size:1.05rem}
+.bundle ul li:before{content:"●";color:#C9A24B;margin-left:10px;font-size:.7rem;vertical-align:middle}
+.bundle .bk-price{font-family:'Amiri',serif;font-size:clamp(2.2rem,6vw,3.2rem);font-weight:700;color:#F2D98C;margin:14px 0 20px;line-height:1.3}
+.bundle .bk-btn{display:inline-block;background:linear-gradient(135deg,#E7C873,#C9A24B);color:#2E1A47!important;font-family:'SaidRadwan',sans-serif;font-weight:800;font-size:1.1rem;padding:16px 38px;border-radius:999px;box-shadow:0 6px 0 #8A6A24,0 12px 24px rgba(0,0,0,.3);transition:transform .12s,box-shadow .12s}
+.bundle .bk-btn:active{transform:translateY(4px);box-shadow:0 2px 0 #8A6A24}
+@media(max-width:560px){.bundle .bk-covers{gap:10px}.bundle .bk-covers figcaption{font-size:.8rem}}
+.bundle{margin:0 0 28px}
 </style>
 </head>
 <body>
@@ -50,6 +68,24 @@ header h1{color:#F2D98C}
 <p>نفس كتب الموقع الرئيسي الموحدة (20 كتاباً): 16 لتعليم الإنجليزية و4 للأسرة والأمومة — تصفح ونزّل العينات والكتب المجانية PDF</p>
 </header>
 <div class="wrap">
+<section class="bundle" id="bundle">
+  <div class="bk-kicker">باقة الكتب الرقمية</div>
+  <h2>باقة الطلاقة الثلاثية</h2>
+  <div class="bk-sub">3 كتب PDF + ملفات صوتية بشرح باللغتين</div>
+  <div class="bk-covers">
+    <figure><img src="covers/daily-life.jpg" alt="غلاف كتاب English Daily Life"><figcaption><b>English Daily Life</b>الحياة اليومية · 140 صفحة</figcaption></figure>
+    <figure><img src="covers/real-conversations.jpg" alt="غلاف كتاب Real English Conversations"><figcaption><b>Real English Conversations</b>المحادثات الواقعية · 170 صفحة</figcaption></figure>
+    <figure><img src="covers/practical-english.jpg" alt="غلاف كتاب Practical English for Real Life"><figcaption><b>Practical English for Real Life</b>الإنجليزية للحياة · 144 صفحة</figcaption></figure>
+  </div>
+  <ul>
+    <li>454 صفحة ملوّنة بصور واقعية وخرائط ذهنية وجداول</li>
+    <li>شرح صوتي بالعربية والإنجليزية لكل فصل</li>
+    <li>العينات مجانية قبل الشراء</li>
+  </ul>
+  <div class="bk-price">99 درهم</div>
+  <a class="bk-btn" href="https://www.instagram.com/inam_bookstore" target="_blank" rel="noopener">اطلبي عبر إنستغرام بكلمة «باقة»</a>
+</section>
+
 <div class="tools">
 <input id="q" type="search" placeholder="ابحث عن كتاب…">
 <button data-f="all" class="on">كل الكتب</button>
