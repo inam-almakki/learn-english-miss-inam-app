@@ -86,9 +86,9 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          TAG="inams-butterfly-v1.1.0"
+          TAG="inams-butterfly-v1.2.0"
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" build/release-apks/*.apk --clobber
           else
-            gh release create "$TAG" build/release-apks/*.apk --title "Inam's Butterfly v1.1.0 (A1-B2)" --notes "تطبيق تعليم الإنجليزية من A1 إلى B2 للمبتدئين والمتوسط — فكرة وإشراف: المعلمة إنعام سعدي المكي."
+            gh release create "$TAG" build/release-apks/*.apk --title "Inam's Butterfly v1.2.0 (A1-B2)" --notes "تطبيق تعليم الإنجليزية من A1 إلى B2 للمبتدئين والمتوسط — فكرة وإشراف: المعلمة إنعام سعدي المكي."
           fi

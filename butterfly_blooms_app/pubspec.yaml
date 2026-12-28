@@ -1,7 +1,7 @@
 name: butterfly_blooms_app
 description: "Inam's Butterfly – Learn English A1 to B2 | تعليم الإنجليزية من A1 إلى B2 — فكرة وإشراف: المعلمة إنعام سعدي المكي"
 publish_to: 'none'
-version: 1.1.0+2
+version: 1.2.0+3
 
 environment:
   sdk: '>=3.3.0 <4.0.0'

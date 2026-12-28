@@ -121,6 +121,137 @@ function updateFavCount() {
   document.getElementById("favCount").textContent = Object.keys(FAVS).length;
 }
 
+
+/* ============================================================
+   القفل المدفوع — A1 مجاني، والتفعيل الكامل 39 درهماً مرة واحدة
+   الكود موقّع رقمياً ومرتبط بجهاز الطالبة، فيعمل دون إنترنت
+   ولا ينتقل لجهاز آخر. لا توجد أكواد صالحة داخل التطبيق.
+   ============================================================ */
+const FREE_TENSES = ["present-simple","present-continuous","past-simple","future-will","future-going-to"];
+const FREE_DIALOGUES = ["greetings","market"];
+const FREE_CATS = ["basic","days","months","seasons"];
+const FREE_VERBS = 12;
+const FREE_IDIOMS = 5;
+const PW_KEY = "bb_activation_v1";
+const PW_PUBKEY = "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEhr2iYWqXLbz5CwJsxqB1fmYeFFFyC8OZ1PAE+/IXxaCw6eGdGOU7FGbLodRr2BpjXvlaLlyqLPhnqJKa55Ampg==";
+
+/* المستخدمات قبل القفل: تقدم موجود (اسم أو نجمات) قبل أول تشغيل
+   لهذه النسخة يبقى مفتوحاً كاملاً، دون قفل رجعي مفاجئ */
+(function legacyCheck(){
+  if (localStorage.getItem("bb_paywall_seen")) return;
+  const hadProgress = !!localStorage.getItem("bb_learner") ||
+    Object.keys(FAVS).length > 0;
+  if (hadProgress) localStorage.setItem(PW_KEY, JSON.stringify({legacy:true}));
+  localStorage.setItem("bb_paywall_seen","1");
+})();
+
+function isUnlocked(){
+  try { return !!JSON.parse(localStorage.getItem(PW_KEY) || "null"); }
+  catch(e){ return false; }
+}
+function deviceSecret(){
+  let d = localStorage.getItem("bb_device");
+  if (!d){
+    const a = new Uint8Array(16); crypto.getRandomValues(a);
+    d = [...a].map(x=>x.toString(16).padStart(2,"0")).join("");
+    localStorage.setItem("bb_device", d);
+  }
+  return d;
+}
+async function deviceCode(){
+  const buf = await crypto.subtle.digest("SHA-256",
+    new TextEncoder().encode(deviceSecret()));
+  const bytes = new Uint8Array(buf);
+  const abc = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
+  let out = "", bits = 0, val = 0;
+  for (const b of bytes){
+    val = (val << 8) | b; bits += 8;
+    while (bits >= 5){ out += abc[(val >>> (bits - 5)) & 31]; bits -= 5; }
+    if (out.length >= 10) break;
+  }
+  return out.slice(0,10);
+}
+function b32decode(str){
+  const abc = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
+  let bits = 0, val = 0; const out = [];
+  for (const c of str){
+    const i = abc.indexOf(c); if (i < 0) return null;
+    val = (val << 5) | i; bits += 5;
+    if (bits >= 8){ out.push((val >>> (bits - 8)) & 255); bits -= 8; }
+  }
+  return new Uint8Array(out);
+}
+async function verifyCode(raw){
+  const clean = String(raw || "").toUpperCase().replace(/[^A-Z2-7]/g,"");
+  if (!clean.startsWith("INAM") || clean.length < 20) return false;
+  const serial = clean.slice(4,10);
+  const sig = b32decode(clean.slice(10));
+  if (!sig || sig.length !== 64) return false;
+  const dc = await deviceCode();
+  const payload = new TextEncoder().encode(`butterfly|${dc}|${serial}`);
+  try {
+    const key = await crypto.subtle.importKey("spki",
+      Uint8Array.from(atob(PW_PUBKEY), c=>c.charCodeAt(0)),
+      {name:"ECDSA", namedCurve:"P-256"}, false, ["verify"]);
+    return await crypto.subtle.verify(
+      {name:"ECDSA", hash:"SHA-256"}, key, sig, payload);
+  } catch(e){ return false; }
+}
+async function renderActivation(){
+  const dc = await deviceCode();
+  render(`
+    <div class="activation">
+      <div class="welcome-badge"><span class="wb-ar">رحلة الطلاقة والإلهام</span><span class="wb-dot">·</span><span class="wb-level" dir="ltr">A1 - B2</span></div>
+      <div class="activation-butterfly"><img src="images/app-icon.png" alt="Inam's Butterfly"></div>
+      <h1 class="welcome-title">Inam's Butterfly</h1>
+      <p class="welcome-title-ar">فراشة إنعام</p>
+      <div class="activation-box">
+        <div class="activation-box-title">بالتفعيل ينفتح لك</div>
+        <ul>
+          <li>مستويات A2 وB1 وB2 كاملة</li>
+          <li>كل الأزمنة والحوارات والتعبيرات</li>
+          <li>المفردات والأفعال الشاذة والألعاب</li>
+        </ul>
+      </div>
+      <div class="activation-price">39 درهماً فقط</div>
+      <p class="activation-note">مرة واحدة · مدى الحياة · بدون اشتراك شهري<br>
+      مستوى A1 يبقى مجانياً كاملاً دائماً</p>
+      <div class="activation-device">رمز جهازك: <strong dir="ltr" id="deviceCode">${dc}</strong>
+        <button class="ghost-btn" onclick="copyDeviceCode()">نسخ</button><br>
+        <span>أرسليه مع طلب التفعيل حتى يُصنع كودك الخاص بجهازك</span></div>
+      <input id="activationInput" class="welcome-input activation-input" type="text"
+        placeholder="أدخلي كود التفعيل هنا" autocomplete="off" dir="ltr">
+      <div class="activation-error" id="activationError"></div>
+      <button class="welcome-start activation-btn" onclick="submitActivation()">تفعيل التطبيق</button>
+      <a class="activation-order" href="https://www.instagram.com/inam_bookstore" target="_blank" rel="noopener">اطلبي الكود عبر إنستغرام</a>
+      <button class="ghost-btn" onclick="navTo('home')">رجوع للمحتوى المجاني A1</button>
+    </div>`);
+  window.scrollTo(0,0);
+}
+window.copyDeviceCode = async () => {
+  const dc = await deviceCode();
+  try { await navigator.clipboard.writeText(dc); toast("تم نسخ رمز الجهاز 🦋"); }
+  catch(e){ toast(dc); }
+};
+window.submitActivation = async () => {
+  const input = document.getElementById("activationInput");
+  const err = document.getElementById("activationError");
+  err.textContent = "";
+  const ok = await verifyCode(input.value);
+  if (!ok){
+    err.textContent = "الكود غير صحيح أو مصنوع لجهاز آخر. تأكدي من نسخه كاملاً كما وصلك، أو راسلينا على إنستغرام.";
+    return;
+  }
+  localStorage.setItem(PW_KEY, JSON.stringify({activated:true, at:Date.now()}));
+  toast("🎉 تم التفعيل! كل المستويات مفتوحة الآن");
+  navTo("home");
+};
+function lockedTile(onclick, icon, en, ar, free){
+  if (free || isUnlocked())
+    return `<div class="tile" onclick="${onclick}"><span class="icon">${icon}</span><span class="t-en">${esc(en)}</span><span class="t-ar">${esc(ar)}</span></div>`;
+  return `<div class="tile locked" onclick="renderActivation()"><span class="icon">${icon}</span><span class="t-en">${esc(en)} 🔒</span><span class="t-ar">${esc(ar)} · بالتفعيل</span></div>`;
+}
+
 /* ---------------- أدوات ---------------- */
 const app = document.getElementById("app");
 
@@ -165,7 +296,8 @@ function navTo(page, arg) {
    الصفحة الرئيسية
    ============================================================ */
 function renderHome() {
-  const daily = FLASHCARDS[Math.floor(Math.random() * FLASHCARDS.length)];
+  const dailyPool = isUnlocked() ? FLASHCARDS : FLASHCARDS.filter(f => FREE_CATS.includes(f.cat));
+  const daily = dailyPool[Math.floor(Math.random() * dailyPool.length)];
   const learner = localStorage.getItem("bb_learner") || "";
   render(`
     <div class="hero">
@@ -191,6 +323,10 @@ function renderHome() {
       <div><div class="qw-en">🌟 Word of the Day</div><div class="qw-ar">كلمة اليوم — ${esc(daily.ar)}</div></div>
       <button class="speak-btn" onclick="speakWord(${jsArg(daily.en)})">🔊</button>
     </div>
+    ${isUnlocked() ? "" : `<div class="quick-word" onclick="renderActivation()" style="cursor:pointer">
+      <div><div class="qw-en">🔓 Unlock A2 · B1 · B2</div><div class="qw-ar">مستوى A1 مجاني كاملاً — فعّلي كل المستويات بـ39 درهماً مرة واحدة</div></div>
+      <span class="chip">تفعيل</span>
+    </div>`}
     <div class="quick-word">
       <div><div class="qw-en">📈 Learning Path</div><div class="qw-ar">ابدأ من A1 وارتفع تدريجياً إلى B2 بخطوات ممتعة</div></div>
       <span class="chip">🦋 Daily practice</span>
@@ -203,12 +339,14 @@ function renderHome() {
    صفحة الأزمنة
    ============================================================ */
 function renderTenses() {
-  const tiles = TENSES.map(t => `
-    <div class="tense-tile" onclick="navTo('tense','${t.id}')">
+  const tiles = TENSES.map(t => {
+    const free = FREE_TENSES.includes(t.id) || isUnlocked();
+    return `<div class="tense-tile${free ? "" : " locked"}" onclick="${free ? `navTo('tense','${t.id}')` : "renderActivation()"}">
       <span class="icon">${t.icon}</span>
-      <span class="t-en">${esc(t.en)}</span>
-      <span class="t-ar">${esc(t.ar)}</span>
-    </div>`).join("");
+      <span class="t-en">${esc(t.en)}${free ? "" : " 🔒"}</span>
+      <span class="t-ar">${esc(t.ar)}${free ? "" : " · بالتفعيل"}</span>
+    </div>`;
+  }).join("");
   render(`
     <h1 class="page-title">⏳ The Twelve Tenses</h1>
     <p class="page-sub">الأزمنة الاثنا عشر — كل زمن بثلاث حالات: مثبت · نفي · سؤال + قصة</p>
@@ -217,6 +355,7 @@ function renderTenses() {
 }
 
 function renderTense(id) {
+  if (!FREE_TENSES.includes(id) && !isUnlocked()) { renderActivation(); return; }
   const t = TENSES.find(x => x.id === id);
   if (!t) { navTo("tenses"); return; }
   const pattern = t.pattern.map(p => `<span class="${p[0]}">${esc(p[1])}</span>`).join(" + ");
@@ -285,12 +424,9 @@ window.playStory = (id) => {
    صفحة الحوارات (8 حوارات)
    ============================================================ */
 function renderDialogues() {
-  const tiles = DIALOGUES.map(d => `
-    <div class="tile" onclick="navTo('dialogue','${d.id}')">
-      <span class="icon">${d.icon}</span>
-      <span class="t-en">${esc(d.en)}</span>
-      <span class="t-ar">${esc(d.ar)}</span>
-    </div>`).join("");
+  const tiles = DIALOGUES.map(d =>
+    lockedTile(`navTo('dialogue','${d.id}')`, d.icon, d.en, d.ar, FREE_DIALOGUES.includes(d.id))
+  ).join("");
   render(`
     <h1 class="page-title">💬 Daily Life Dialogues</h1>
     <p class="page-sub">أهم الحوارات في حياتنا اليومية — 8 حوارات صوتية ومكتوبة</p>
@@ -299,6 +435,7 @@ function renderDialogues() {
 }
 
 function renderDialogue(id) {
+  if (!FREE_DIALOGUES.includes(id) && !isUnlocked()) { renderActivation(); return; }
   const d = DIALOGUES.find(x => x.id === id);
   if (!d) { navTo("dialogues"); return; }
   const lines = d.lines.map(l => `
@@ -345,7 +482,7 @@ function renderFun() {
       <div class="game-hud">
         <div class="hud-box"><span class="num" id="hudPairs">0</span><span class="lbl">Pairs</span></div>
         <div class="hud-box"><span class="num" id="hudMoves">0</span><span class="lbl">Moves</span></div>
-        <div class="hud-box"><span class="num" id="hudLeft">40</span><span class="lbl">Cards</span></div>
+        <div class="hud-box"><span class="num" id="hudLeft">${(isUnlocked() ? IDIOM_KEYS.length : FREE_IDIOMS) * 2}</span><span class="lbl">Cards</span></div>
       </div>
       <div class="game-grid" id="gameGrid"></div>
       <div class="game-actions">
@@ -357,7 +494,8 @@ function renderFun() {
 }
 
 function startGame() {
-  const deck = [...IDIOM_KEYS, ...IDIOM_KEYS]
+  const pool = isUnlocked() ? IDIOM_KEYS : IDIOM_KEYS.slice(0, FREE_IDIOMS);
+  const deck = [...pool, ...pool]
     .map(c => ({ ...c, k: c.id + "_" + Math.random() }))
     .sort(() => Math.random() - 0.5);
   gameState = { deck, open: [], moves: 0, pairs: 0, busy: false };
@@ -401,12 +539,12 @@ window.flipCard = (k) => {
       a.classList.add("matched"); b.classList.add("matched");
       gameState.pairs++;
       document.getElementById("hudPairs").textContent = gameState.pairs;
-      document.getElementById("hudLeft").textContent = 40 - gameState.pairs * 2;
+      document.getElementById("hudLeft").textContent = gameState.deck.length - gameState.pairs * 2;
       gameState.open = []; gameState.busy = false;
       const idiom = IDIOM_KEYS.find(x => x.id == a.dataset.id);
       if (idiom) speak(idiom.en);
-      if (gameState.pairs === IDIOM_KEYS.length) {
-        toast("🎉 Amazing! You matched all 20 idioms!");
+      if (gameState.pairs * 2 === gameState.deck.length) {
+        toast(isUnlocked() ? "🎉 Amazing! You matched all 20 idioms!" : "🎉 أحسنت! فعّلي التطبيق لفتح كل التعبيرات العشرين");
       }
     } else {
       setTimeout(() => {
@@ -451,9 +589,9 @@ function renderExtras() {
 window.setTab = (t) => { extrasTab = t; renderExtras(); };
 
 function renderFlashcards() {
-  const cats = Object.keys(CAT_NAMES);
+  const cats = Object.keys(CAT_NAMES).filter(c => isUnlocked() || c === "all" || FREE_CATS.includes(c));
   const chips = cats.map(c => `<button class="tab ${flashCat === c ? "active" : ""}" style="padding:6px 14px;font-size:.82rem" onclick="setFlashCat('${c}')">${CAT_NAMES[c]}</button>`).join("");
-  const list = FLASHCARDS.filter(f => flashCat === "all" || f.cat === flashCat);
+  const list = FLASHCARDS.filter(f => (isUnlocked() || FREE_CATS.includes(f.cat)) && (flashCat === "all" || f.cat === flashCat));
   const cards = list.map(f => `
     <div class="flashcard" onclick="flipFlash(this,${jsArg(f.en)})">
       <div class="inner">
@@ -475,7 +613,8 @@ window.flipFlash = (el, en) => {
 };
 
 function renderVerbs() {
-  const rows = IRREGULAR_VERBS.map(v => `
+  const verbList = isUnlocked() ? IRREGULAR_VERBS : IRREGULAR_VERBS.slice(0, FREE_VERBS);
+  const rows = verbList.map(v => `
     <tr>
       <td>${esc(v.v1)} <span class="ar-meaning">${esc(v.ar)}</span></td>
       <td>${esc(v.v2)}</td><td>${esc(v.v3)}</td>
@@ -486,7 +625,7 @@ function renderVerbs() {
     </tr>`).join("");
   document.getElementById("extrasBody").innerHTML = `
     <div class="card">
-      <div class="form-title">⚡ ${IRREGULAR_VERBS.length} Irregular Verbs — معنى كل فعل بالعربية، 🔊 للنطق، واحفظ بالنجمة</div>
+      <div class="form-title">⚡ ${verbList.length} Irregular Verbs — معنى كل فعل بالعربية، 🔊 للنطق، واحفظ بالنجمة</div>
       <table class="verb-table">
         <thead><tr><th>Base + المعنى</th><th>Past</th><th>Past Participle</th><th>🔊 / ★</th></tr></thead>
         <tbody>${rows}</tbody>
