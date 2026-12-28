@@ -68,7 +68,10 @@ class _AppShellState extends State<AppShell> {
         TtsService.instance.stop();
         return;
       }
-      if (data['text'] != null) {
+      if (data['texts'] is List) {
+        TtsService.instance.speakDialogue(
+            (data['texts'] as List).map((e) => e.toString()).toList());
+      } else if (data['text'] != null) {
         TtsService.instance.speak(data['text'].toString());
       }
     } catch (_) {}

@@ -41,10 +41,12 @@ class TtsService {
     final token = ++_token;
     await _ensureReady();
     await _tts.stop();
+    if (token != _token) return;
     await _tts.setSpeechRate(slow ? 0.28 : 0.45);
     for (final line in lines) {
       if (token != _token) return;
       await _tts.speak(_clean(line));
+      await Future<void>.delayed(const Duration(milliseconds: 220));
     }
   }
 

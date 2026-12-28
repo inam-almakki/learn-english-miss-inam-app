@@ -41,25 +41,66 @@ function buildSky() {
 
 /* ---------------- النطق (الصوت) ---------------- */
 let _voice = null;
+let _speakToken = 0;
 function pickVoice() {
   const voices = speechSynthesis.getVoices();
   return voices.find(v => /^en(-|$)/i.test(v.lang)) || voices[0] || null;
 }
-function speak(text, onDone) {
-  if (window.TTSBridge) { try { TTSBridge.postMessage(JSON.stringify({text:text, rate:0.92})); } catch(e){} if (onDone) setTimeout(onDone, Math.max(1200, text.length*90)); return; }
-  if (!("speechSynthesis" in window)) { toast("Sound is not supported in this browser 🔇"); return; }
-  speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(text);
-  u.lang = "en-US";
-  u.rate = 0.92;
-  u.pitch = 1.05;
-  if (!_voice) _voice = pickVoice();
-  if (_voice) u.voice = _voice;
-  u.onend = () => { if (onDone) onDone(); };
-  u.onerror = () => { if (onDone) onDone(); };
-  speechSynthesis.speak(u);
+/* تقسيم النص إلى أجزاء قصيرة حتى لا يقطع محرك النطق آخر النص
+   (الأفعال الشاذة: كل صيغة جزء مستقل فتُنطق الصيغ الثلاث كلها) */
+function speechChunks(text) {
+  const clean = String(text).replace(/\*\*\*/g, "").replace(/—/g, ", ").replace(/\s+/g, " ").trim();
+  if (!clean) return [];
+  const parts = clean.match(/[^.!?;]+[.!?;]?/g) || [clean];
+  const chunks = [];
+  for (let part of parts) {
+    part = part.trim();
+    while (part.length > 90) {
+      let cut = part.lastIndexOf(", ", 90);
+      if (cut < 30) cut = part.lastIndexOf(" ", 90);
+      if (cut < 30) break;
+      chunks.push(part.slice(0, cut + 1).trim());
+      part = part.slice(cut + 1).trim();
+    }
+    if (part) chunks.push(part);
+  }
+  return chunks;
 }
-function stopSpeak() { if (window.TTSBridge) { try { TTSBridge.postMessage(JSON.stringify({stop:true})); } catch(e){} } if ("speechSynthesis" in window) speechSynthesis.cancel(); }
+function speak(text, onDone) {
+  const chunks = Array.isArray(text) ? text.flatMap(speechChunks) : speechChunks(text);
+  if (!chunks.length) { if (onDone) onDone(); return; }
+  const token = ++_speakToken;
+  if (window.TTSBridge) {
+    try { TTSBridge.postMessage(JSON.stringify({ texts: chunks, rate: 0.92 })); } catch (e) {}
+    if (onDone) {
+      const ms = chunks.reduce((a, c) => a + Math.max(900, c.length * 95), 0);
+      setTimeout(() => { if (token === _speakToken) onDone(); }, ms);
+    }
+    return;
+  }
+  if (!("speechSynthesis" in window)) { toast("Sound is not supported in this browser 🔇"); if (onDone) onDone(); return; }
+  speechSynthesis.cancel();
+  if (!_voice) _voice = pickVoice();
+  let i = 0;
+  const next = () => {
+    if (token !== _speakToken) return;
+    if (i >= chunks.length) { if (onDone) onDone(); return; }
+    const u = new SpeechSynthesisUtterance(chunks[i++]);
+    u.lang = "en-US";
+    u.rate = 0.92;
+    u.pitch = 1.05;
+    if (_voice) u.voice = _voice;
+    u.onend = () => setTimeout(next, 180);
+    u.onerror = () => setTimeout(next, 180);
+    speechSynthesis.speak(u);
+  };
+  next();
+}
+function stopSpeak() {
+  _speakToken++;
+  if (window.TTSBridge) { try { TTSBridge.postMessage(JSON.stringify({ stop: true })); } catch (e) {} }
+  if ("speechSynthesis" in window) speechSynthesis.cancel();
+}
 
 /* ---------------- المفضلة ---------------- */
 const FAV_KEY = "bb_favs_v2";
@@ -84,8 +125,11 @@ function updateFavCount() {
 const app = document.getElementById("app");
 
 function esc(s) {
-  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
+/* تمرير النصوص داخل onclick بأمان: الفاصلة العليا في don't / I'm
+   كانت تكسر الزر فلا يعمل الصوت في كل جملة فيها اختصار */
+function jsArg(s) { return esc(JSON.stringify(String(s))); }
 function renderSentence(raw) {
   // ***word*** => خط ذهبي تحت الكلمة
   const parts = esc(raw).split("***");
@@ -139,13 +183,13 @@ function renderHome() {
         <div class="tile" onclick="navTo('dialogues')"><span class="icon">💬</span><span class="t-en">Dialogues</span><span class="t-ar">الحوارات</span></div>
         <div class="tile" onclick="navTo('fun')"><span class="icon">🎯</span><span class="t-en">Fun Zone</span><span class="t-ar">المرح</span></div>
         <div class="tile" onclick="navTo('extras')"><span class="icon">🎴</span><span class="t-en">Extras</span><span class="t-ar">إضافات</span></div>
-        <div class="tile" onclick="navTo('favorites')"><span class="icon">⭐</span><span class="t-en">My Stars</span><span class="t-ar">مفضلتي</span></div>
+        <div class="tile" onclick="navTo('favorites')"><span class="icon">⭐</span><span class="t-en">My Stars</span><span class="t-ar">نجماتي</span></div>
       </div>
     </div>
 
     <div class="quick-word">
       <div><div class="qw-en">🌟 Word of the Day</div><div class="qw-ar">كلمة اليوم — ${esc(daily.ar)}</div></div>
-      <button class="speak-btn" onclick="speakWord('${esc(daily.en)}')">🔊</button>
+      <button class="speak-btn" onclick="speakWord(${jsArg(daily.en)})">🔊</button>
     </div>
     <div class="quick-word">
       <div><div class="qw-en">📈 Learning Path</div><div class="qw-ar">ابدأ من A1 وارتفع تدريجياً إلى B2 بخطوات ممتعة</div></div>
@@ -181,9 +225,9 @@ function renderTense(id) {
     <div class="form-block">
       <div class="form-title"><span class="dot ${cls}"></span>${label}</div>
       <div class="form-rule">📖 ${esc(f.ruleAr)}</div>
-      ${f.sentences.map(s => `<div class="sent"><div class="txt">${renderSentence(s.en)}<span class="ar-line">${esc(s.ar)}</span></div><button class="speak-btn" onclick="speakSentence(this,'${esc(s.en).replace(/\*\*/g, "")}')">🔊</button></div>`).join("")}
+      ${f.sentences.map(s => `<div class="sent"><div class="txt">${renderSentence(s.en)}<span class="ar-line">${esc(s.ar)}</span></div><button class="speak-btn" onclick="speakSentence(this,${jsArg(s.en.replace(/\*\*\*/g, ""))})">🔊</button></div>`).join("")}
     </div>`;
-  const storyLines = t.story.map((s, i) => `<div class="story-line" id="storyLine${i}">${renderSentence(s.en)}<span class="ar-line">${esc(s.ar)}</span></div>`).join("");
+  const storyLines = t.story.map((s, i) => `<div class="story-line" id="storyLine${i}"><div class="story-txt">${renderSentence(s.en)}<span class="ar-line">${esc(s.ar)}</span></div><button class="speak-btn" onclick="speakSentence(this,${jsArg(s.en.replace(/\*\*\*/g, ""))})">🔊</button></div>`).join("");
   render(`
     <button class="back-btn" onclick="navTo('tenses')">← Back to Tenses</button>
     <h1 class="page-title">${t.icon} ${esc(t.en)}</h1>
@@ -231,7 +275,7 @@ window.playStory = (id) => {
     document.querySelectorAll(".story-line.now").forEach(l => l.classList.remove("now"));
     const line = document.getElementById("storyLine" + i);
     if (line) line.classList.add("now");
-    const text = t.story[i].replace(/\*\*/g, "");
+    const text = t.story[i].en.replace(/\*\*\*/g, "");
     speak(text, () => { i++; setTimeout(next, 350); });
   };
   next();
@@ -262,14 +306,14 @@ function renderDialogue(id) {
       <div class="speaker ${l.s}">${l.s === "a" ? "A" : "B"}</div>
       <div class="line-body">
         <div><div class="line-en">${esc(l.en)}</div><div class="line-ar">${esc(l.ar)}</div></div>
-        <button class="speak-btn" onclick="speakSentence(this,'${esc(l.en)}')">🔊</button>
+        <button class="speak-btn" onclick="speakSentence(this,${jsArg(l.en)})">🔊</button>
       </div>
     </div>`).join("");
   const phrases = d.phrases.map(p => `
     <div class="phrase-row">
       <div><div class="pf-en">${esc(p.en)}</div><div class="pf-ar">${esc(p.ar)}</div></div>
-      <button class="speak-btn" onclick="speakSentence(this,'${esc(p.en)}')" style="padding:5px 8px">🔊</button>
-      <button class="star-btn ${isFav("d:" + d.id + ":" + p.en) ? "saved" : ""}" onclick="toggleFav('d:${d.id}:${esc(p.en)}','${esc(p.en)}','${esc(p.ar)}',this)">★</button>
+      <button class="speak-btn" onclick="speakSentence(this,${jsArg(p.en)})" style="padding:5px 8px">🔊</button>
+      <button class="star-btn ${isFav("d:" + d.id + ":" + p.en) ? "saved" : ""}" onclick="toggleFav(${jsArg("d:" + d.id + ":" + p.en)},${jsArg(p.en)},${jsArg(p.ar)},this)">★</button>
     </div>`).join("");
   render(`
     <button class="back-btn" onclick="navTo('dialogues')">← Back to Dialogues</button>
@@ -296,7 +340,7 @@ let gameState = null;
 function renderFun() {
   render(`
     <h1 class="page-title">🎯 Fun Zone — Idioms</h1>
-    <p class="page-sub">مطابقة المعنى (عربي ↔ إنجليزي) — اضغط البطاقات لتطابق التعبير بمعنىه</p>
+    <p class="page-sub">طابِق كل تعبير إنجليزي مع معناه بالعربية — اضغط البطاقات واجمع الأزواج المتطابقة</p>
     <div class="card">
       <div class="game-hud">
         <div class="hud-box"><span class="num" id="hudPairs">0</span><span class="lbl">Pairs</span></div>
@@ -319,15 +363,15 @@ function startGame() {
   gameState = { deck, open: [], moves: 0, pairs: 0, busy: false };
   const grid = document.getElementById("gameGrid");
   grid.innerHTML = deck.map(c => `
-    <div class="game-card" data-k="${esc(c.k)}" data-id="${c.id}" onclick="flipCard('${esc(c.k)}')">
+    <div class="game-card" data-k="${esc(c.k)}" data-id="${c.id}" onclick="flipCard(${jsArg(c.k)})">
       <div class="inner">
         <div class="face front">
           <span class="en">${esc(c.en)}</span>
-          <button class="mini-speak" onclick="speakIdiom('${esc(c.en)}',event)" title="Listen">🔊</button>
+          <button class="mini-speak" onclick="speakIdiom(${jsArg(c.en)},event)" title="Listen">🔊</button>
         </div>
         <div class="face back">
           <span class="ar">${esc(c.ar)}</span>
-          <button class="mini-speak" onclick="speakIdiom('${esc(c.en)}',event)" title="Listen">🔊</button>
+          <button class="mini-speak" onclick="speakIdiom(${jsArg(c.en)},event)" title="Listen">🔊</button>
         </div>
       </div>
     </div>`).join("");
@@ -392,7 +436,7 @@ const CAT_NAMES = {
 function renderExtras() {
   render(`
     <h1 class="page-title">🎴 Extras — Boost Your English</h1>
-    <p class="page-sub">إضافات إضافية لتصبح أقوى: مفردات · أفعال شاذة · نصائح</p>
+    <p class="page-sub">إضافات تقوّي لغتك: مفردات · أفعال شاذة · نصائح</p>
     <div class="tabs">
       <button class="tab ${extrasTab === "flash" ? "active" : ""}" onclick="setTab('flash')">🔤 Vocabulary</button>
       <button class="tab ${extrasTab === "verbs" ? "active" : ""}" onclick="setTab('verbs')">⚡ Irregular Verbs</button>
@@ -411,7 +455,7 @@ function renderFlashcards() {
   const chips = cats.map(c => `<button class="tab ${flashCat === c ? "active" : ""}" style="padding:6px 14px;font-size:.82rem" onclick="setFlashCat('${c}')">${CAT_NAMES[c]}</button>`).join("");
   const list = FLASHCARDS.filter(f => flashCat === "all" || f.cat === flashCat);
   const cards = list.map(f => `
-    <div class="flashcard" onclick="flipFlash(this,'${esc(f.en)}')">
+    <div class="flashcard" onclick="flipFlash(this,${jsArg(f.en)})">
       <div class="inner">
         <div class="face front"><span class="flash-emoji">${f.emoji}</span><span class="flash-en">${esc(f.en)}</span></div>
         <div class="face back"><span class="flash-en">${esc(f.en)}</span><span class="flash-ar">${esc(f.ar)}</span></div>
@@ -436,8 +480,8 @@ function renderVerbs() {
       <td>${esc(v.v1)} <span class="ar-meaning">${esc(v.ar)}</span></td>
       <td>${esc(v.v2)}</td><td>${esc(v.v3)}</td>
       <td style="text-align:center;white-space:nowrap">
-        <button class="mini-speak" onclick="speakVerb('${esc(v.v1)}','${esc(v.v2)}','${esc(v.v3)}',event)" title="Listen: ${esc(v.v1)} / ${esc(v.v2)} / ${esc(v.v3)}">🔊</button>
-        <button class="star-btn ${isFav("v:" + v.v1) ? "saved" : ""}" style="padding:4px 9px" onclick="toggleFav('v:${esc(v.v1)}','${esc(v.v1)} — ${esc(v.v2)} — ${esc(v.v3)}','الفعل الشاذ: ${esc(v.v1)} (${esc(v.ar)})',this)">★</button>
+        <button class="mini-speak" onclick="speakVerb(${jsArg(v.v1)},${jsArg(v.v2)},${jsArg(v.v3)},event)" title="Listen: ${esc(v.v1)} / ${esc(v.v2)} / ${esc(v.v3)}">🔊</button>
+        <button class="star-btn ${isFav("v:" + v.v1) ? "saved" : ""}" style="padding:4px 9px" onclick="toggleFav(${jsArg("v:" + v.v1)},${jsArg(v.v1 + " — " + v.v2 + " — " + v.v3)},${jsArg("الفعل الشاذ: " + v.v1 + " (" + v.ar + ")")},this)">★</button>
       </td>
     </tr>`).join("");
   document.getElementById("extrasBody").innerHTML = `
@@ -452,7 +496,7 @@ function renderVerbs() {
 }
 window.speakVerb = (v1, v2, v3, ev) => {
   if (ev) ev.stopPropagation();
-  speak(v1 + ", " + v2 + ", " + v3);
+  speak([v1, v2, v3]);
 };
 
 function renderTips() {
@@ -482,8 +526,8 @@ function renderFavorites() {
     const f = FAVS[k];
     return `<div class="phrase-row">
       <div><div class="pf-en">${esc(f.en)}</div><div class="pf-ar">${esc(f.ar)}</div></div>
-      <button class="speak-btn" onclick="speakSentence(this,'${esc(f.en)}')" style="padding:5px 8px">🔊</button>
-      <button class="star-btn saved" onclick="removeFavAt('${esc(k)}',this)">★</button>
+      <button class="speak-btn" onclick="speakSentence(this,${jsArg(f.en)})" style="padding:5px 8px">🔊</button>
+      <button class="star-btn saved" onclick="removeFavAt(${jsArg(k)},this)">★</button>
     </div>`;
   }).join("");
   render(`
