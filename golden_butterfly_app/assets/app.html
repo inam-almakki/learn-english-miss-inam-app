@@ -454,6 +454,11 @@
   .story-circles{background-color:#FFF9EC!important;border:2px solid #D4AF37!important;}
   .story-circle .disc{border:4px solid #D4AF37!important;box-shadow:0 8px 20px rgba(122,90,20,.35)!important;}
   .story-circle .cap{color:#17233B!important;font-size:18px!important;font-weight:800!important;}
+
+  .lock-badge{display:none!important;}
+
+  body{--muted:#4A5268!important;}
+  small,.muted,[style*='var(--muted)']{color:#4A5268!important;}
 </style>
 </head>
 <body>
@@ -1198,8 +1203,8 @@ function renderLevelContent(tab) {
           const icons = {};
           const icon = Object.keys(icons).find(k => st.titleEn.includes(k)) ? icons[Object.keys(icons).find(k => st.titleEn.includes(k))] : '✦';
           return `<button class="story-circle ${si===sIdx?'active':''}" onclick="state.currentStoryIdx=${si}; state.showArStory=false; renderLevelContent('sty');">
-            <span class="disc">${st.img?`<img src="${st.img}" alt="${st.titleAr}" style="width:100%;height:100%;object-fit:cover;">`:icon}</span>
-            <span class="cap">${state.storiesDone.includes(dk)?'<span class="done">✓ </span>':''}<span class="en">${st.titleEn}</span></span>
+            <span class="disc" style="border-color:${lvl.color}!important;background:${lvl.color};">${st.img?`<img src="${st.img}" alt="${st.titleAr}" style="width:100%;height:100%;object-fit:cover;">`:icon}</span>
+            <span class="cap" style="color:${lvl.color};">${state.storiesDone.includes(dk)?'<span class="done">✓ </span>':''}<span class="en">${st.titleEn}</span></span>
           </button>`;
         }).join('')}
       </div>
@@ -1700,7 +1705,7 @@ function openSettings(){
       <button class="btn-sm" onclick="document.getElementById('backupFile').click()">⬆ استيراد نسخة</button>
     </div>
     <input id="backupFile" type="file" accept="application/json,.json" style="display:none" onchange="importBackup(this)">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px;"><small style="color:var(--muted);">نسخة التطبيق 1.67.0</small><a class="btn-sm" href="https://inam-almakki.github.io/learn-english-miss-inam-app/" target="_blank" rel="noopener">⬆ التحقق من تحديث</a></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px;"><small style="color:var(--muted);">نسخة التطبيق 1.68.0</small><a class="btn-sm" href="https://inam-almakki.github.io/learn-english-miss-inam-app/" target="_blank" rel="noopener">⬆ التحقق من تحديث</a></div>
     <small style="color:var(--muted);display:block;margin-top:8px;">يُحفظ تقدمك تلقائياً على جهازك. صدّر نسخة احتياطية لنقله بين الجوال والويب.</small>
   </div>`;
   m.onclick=e=>{if(e.target===m)m.remove();};
