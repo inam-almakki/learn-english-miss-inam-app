@@ -77,6 +77,33 @@ jobs:
           flutter pub get
       - name: Analyze Dart code
         run: flutter analyze --no-fatal-infos --no-fatal-warnings
+      - name: Configure fixed release signing
+        env:
+          KS_B64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
+        run: |
+          echo "$KS_B64" | base64 -d > android/app/release.p12
+          cat > android/key.properties <<'EOF'
+          storePassword=goldenbutterfly2027
+          keyPassword=goldenbutterfly2027
+          keyAlias=golden
+          storeFile=release.p12
+          storeType=PKCS12
+          EOF
+          python3 - <<'PY2'
+          import pathlib
+          for fp in ['android/app/build.gradle.kts','android/app/build.gradle']:
+              q=pathlib.Path(fp)
+              if not q.exists(): continue
+              t=q.read_text()
+              if 'key.properties' not in t:
+                  t=t.replace('signingConfig = signingConfigs.getByName("debug")','signingConfig = signingConfigs.getByName("release")')
+                  t=t.replace('signingConfig signingConfigs.debug','signingConfig signingConfigs.release')
+                  if fp.endswith('.kts'):
+                      t=t.replace('buildTypes {','''signingConfigs { create("release") { val kp = java.util.Properties(); kp.load(java.io.FileInputStream(rootProject.file("key.properties"))); storeFile = file(kp.getProperty("storeFile")); storePassword = kp.getProperty("storePassword"); keyAlias = kp.getProperty("keyAlias"); keyPassword = kp.getProperty("keyPassword"); storeType = kp.getProperty("storeType") } }
+          buildTypes {''',1)
+                  q.write_text(t)
+              print(fp,'patched')
+          PY2
       - name: Build compressed split-ABI APKs (target <= 55 MB)
         run: |
           flutter build apk --release --split-per-abi --obfuscate --split-debug-info=build/debug-info --tree-shake-icons
@@ -98,11 +125,11 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          TAG="golden-butterfly-v1.75.0"
+          TAG="golden-butterfly-v1.76.0"
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" build/release-apks/*.apk --clobber
           else
-            gh release create "$TAG" build/release-apks/*.apk --title "Inam's Golden Butterfly v1.75.0" --notes "تطبيق تعليم الإنجليزية من B1 إلى C2 — فكرة وإشراف: المعلمة إنعام سعدي المكي."
+            gh release create "$TAG" build/release-apks/*.apk --title "Inam's Golden Butterfly v1.76.0" --notes "تطبيق تعليم الإنجليزية من B1 إلى C2 — فكرة وإشراف: المعلمة إنعام سعدي المكي."
           fi
       - name: Deploy web build into app/ on main (GitHub Pages serves main)
         working-directory: .
