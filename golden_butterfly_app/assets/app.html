@@ -425,6 +425,17 @@
   .story-circle:nth-child(even){flex-direction:row!important;}
   .story-circle .disc{width:92px!important;height:92px!important;}
   .story-circle .cap{transform:none!important;max-width:150px;text-align:center;background:transparent!important;}
+
+  body{background:#EADFC6!important;color:#17233B!important;}
+  .card,.level-card{background:#FFF9EC!important;border:2px solid #C9A24B!important;border-radius:22px!important;box-shadow:0 5px 16px rgba(122,90,20,.14)!important;}
+  .level-card{padding:16px!important;margin-bottom:16px!important;}
+  .morph-box{position:relative!important;}
+  .lock-badge{position:absolute;bottom:-4px;inset-inline-start:-4px;width:34px;height:34px;border-radius:50%;background:#F2D98C;border:2px solid #FFF9EC;display:flex;align-items:center;justify-content:center;font-size:17px;z-index:5;box-shadow:0 3px 8px rgba(0,0,0,.25);}
+  .lvl-code{color:#fff!important;font-weight:900!important;padding:5px 16px!important;border-radius:999px!important;}
+  .level-card h3{color:#17233B!important;font-size:25px!important;}
+  body.night{background:#141D2E!important;}
+  body.night .card,body.night .level-card{background:#1E2A3F!important;color:#FFF9EC!important;}
+  body.night .level-card h3{color:#FFF9EC!important;}
 </style>
 </head>
 <body>
@@ -1020,14 +1031,14 @@ function renderHome() {
     return `
       <div class="level-card ${unlocked?'':'locked'}" onclick="${unlocked?`openLevel(${i}, 'sty')`:`toast('أكملي اختبار المستوى السابق لفتح فراشة ${lvl.name}')`}">
         <div class="morph-box">
-          <div style="position:relative; z-index:2; opacity:${unlocked?1:0.35}; ${unlocked?'':'filter:grayscale(0.4);'}">${bflyHtml(ASSETS[lvl.id], 86, 58, unlocked?'floating':'')}</div>
+          <div style="position:relative; z-index:2; opacity:1;">${bflyHtml(ASSETS[lvl.id], 86, 58, 'floating')}</div>${unlocked?'':'<span class="lock-badge">🔒</span>'}
         </div>
         <div style="flex:1; min-width:0;">
           <div class="lvl-tags">
-            <span class="lvl-code" style="background:${lvl.color}20; color:${lvl.color};">${lvl.code}</span>
+            <span class="lvl-code" style="background:${lvl.color}; color:#fff;">${lvl.code}</span>
             <span style="font-size:12.5px; color:var(--muted);">«${lvl.motto}» · ${doneStories}/${lvl.stories.length} قصص</span>
           </div>
-          <h3 class="en" style="margin:0; font-size:23px; color:var(--navy); letter-spacing:.2px;">${lvl.en}</h3><div style="font-size:14px; color:var(--muted); margin-top:1px;">${lvl.name}</div>
+          <h3 class="en" style="margin:0; font-size:23px; color:var(--navy); letter-spacing:.2px;">${lvl.en}</h3><div style="font-size:16px; font-weight:800; color:${lvl.color}; margin-top:1px;">${lvl.name}</div>
           <div style="font-size:12.5px; color:${passed?'var(--success)':'var(--muted)'}; font-weight:${passed?700:400}; margin:1px 0 5px;">
             ${unlocked ? (passed ? 'انضمت إلى حديقتك بنجاح ✓' : `تفتّح الفراشة: ${Math.round(p*100)}%`) : 'فراشة مقفلة — بانتظارك'}
           </div>
@@ -1058,7 +1069,7 @@ function renderPlacement() {
         <h3 style="margin:0; font-size:24px; color:var(--navy);">مبارك${state.studentName?' يا '+state.studentName:''}!</h3>
         <p style="color:var(--muted); margin:4px 0 12px;">نتيجتك: <strong>${s} / ${PLACEMENT.length}</strong> · +5 نجوم</p>
         ${bflyHtml(ASSETS[lvl.id], 205, 136, 'floating joy-jump', '0.5s')}
-        <div style="margin:10px 0 4px;"><span class="lvl-code" style="background:${lvl.color}20; color:${lvl.color};">${lvl.code} · «${lvl.motto}»</span></div>
+        <div style="margin:10px 0 4px;"><span class="lvl-code" style="background:${lvl.color}; color:#fff;">${lvl.code} · «${lvl.motto}»</span></div>
         <h2 class="en" style="margin:3px 0 0; font-size:32px; color:var(--navy);">${lvl.en}</h2><div style="font-size:16px; color:var(--muted);">${lvl.name}</div>
         <p style="color:var(--muted); font-size:15px;">${lvl.desc}</p>
         <button class="btn-gold" style="margin-top:12px;" onclick="openLevel(${idx}, 'sty')">ابدأ أول قصة في مستواك ✦</button>
@@ -1671,7 +1682,7 @@ function openSettings(){
       <button class="btn-sm" onclick="document.getElementById('backupFile').click()">⬆ استيراد نسخة</button>
     </div>
     <input id="backupFile" type="file" accept="application/json,.json" style="display:none" onchange="importBackup(this)">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px;"><small style="color:var(--muted);">نسخة التطبيق 1.60.0</small><a class="btn-sm" href="https://inam-almakki.github.io/learn-english-miss-inam-app/" target="_blank" rel="noopener">⬆ التحقق من تحديث</a></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px;"><small style="color:var(--muted);">نسخة التطبيق 1.61.0</small><a class="btn-sm" href="https://inam-almakki.github.io/learn-english-miss-inam-app/" target="_blank" rel="noopener">⬆ التحقق من تحديث</a></div>
     <small style="color:var(--muted);display:block;margin-top:8px;">يُحفظ تقدمك تلقائياً على جهازك. صدّر نسخة احتياطية لنقله بين الجوال والويب.</small>
   </div>`;
   m.onclick=e=>{if(e.target===m)m.remove();};
