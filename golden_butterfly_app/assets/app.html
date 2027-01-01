@@ -440,6 +440,10 @@
   .card,.exam-card,.game-card{border:2px solid #D4AF37!important;background:#FFF9EC!important;}
   button,.btn,.btn-sm,.chip,.opt,input,select,textarea{border-color:#D4AF37!important;}
   .opt,.chip{background:#F7ECD2!important;color:#17233B!important;font-weight:700!important;}
+
+  .bfly.locked img{filter:none!important;opacity:1!important;}
+
+  body{background:#DCC79E!important;}
 </style>
 </head>
 <body>
@@ -1500,7 +1504,7 @@ function renderGarden() {
   }
   document.getElementById('rareDock').innerHTML = RARE.map(r => {
     const open = state.xp >= r.req;
-    return `<div>${bflyHtml(r.img, 82, 54, open?'floating':'locked')}<div style="font-size:12px; font-weight:700;">${r.name}</div><div style="font-size:11px; color:var(--gold-bright);">${open?'مفتوحة ✓':'عند '+r.req+' نقطة'}</div></div>`;
+    return `<div style="position:relative;">${bflyHtml(r.img, 82, 54, 'floating')}${open?'':'<span class="lock-badge">🔒</span>'}<div style="font-size:12px; font-weight:700;">${r.name}</div><div style="font-size:11px; color:var(--gold-bright);">${open?'مفتوحة ✓':'عند '+r.req+' نقطة'}</div></div>`;
   }).join('');
 }
 
@@ -1686,7 +1690,7 @@ function openSettings(){
       <button class="btn-sm" onclick="document.getElementById('backupFile').click()">⬆ استيراد نسخة</button>
     </div>
     <input id="backupFile" type="file" accept="application/json,.json" style="display:none" onchange="importBackup(this)">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px;"><small style="color:var(--muted);">نسخة التطبيق 1.62.0</small><a class="btn-sm" href="https://inam-almakki.github.io/learn-english-miss-inam-app/" target="_blank" rel="noopener">⬆ التحقق من تحديث</a></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px;"><small style="color:var(--muted);">نسخة التطبيق 1.63.0</small><a class="btn-sm" href="https://inam-almakki.github.io/learn-english-miss-inam-app/" target="_blank" rel="noopener">⬆ التحقق من تحديث</a></div>
     <small style="color:var(--muted);display:block;margin-top:8px;">يُحفظ تقدمك تلقائياً على جهازك. صدّر نسخة احتياطية لنقله بين الجوال والويب.</small>
   </div>`;
   m.onclick=e=>{if(e.target===m)m.remove();};
