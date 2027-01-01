@@ -448,6 +448,8 @@
   :root{--muted:#4A5268!important;}
   .butterfly-box,.morph-box{position:relative!important;}
   .lock-badge{position:absolute!important;bottom:-10px!important;left:50%!important;right:auto!important;top:auto!important;transform:translateX(-50%)!important;width:24px!important;height:24px!important;font-size:12px!important;border-radius:50%!important;display:grid!important;place-items:center!important;}
+
+  .lock-badge{width:22px!important;height:22px!important;font-size:11px!important;opacity:.85!important;background:rgba(242,217,140,.85)!important;}
 </style>
 </head>
 <body>
@@ -1694,7 +1696,7 @@ function openSettings(){
       <button class="btn-sm" onclick="document.getElementById('backupFile').click()">⬆ استيراد نسخة</button>
     </div>
     <input id="backupFile" type="file" accept="application/json,.json" style="display:none" onchange="importBackup(this)">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px;"><small style="color:var(--muted);">نسخة التطبيق 1.65.0</small><a class="btn-sm" href="https://inam-almakki.github.io/learn-english-miss-inam-app/" target="_blank" rel="noopener">⬆ التحقق من تحديث</a></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px;"><small style="color:var(--muted);">نسخة التطبيق 1.66.0</small><a class="btn-sm" href="https://inam-almakki.github.io/learn-english-miss-inam-app/" target="_blank" rel="noopener">⬆ التحقق من تحديث</a></div>
     <small style="color:var(--muted);display:block;margin-top:8px;">يُحفظ تقدمك تلقائياً على جهازك. صدّر نسخة احتياطية لنقله بين الجوال والويب.</small>
   </div>`;
   m.onclick=e=>{if(e.target===m)m.remove();};
