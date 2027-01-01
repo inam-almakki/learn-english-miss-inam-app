@@ -99,8 +99,7 @@ jobs:
                   t=t.replace('signingConfig = signingConfigs.getByName("debug")','signingConfig = signingConfigs.getByName("release")')
                   t=t.replace('signingConfig signingConfigs.debug','signingConfig signingConfigs.release')
                   if fp.endswith('.kts'):
-                      t=t.replace('buildTypes {','''signingConfigs { create("release") { val kp = java.util.Properties(); kp.load(java.io.FileInputStream(rootProject.file("key.properties"))); storeFile = file(kp.getProperty("storeFile")); storePassword = kp.getProperty("storePassword"); keyAlias = kp.getProperty("keyAlias"); keyPassword = kp.getProperty("keyPassword"); storeType = kp.getProperty("storeType") } }
-          buildTypes {''',1)
+                      t=t.replace('buildTypes {', "signingConfigs { create(\"release\") { storeFile = file(\"release.p12\")\n storePassword = \"goldenbutterfly2027\"\n keyAlias = \"golden\"\n keyPassword = \"goldenbutterfly2027\"\n storeType = \"PKCS12\" } }\n    buildTypes {",1)
                   q.write_text(t)
               print(fp,'patched')
           PY2
@@ -125,11 +124,11 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          TAG="golden-butterfly-v1.76.0"
+          TAG="golden-butterfly-v1.77.0"
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" build/release-apks/*.apk --clobber
           else
-            gh release create "$TAG" build/release-apks/*.apk --title "Inam's Golden Butterfly v1.76.0" --notes "تطبيق تعليم الإنجليزية من B1 إلى C2 — فكرة وإشراف: المعلمة إنعام سعدي المكي."
+            gh release create "$TAG" build/release-apks/*.apk --title "Inam's Golden Butterfly v1.77.0" --notes "تطبيق تعليم الإنجليزية من B1 إلى C2 — فكرة وإشراف: المعلمة إنعام سعدي المكي."
           fi
       - name: Deploy web build into app/ on main (GitHub Pages serves main)
         working-directory: .
