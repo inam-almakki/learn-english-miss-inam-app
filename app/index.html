@@ -538,6 +538,11 @@
   .disc{border:5px solid #D4AF37!important;box-shadow:0 0 0 3px #F2D98C,0 10px 24px rgba(212,175,55,.45)!important;}
 
   .garden-canvas{min-height:100vh!important;}
+
+  .story-circles{border:2px solid #D4AF37!important;border-radius:28px!important;padding:14px 6px!important;}
+  .disc{width:96px!important;height:96px!important;}
+  .story-circle{margin-bottom:10px!important;}
+  .ribbon-start,.ribbon-finish{display:inline-block;padding:4px 18px;border-radius:999px;background:linear-gradient(135deg,#F2D98C,#D4AF37);border:2px solid #D4AF37;font-weight:900;color:#17233B;}
 </style>
 </head>
 <body>
@@ -1790,7 +1795,7 @@ function openSettings(){
       <button class="btn-sm" onclick="document.getElementById('backupFile').click()">⬆ استيراد نسخة</button>
     </div>
     <input id="backupFile" type="file" accept="application/json,.json" style="display:none" onchange="importBackup(this)">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px;"><small style="color:var(--muted);">نسخة التطبيق 1.94.0</small><a class="btn-sm" href="https://inam-almakki.github.io/learn-english-miss-inam-app/" target="_blank" rel="noopener">⬆ التحقق من تحديث</a></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px;"><small style="color:var(--muted);">نسخة التطبيق 1.95.0</small><a class="btn-sm" href="https://inam-almakki.github.io/learn-english-miss-inam-app/" target="_blank" rel="noopener">⬆ التحقق من تحديث</a></div>
     <small style="color:var(--muted);display:block;margin-top:8px;">يُحفظ تقدمك تلقائياً على جهازك. صدّر نسخة احتياطية لنقله بين الجوال والويب.</small>
   </div>`;
   m.onclick=e=>{if(e.target===m)m.remove();};
@@ -2110,7 +2115,7 @@ if(sbSession())syncNow(false);
 </script>
 
 <script>
-(function(){var cur='1.94.0';fetch('https://api.github.com/repos/inam-almakki/learn-english-miss-inam-app/releases?per_page=20').then(r=>r.json()).then(function(rs){var rel=rs.find(r=>r.tag_name&&r.tag_name.indexOf('golden-butterfly-v')===0);if(!rel)return;var latest=rel.tag_name.replace('golden-butterfly-v','');var a=latest.split('.').map(Number),b=cur.split('.').map(Number);var newer=a[0]>b[0]||(a[0]===b[0]&&(a[1]>b[1]||(a[1]===b[1]&&a[2]>b[2])));if(!newer)return;var d=document.createElement('div');d.style.cssText='position:fixed;top:10px;left:12px;right:12px;z-index:9999;background:#17233B;color:#FFF9EC;border:2px solid #D4AF37;border-radius:18px;padding:14px;text-align:center;font-weight:800;box-shadow:0 10px 28px rgba(0,0,0,.35)';d.innerHTML='🦋 يوجد تحديث جديد للتطبيق v'+latest+'<br><a href="https://github.com/inam-almakki/learn-english-miss-inam-app/releases/download/'+rel.tag_name+'/Inaam-Golden-Butterfly.apk" style="display:inline-block;margin-top:10px;background:#D4AF37;color:#17233B;padding:9px 22px;border-radius:999px;text-decoration:none;">حدّث التطبيق</a> <button onclick="this.parentElement.remove()" style="margin-top:10px;background:transparent;color:#FFF9EC;border:1px solid #D4AF37;padding:8px 16px;border-radius:999px;">لاحقاً</button>';document.body.appendChild(d);}).catch(function(){});})();
+(function(){var cur='1.95.0';fetch('https://api.github.com/repos/inam-almakki/learn-english-miss-inam-app/releases?per_page=20').then(r=>r.json()).then(function(rs){var rel=rs.find(r=>r.tag_name&&r.tag_name.indexOf('golden-butterfly-v')===0);if(!rel)return;var latest=rel.tag_name.replace('golden-butterfly-v','');var a=latest.split('.').map(Number),b=cur.split('.').map(Number);var newer=a[0]>b[0]||(a[0]===b[0]&&(a[1]>b[1]||(a[1]===b[1]&&a[2]>b[2])));if(!newer)return;var d=document.createElement('div');d.style.cssText='position:fixed;top:10px;left:12px;right:12px;z-index:9999;background:#17233B;color:#FFF9EC;border:2px solid #D4AF37;border-radius:18px;padding:14px;text-align:center;font-weight:800;box-shadow:0 10px 28px rgba(0,0,0,.35)';d.innerHTML='🦋 يوجد تحديث جديد للتطبيق v'+latest+'<br><a href="https://github.com/inam-almakki/learn-english-miss-inam-app/releases/download/'+rel.tag_name+'/Inaam-Golden-Butterfly.apk" style="display:inline-block;margin-top:10px;background:#D4AF37;color:#17233B;padding:9px 22px;border-radius:999px;text-decoration:none;">حدّث التطبيق</a> <button onclick="this.parentElement.remove()" style="margin-top:10px;background:transparent;color:#FFF9EC;border:1px solid #D4AF37;padding:8px 16px;border-radius:999px;">لاحقاً</button>';document.body.appendChild(d);}).catch(function(){});})();
 </script>
 
 <script>
