@@ -1240,7 +1240,7 @@ function answerPl(pick) {
   document.getElementById('plOpt' + item.a).classList.add('correct');
   if (ok) {
     state.plScore++;
-    if(!state.xpOnce['pl'+state.plIdx]){state.xpOnce['pl'+state.plIdx]=1;state.xp+=20;}
+    if(!state.xpOnce['pl'+state.plIdx]){state.xpOnce['pl'+state.plIdx]=1;state.xp+=2;}
     playChime('ok');
     bfly.classList.remove('joy-jump'); void bfly.offsetWidth; bfly.classList.add('joy-jump');
     praise.textContent = PRAISE[Math.floor(Math.random() * PRAISE.length)] + ' (+2 ★)';
@@ -1590,7 +1590,7 @@ function passCurrentLevel() {
   state.progress[i] = 1;
   if (!state.passed.includes(i)) state.passed.push(i); state.certDate=Date.now();
   if (i + 1 < LEVELS.length && i + 1 > state.unlockedIdx) state.unlockedIdx = i + 1;
-  if(!state.xpOnce['pass_'+i]){state.xpOnce['pass_'+i]=1;state.xp+=20;} saveState(); syncStats(); playChime('win');
+  if(!state.xpOnce['pass_'+i]){state.xpOnce['pass_'+i]=1;state.xp+=2;} saveState(); syncStats(); playChime('win');
 
   const cel = document.getElementById('celebrateOverlay');
   document.getElementById('celButterfly').innerHTML = bflyHtml(ASSETS[lvl.id], 225, 148, 'floating joy-jump', '0.55s');
@@ -1820,7 +1820,7 @@ function openSettings(){
       <button class="btn-sm" onclick="document.getElementById('backupFile').click()">⬆ استيراد نسخة</button>
     </div>
     <input id="backupFile" type="file" accept="application/json,.json" style="display:none" onchange="importBackup(this)">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px;"><small style="color:var(--muted);">نسخة التطبيق 2.0.4</small><a class="btn-sm" href="https://inam-almakki.github.io/learn-english-miss-inam-app/" target="_blank" rel="noopener">⬆ التحقق من تحديث</a></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px;"><small style="color:var(--muted);">نسخة التطبيق 2.0.5</small><a class="btn-sm" href="https://inam-almakki.github.io/learn-english-miss-inam-app/" target="_blank" rel="noopener">⬆ التحقق من تحديث</a></div>
     <small style="color:var(--muted);display:block;margin-top:8px;">يُحفظ تقدمك تلقائياً على جهازك. صدّر نسخة احتياطية لنقله بين الجوال والويب.</small>
   </div>`;
   m.onclick=e=>{if(e.target===m)m.remove();};
@@ -1946,7 +1946,7 @@ function doneChallenge(id, xp) {
 function pickMatch(en) {
   if (!state.selectedEn) return toast('اختر العبارة الإنجليزية أولاً');
   if (state.selectedEn === en) {
-    state.matchedPairs.push(en); state.selectedEn = null; if(!state.xpOnce['match_'+en]){state.xpOnce['match_'+en]=1;state.xp+=20;} saveState(); syncStats(); playChime('ok'); toast('مطابقة رائعة! +2 ★');
+    state.matchedPairs.push(en); state.selectedEn = null; if(!state.xpOnce['match_'+en]){state.xpOnce['match_'+en]=1;state.xp+=2;} saveState(); syncStats(); playChime('ok'); toast('مطابقة رائعة! +2 ★');
   } else { playChime('err'); toast('غير مطابقة: «'+state.selectedEn+'» معناها «'+(GAME_POOL.find(([e])=>e===state.selectedEn)||[])[1]+'»'); }
   renderGames();
 }
@@ -2140,7 +2140,7 @@ if(sbSession())syncNow(false);
 </script>
 
 <script>
-(function(){var cur='2.0.4';fetch('https://api.github.com/repos/inam-almakki/learn-english-miss-inam-app/releases?per_page=20').then(r=>r.json()).then(function(rs){var rel=rs.find(r=>r.tag_name&&r.tag_name.indexOf('golden-butterfly-v')===0);if(!rel)return;var latest=rel.tag_name.replace('golden-butterfly-v','');var a=latest.split('.').map(Number),b=cur.split('.').map(Number);var newer=a[0]>b[0]||(a[0]===b[0]&&(a[1]>b[1]||(a[1]===b[1]&&a[2]>b[2])));if(!newer)return;var d=document.createElement('div');d.style.cssText='position:fixed;top:10px;left:12px;right:12px;z-index:9999;background:#17233B;color:#FFF9EC;border:2px solid #D4AF37;border-radius:18px;padding:14px;text-align:center;font-weight:800;box-shadow:0 10px 28px rgba(0,0,0,.35)';d.innerHTML='🦋 يوجد تحديث جديد للتطبيق v'+latest+'<br><a href="https://github.com/inam-almakki/learn-english-miss-inam-app/releases/download/'+rel.tag_name+'/Inaam-Golden-Butterfly.apk" style="display:inline-block;margin-top:10px;background:#D4AF37;color:#17233B;padding:9px 22px;border-radius:999px;text-decoration:none;">حدّث التطبيق</a> <button onclick="this.parentElement.remove()" style="margin-top:10px;background:transparent;color:#FFF9EC;border:1px solid #D4AF37;padding:8px 16px;border-radius:999px;">لاحقاً</button>';document.body.appendChild(d);}).catch(function(){});})();
+(function(){var cur='2.0.5';fetch('https://api.github.com/repos/inam-almakki/learn-english-miss-inam-app/releases?per_page=20').then(r=>r.json()).then(function(rs){var rel=rs.find(r=>r.tag_name&&r.tag_name.indexOf('golden-butterfly-v')===0);if(!rel)return;var latest=rel.tag_name.replace('golden-butterfly-v','');var a=latest.split('.').map(Number),b=cur.split('.').map(Number);var newer=a[0]>b[0]||(a[0]===b[0]&&(a[1]>b[1]||(a[1]===b[1]&&a[2]>b[2])));if(!newer)return;var d=document.createElement('div');d.style.cssText='position:fixed;top:10px;left:12px;right:12px;z-index:9999;background:#17233B;color:#FFF9EC;border:2px solid #D4AF37;border-radius:18px;padding:14px;text-align:center;font-weight:800;box-shadow:0 10px 28px rgba(0,0,0,.35)';d.innerHTML='🦋 يوجد تحديث جديد للتطبيق v'+latest+'<br><a href="https://github.com/inam-almakki/learn-english-miss-inam-app/releases/download/'+rel.tag_name+'/Inaam-Golden-Butterfly.apk" style="display:inline-block;margin-top:10px;background:#D4AF37;color:#17233B;padding:9px 22px;border-radius:999px;text-decoration:none;">حدّث التطبيق</a> <button onclick="this.parentElement.remove()" style="margin-top:10px;background:transparent;color:#FFF9EC;border:1px solid #D4AF37;padding:8px 16px;border-radius:999px;">لاحقاً</button>';document.body.appendChild(d);}).catch(function(){});})();
 </script>
 
 <script>
